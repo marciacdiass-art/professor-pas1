@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Paleta: azul-petróleo (primária) + areia (acento). Contraste AA verificado para texto. */
+@layer base {
+  :root {
+    --background: 40 45% 97%;
+    --foreground: 192 45% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 192 45% 12%;
+    --primary: 190 62% 24%;
+    --primary-foreground: 40 50% 97%;
+    --secondary: 38 48% 90%;
+    --secondary-foreground: 192 45% 14%;
+    --muted: 38 30% 92%;
+    --muted-foreground: 192 18% 32%;
+    --accent: 36 52% 82%;
+    --accent-foreground: 25 40% 20%;
+    --success: 152 58% 28%;
+    --success-foreground: 0 0% 100%;
+    --destructive: 6 68% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --warning: 34 85% 38%;
+    --warning-foreground: 0 0% 100%;
+    --border: 36 25% 82%;
+    --input: 36 25% 78%;
+    --ring: 188 70% 32%;
+    --radius: 0.9rem;
+  }
+
+  .dark {
+    --background: 193 45% 7%;
+    --foreground: 38 45% 90%;
+    --card: 193 40% 10%;
+    --card-foreground: 38 45% 90%;
+    --primary: 186 52% 52%;
+    --primary-foreground: 193 50% 8%;
+    --secondary: 192 32% 16%;
+    --secondary-foreground: 38 45% 90%;
+    --muted: 192 28% 15%;
+    --muted-foreground: 38 18% 70%;
+    --accent: 36 45% 70%;
+    --accent-foreground: 193 50% 8%;
+    --success: 152 50% 45%;
+    --success-foreground: 193 50% 6%;
+    --destructive: 6 72% 62%;
+    --destructive-foreground: 193 50% 6%;
+    --warning: 38 85% 60%;
+    --warning-foreground: 193 50% 6%;
+    --border: 192 25% 20%;
+    --input: 192 25% 24%;
+    --ring: 186 60% 55%;
+  }
+
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .bg-grain {
+    background-image:
+      radial-gradient(1200px 500px at 10% -10%, hsl(var(--accent) / 0.45), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, hsl(var(--primary) / 0.16), transparent 60%);
+  }
+  /* Espaço reservado para o avatar fixo no rodapé (mobile) */
+  .pb-avatar { padding-bottom: 232px; }
+  @media (min-width: 1024px) { .pb-avatar { padding-bottom: 2rem; } }
+  /* Desktop: reserva a faixa direita para o avatar fixo (só quando visível) */
+  @media (min-width: 1024px) { html[data-avatar="on"] .pb-avatar { padding-right: 272px; } }
+}
+
+/* Opção "desligar animações" (classe no <html>) + preferência do sistema */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

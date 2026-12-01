@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env.local
+.env*.local
+npm-debug.log*
+.DS_Store
+# Modelo Live2D de amostra: baixado via `npm run setup:live2d` (licença Live2D Free Material)
+public/models/hiyori/
+public/live2d/live2dcubismcore*.js
