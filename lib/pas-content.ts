@@ -105,10 +105,29 @@ export type WorkId =
   | "krenak-ideias"
   | "lelia-amefricanidade"
   | "urbano-clermont"
-  | "auto-compadecida"
-  | "morte-vida-severina"
-  | "aleijadinho"
-  | "villa-lobos";
+  | "gregorio-vicios"
+  | "gregorio-caramurus"
+  | "sermao-bom-ladrao"
+  | "camoes-mudam-se"
+  | "carta-caminha"
+  | "epopeia-gilgamesh"
+  | "cancao-peregrina"
+  | "divina-comedia-hq"
+  | "medeia"
+  | "pena-e-lei"
+  | "canto-escravos"
+  | "saga-amazonia"
+  | "obrigado-darcy"
+  | "palmares-1999"
+  | "serra-capivara"
+  | "manto-tupinamba"
+  | "coliseu"
+  | "guerras-brasil"
+  | "falas-terra"
+  | "terraplanismo-tedx"
+  | "art5-constituicao"
+  | "cerrado-morrendo"
+  | "garimpo-yanomami";
 
 export interface Topic {
   id: TopicId;
@@ -201,8 +220,11 @@ export const TOPICS: Topic[] = [
 ];
 
 /* --------------------------------- OBRAS ---------------------------------- */
+/* Lista oficial: PAS 1 Subprograma 2026-2028 (Cebraspe/UnB).                */
+/* Selecao das obras mais relevantes para os topicos do app.                  */
 
 export const WORKS: Work[] = [
+  // ======================= TEXTOS E TEXTOS MULTIMODAIS =======================
   {
     id: "apologia",
     title: "Apologia de Socrates",
@@ -212,7 +234,7 @@ export const WORKS: Work[] = [
     genre: "Dialogo/discurso filosofico",
     summary: [
       "Platao reconstroi a defesa que Socrates fez diante do tribunal de Atenas, em 399 a.C. Socrates nao deixou nada escrito: o que sabemos dele chega sobretudo por Platao e Xenofonte.",
-      "Acusado por Meleto de corromper a juventude e de nao reconhecer os deuses da cidade, Socrates explica a origem de sua ma fama: o oraculo de Delfos disse que ninguem era mais sabio do que ele.",
+      "Acusado de corromper a juventude e de nao reconhecer os deuses da cidade, Socrates explica a origem de sua ma fama: o oraculo de Delfos disse que ninguem era mais sabio do que ele.",
       "Intrigado, Socrates interroga politicos, poetas e artesaos e descobre que eles julgam saber o que nao sabem. Sua sabedoria consiste em reconhecer a propria ignorancia.",
       "Condenado a morte, nao renuncia a filosofia: uma vida sem exame nao vale a pena ser vivida.",
     ],
@@ -231,7 +253,7 @@ export const WORKS: Work[] = [
   },
   {
     id: "bauman-redes",
-    title: "As redes sociais sao uma armadilha (entrevista)",
+    title: "As redes sociais sao uma armadilha",
     author: "Zygmunt Bauman",
     year: "2016",
     discipline: "sociologia",
@@ -307,7 +329,7 @@ export const WORKS: Work[] = [
     title: "Discurso no Concilio de Clermont",
     author: "Papa Urbano II",
     year: "1095",
-    discipline: "sociologia",
+    discipline: "historia",
     genre: "Discurso (cronicas de Fulquerio de Chartres)",
     summary: [
       "No Concilio de Clermont, o papa Urbano II convocou os cristaos do Ocidente a marchar rumo a Jerusalem, origem da Primeira Cruzada.",
@@ -318,7 +340,7 @@ export const WORKS: Work[] = [
       "1095, Clermont -> Primeira Cruzada",
       "Promessa de remissao dos pecados",
       "Construcao do outro como barbaro: etnocentrismo que legitima violencia",
-      "Motivacoes entrelaçadas: religiosas, politicas e sociais",
+      "Motivacoes entrelacadas: religiosas, politicas e sociais",
     ],
     watchOut: [
       "Atribuir o discurso a outro sujeito (Lutero, Carlos Magno).",
@@ -328,104 +350,525 @@ export const WORKS: Work[] = [
     topics: ["urbano-ii", "cultura"],
   },
   {
-    id: "auto-compadecida",
-    title: "Auto da Compadecida",
+    id: "garimpo-yanomami",
+    title: "Garimpo de ouro na Amazonia: a origem da crise sanitaria Yanomami",
+    author: "Paulo Cesar Basta",
+    year: "2023",
+    discipline: "geografia",
+    genre: "Artigo cientifico/reportagem",
+    summary: [
+      "O texto analisa como o garimpo ilegal de ouro na Terra Indigena Yanomami provocou uma crise sanitaria: contaminacao por mercurio, destruicao de rios e desnutricao.",
+      "O autor relaciona o desmatamento e a invasao garimpeira a violacoes de direitos dos povos originarios e ao colapso de seus sistemas alimentares tradicionais.",
+    ],
+    keyIdeas: [
+      "Garimpo ilegal -> mercurio nos rios -> contaminacao da cadeia alimentar",
+      "Crise sanitaria: desnutricao, malaria, violencia contra os Yanomami",
+      "Relacao entre questao ambiental e direitos dos povos indigenas",
+    ],
+    watchOut: [
+      "Dizer que o garimpo afeta apenas o meio ambiente, sem consequencias humanas.",
+      "Atribuir a crise a causas naturais e nao a acao humana (causa-efeito).",
+    ],
+    topics: ["questao-ambiental", "pre-historia-brasil"],
+  },
+  {
+    id: "art5-constituicao",
+    title: "Incisos I a XII do Artigo 5o da Constituicao Federal",
+    author: "Constituicao da Republica Federativa do Brasil",
+    year: "1988",
+    discipline: "sociologia",
+    genre: "Texto legal",
+    summary: [
+      "Os primeiros doze incisos do Art. 5o da Constituicao Federal de 1988 estabelecem direitos e garantias fundamentais: igualdade perante a lei, liberdade de expressao, inviolabilidade da intimidade, entre outros.",
+      "O caput afirma que todos sao iguais perante a lei, sem distincao de qualquer natureza, e garante a inviolabilidade do direito a vida, a liberdade, a igualdade, a seguranca e a propriedade.",
+    ],
+    keyIdeas: [
+      "Igualdade formal: homens e mulheres sao iguais em direitos e obrigacoes (inciso I)",
+      "Principio da legalidade: ninguem sera obrigado a fazer ou deixar de fazer algo senao em virtude de lei (II)",
+      "Proibicao da tortura e do tratamento desumano (III)",
+      "Liberdade de expressao (IV) e direito de resposta (V)",
+    ],
+    watchOut: [
+      "Confundir igualdade formal (perante a lei) com igualdade material (de fato).",
+      "Dizer que a liberdade de expressao e absoluta e nao admite limites (absoluta).",
+    ],
+    topics: ["marcadores-sociais", "cultura"],
+  },
+  {
+    id: "cerrado-morrendo",
+    title: "O Cerrado esta morrendo",
+    author: "Varios autores, Revista Darcy n. 21",
+    year: "2019",
+    discipline: "geografia",
+    genre: "Reportagem / revista universitaria",
+    summary: [
+      "Reportagem da Revista Darcy (publicacao da UnB) que documenta a destruicao acelerada do bioma Cerrado pelo avanco do agronegocio, pecuaria e urbanizacao.",
+      "O texto destaca que o Cerrado e um dos biomas mais ameacados do Brasil, com apenas cerca de metade de sua area original preservada, e que abriga nascentes de grandes bacias hidrograficas.",
+    ],
+    keyIdeas: [
+      "Cerrado: segundo maior bioma do Brasil, berco das aguas (nascentes do Tocantins, Sao Francisco, Parana)",
+      "Desmatamento acelerado pelo agronegocio e expansao da fronteira agricola",
+      "Biodiversidade ameacada: muitas especies endemicas",
+    ],
+    watchOut: [
+      "Dizer que o Cerrado e um bioma pobre em biodiversidade (e um dos mais ricos).",
+      "Dizer que o desmatamento do Cerrado nao afeta recursos hidricos (afeta diretamente).",
+    ],
+    topics: ["biomas-cerrado", "questao-ambiental"],
+  },
+  // ======================= LITERATURAS =======================
+  {
+    id: "gregorio-vicios",
+    title: "Aos vicios",
+    author: "Gregorio de Matos",
+    year: "sec. XVII",
+    discipline: "literatura",
+    genre: "Poesia satirica (barroco)",
+    summary: [
+      "Soneto satirico em que Gregorio de Matos ataca os vicios da sociedade colonial baiana: hipocrisia, vaidade, corrupcao e falsa religiosidade.",
+      "O poeta usa ironia mordaz e linguagem crua para denunciar a elite local que se apresenta como virtuosa mas age de forma imoral.",
+    ],
+    keyIdeas: [
+      "Satira: critica social pela ironia e pelo humor acido",
+      "Barroco brasileiro: contrastes, antiteses (vicio x virtude)",
+      "Gregorio = Boca do Inferno: poeta que atacava todos os grupos sociais da Bahia colonial",
+    ],
+    watchOut: [
+      "Confundir poesia satirica com poesia lirica (a satirica critica, a lirica expressa sentimentos).",
+      "Dizer que Gregorio elogiava a sociedade colonial (ele a atacava).",
+    ],
+    topics: ["poesia-pas", "generos-literarios"],
+  },
+  {
+    id: "gregorio-caramurus",
+    title: "Aos caramurus da Bahia",
+    author: "Gregorio de Matos",
+    year: "sec. XVII",
+    discipline: "literatura",
+    genre: "Poesia satirica (barroco)",
+    summary: [
+      "Gregorio de Matos satiriza os caramurus — os descendentes dos primeiros colonizadores portugueses na Bahia — que se gabavam de nobreza e origens ilustres.",
+      "O poeta desmascara a hipocrisia dessas familias, mostrando que suas origens eram humildes e que sua riqueza vinha da exploracao colonial.",
+    ],
+    keyIdeas: [
+      "Caramurus: elite colonial que se dizia nobre mas tinha origens humildes",
+      "Desmistificacao da aristocracia colonial pela satira",
+      "Uso de linguagem popular e referencia a miscigenacao para provocar",
+    ],
+    watchOut: [
+      "Dizer que Gregorio celebrava os caramurus como herois (ele os ridicularizava).",
+      "Confundir caramurus com indigenas (caramurus eram descendentes de portugueses).",
+    ],
+    topics: ["poesia-pas", "colonizacao"],
+  },
+  {
+    id: "sermao-bom-ladrao",
+    title: "Sermao do Bom Ladrao (trechos)",
+    author: "Padre Antonio Vieira",
+    year: "1655",
+    discipline: "literatura",
+    genre: "Sermao (oratoria sacra / barroco)",
+    summary: [
+      "Vieira usa a figura do Bom Ladrao (Dimas, crucificado ao lado de Cristo) para fazer uma denuncia politica: compara os ladroes comuns com os ladroes grandes — governantes e poderosos que roubam paises inteiros.",
+      "O argumento central e que quem rouba pouco e enforcado, mas quem rouba muito e homenageado. A diferenca entre o ladrao e o governante injusto esta apenas na escala.",
+    ],
+    keyIdeas: [
+      "Genero: sermao — discurso religioso com funcao persuasiva",
+      "Tese: os maiores ladroes sao os que governam (critica ao poder colonial)",
+      "Estilo barroco: argumentacao engenhosa, antiteses, citacoes biblicas",
+      "Vieira: orador habilissimo que usava o pulpito para critica social",
+    ],
+    watchOut: [
+      "Dizer que Vieira defendia os ladroes comuns (ele os usa como contraste).",
+      "Dizer que o sermao e apenas religioso, sem dimensao politica (e profundamente politico).",
+      "Confundir Vieira com Gregorio de Matos (Vieira e prosador/orador; Gregorio e poeta).",
+    ],
+    topics: ["generos-literarios", "narrativa-pas", "colonizacao"],
+  },
+  {
+    id: "camoes-mudam-se",
+    title: "Mudam-se os tempos, mudam-se as vontades",
+    author: "Luis de Camoes",
+    year: "sec. XVI",
+    discipline: "literatura",
+    genre: "Soneto (Renascimento portugues)",
+    summary: [
+      "Soneto classico em que Camoes reflete sobre a passagem do tempo e a mutabilidade de tudo: sentimentos, desejos, o proprio mundo e o eu lirico.",
+      "O poeta conclui que a unica constante e a propria mudanca — tudo muda, inclusive a experiencia da mudanca.",
+    ],
+    keyIdeas: [
+      "Tema central: mutabilidade universal (tudo muda)",
+      "Estrutura: soneto (2 quartetos + 2 tercetos), decassilabos",
+      "Paradoxo final: a mudanca e a unica constante",
+      "Camoes: maior poeta da lingua portuguesa, autor de Os Lusiadas",
+    ],
+    watchOut: [
+      "Dizer que o poema celebra a estabilidade ou a permanencia (e sobre mudanca).",
+      "Confundir eu lirico com o autor (o eu lirico e a voz do poema, nao necessariamente Camoes).",
+    ],
+    topics: ["poesia-pas", "figuras-linguagem"],
+  },
+  {
+    id: "carta-caminha",
+    title: "Carta a el-Rei Dom Manoel sobre o achamento do Brasil (trechos)",
+    author: "Pero Vaz de Caminha",
+    year: "1500",
+    discipline: "literatura",
+    genre: "Carta / literatura informativa (Quinhentismo)",
+    summary: [
+      "Pero Vaz de Caminha, escrivao da frota de Cabral, relata ao rei de Portugal o primeiro contato com a terra e os povos que aqui viviam.",
+      "A carta descreve a paisagem, os costumes dos indigenas e contem um olhar europeu que oscila entre a admiracao e a visao colonizadora: os nativos sao descritos como inocentes e prontos para a conversao.",
+    ],
+    keyIdeas: [
+      "Primeiro documento escrito sobre o Brasil (1500)",
+      "Olhar europeu sobre o indigena: exotismo, inocencia, corpo nu",
+      "Intencao colonizadora: destaca a possibilidade de catequese e exploracao",
+      "Genero: carta de achamento (literatura informativa, nao ficcional)",
+    ],
+    watchOut: [
+      "Dizer que Caminha retrata os indigenas como iguais aos europeus (ha hierarquia implicita).",
+      "Dizer que a carta e literatura ficcional (e documento historico).",
+      "Dizer que Caminha era o capitao da frota (era o escrivao; o capitao era Cabral).",
+    ],
+    topics: ["generos-literarios", "colonizacao"],
+  },
+  {
+    id: "epopeia-gilgamesh",
+    title: "A Epopeia de Gilgamesh",
+    author: "Anonimo (Mesopotamia)",
+    year: "c. 2100 a.C.",
+    discipline: "literatura",
+    genre: "Epopeia (literatura antiga)",
+    summary: [
+      "Considerada a obra literaria mais antiga da humanidade, conta a historia de Gilgamesh, rei de Uruk (Mesopotamia), que busca a imortalidade apos a morte de seu amigo Enkidu.",
+      "A narrativa aborda temas universais: amizade, perda, a condicao mortal do ser humano e os limites do poder diante da morte.",
+    ],
+    keyIdeas: [
+      "Obra mais antiga da literatura mundial (escrita cuneiforme, sumeria/acadiana)",
+      "Gilgamesh: heroi epico que enfrenta seus proprios limites",
+      "Tema central: busca da imortalidade e aceitacao da finitude",
+      "Genero epopeia: narrativa heroica, em verso, com feitos grandiosos",
+    ],
+    watchOut: [
+      "Dizer que Gilgamesh conquista a imortalidade (ele fracassa e aceita a condicao mortal).",
+      "Dizer que e uma obra grega (e mesopotamica, anterior a Iliada e a Odisseia).",
+    ],
+    topics: ["generos-literarios", "existencia"],
+  },
+  {
+    id: "cancao-peregrina",
+    title: "Cancao Peregrina",
+    author: "Graca Grauna",
+    year: "1999",
+    discipline: "literatura",
+    genre: "Poesia indigena contemporanea",
+    summary: [
+      "Poema da escritora potiguara Graca Grauna que expressa a condicao de deslocamento e resistencia dos povos indigenas no Brasil contemporaneo.",
+      "A voz poetica transita entre a dor da exclusao e a forca de pertencer a uma terra e a uma memoria ancestral que resiste a colonizacao.",
+    ],
+    keyIdeas: [
+      "Literatura indigena contemporanea: voz propria, nao mediada pelo nao-indigena",
+      "Peregrinacao: deslocamento forcado, diasporas indigenas, luta por territorio",
+      "Resistencia pela palavra: a poesia como reafirmacao da identidade",
+    ],
+    watchOut: [
+      "Dizer que a poesia indigena e apenas oral ou folclorica (Graca Grauna e autora publicada).",
+      "Tratar a voz do poema como nostalgica sem acao (ha resistencia ativa).",
+    ],
+    topics: ["poesia-pas", "decolonialidade"],
+  },
+  {
+    id: "divina-comedia-hq",
+    title: "A Divina Comedia (HQ)",
+    author: "Dante Alighieri (adaptacao em quadrinhos)",
+    year: "sec. XIV / adapt. contemporanea",
+    discipline: "literatura",
+    genre: "Historia em quadrinhos (adaptacao de classico)",
+    summary: [
+      "Adaptacao em HQ do poema epico de Dante, que narra a viagem do autor pelo Inferno, Purgatorio e Paraiso, guiado por Virgilio e depois por Beatriz.",
+      "A obra original e um marco da literatura universal, escrita no seculo XIV em italiano (nao em latim), e reflete sobre pecado, justica divina e redencao.",
+    ],
+    keyIdeas: [
+      "Genero: HQ como adaptacao de classico (dialogo entre linguagens)",
+      "Dante viaja pelo Inferno (9 circulos), Purgatorio e Paraiso",
+      "Texto multimodal: combina narrativa verbal e visual",
+      "Temas: justica, pecado, livre-arbitrio, amor (Beatriz)",
+    ],
+    watchOut: [
+      "Dizer que Dante escreveu em latim (escreveu em italiano vulgar, decisao revolucionaria).",
+      "Confundir a HQ com a obra original (a HQ e uma adaptacao, com linguagem propria).",
+    ],
+    topics: ["generos-literarios", "intertextualidade"],
+  },
+  // ======================= TEATRO =======================
+  {
+    id: "medeia",
+    title: "Medeia",
+    author: "Euripides",
+    year: "431 a.C.",
+    discipline: "literatura",
+    genre: "Tragedia grega",
+    summary: [
+      "Tragedia de Euripides que narra a vinganca de Medeia apos ser abandonada por Jasao, que a troca por uma princesa de Corinto.",
+      "Medeia, estrangeira e feiticeira, mata a nova esposa de Jasao e os proprios filhos para destrui-lo completamente. A peca questiona a condicao da mulher, do estrangeiro e os limites da paixao.",
+    ],
+    keyIdeas: [
+      "Tragedia: genero dramatico que mostra a queda do heroi por uma falha (hybris)",
+      "Medeia: protagonista complexa — vitima e algoz ao mesmo tempo",
+      "Questoes de genero e alteridade: mulher, estrangeira, barbaro x civilizado",
+      "Euripides: tragediografo que dava voz a marginalizados (mulheres, escravos)",
+    ],
+    watchOut: [
+      "Dizer que Medeia e apenas vilã (Euripides a constroi como vitima tambem).",
+      "Confundir tragedia com drama qualquer (tragedia grega tem estrutura e funcao especificas: coro, catarse).",
+    ],
+    topics: ["generos-literarios", "artes-cenicas"],
+  },
+  {
+    id: "pena-e-lei",
+    title: "A pena e a lei",
     author: "Ariano Suassuna",
-    year: "1955",
+    year: "1959",
     discipline: "literatura",
-    genre: "Auto / peca teatral (comedia)",
+    genre: "Peca teatral (comedia / auto popular)",
     summary: [
-      "Peca em tres atos ambientada no sertao nordestino. Os protagonistas Joao Grilo e Chico sao tipos populares: espertos, pobres e famintos.",
-      "Joao Grilo usa a astucia para sobreviver e enganar os poderosos (padre, bispo, padeiro e sua mulher).",
-      "No terceiro ato (Julgamento), os personagens morrem e sao levados ao tribunal divino. A Compadecida (Nossa Senhora) intercede pelos pecadores com misericordia.",
+      "Peca em tres atos de Ariano Suassuna que mistura elementos do auto medieval, do teatro de mamulengos e do cordel nordestino.",
+      "A obra satiriza as relacoes de poder no sertao e o contraste entre a justica dos homens (a pena — castigo) e a lei divina (misericordia). Personagens-tipo representam o povo, o coronel, o padre e a autoridade.",
     ],
     keyIdeas: [
-      "Genero: auto (teatro de tradicao medieval com elementos populares)",
-      "Joao Grilo: anti-heroi picaresco que usa a esperteza contra a exploracao",
-      "Julgamento: satira e critica social com desfecho de misericordia",
-      "Fusao de cordel + auto vicentino + religiosidade popular",
+      "Titulo: pena (castigo humano) x lei (justica divina) — tensao entre as duas",
+      "Teatro popular brasileiro: raizes no auto medieval, no cordel e no mamulengo",
+      "Personagens-tipo do sertao: coronel, padre, cangaceiro, retirante",
+      "Suassuna: Movimento Armorial — valorizar a arte popular nordestina",
     ],
     watchOut: [
-      "Dizer que Joao Grilo e heroi tragico (e anti-heroi picaresco).",
-      "Atribuir a peca ao genero romance (e auto/teatro).",
-      "Dizer que a Compadecida condena os pecadores (ela intercede por eles).",
+      "Confundir com o Auto da Compadecida (sao obras diferentes do mesmo autor).",
+      "Dizer que Suassuna critica a religiosidade popular (ele a valoriza).",
     ],
-    topics: ["narrativa-pas", "generos-literarios", "artes-cenicas"],
+    topics: ["artes-cenicas", "generos-literarios"],
   },
+  // ======================= MUSICAS =======================
   {
-    id: "morte-vida-severina",
-    title: "Morte e Vida Severina",
-    author: "Joao Cabral de Melo Neto",
-    year: "1955",
-    discipline: "literatura",
-    genre: "Poema dramatico / auto de Natal",
-    summary: [
-      "Poema narrativo que acompanha o retirante Severino, que foge da seca e da morte no sertao e caminha ate o Recife em busca de vida melhor.",
-      "No caminho, Severino encontra apenas morte: enterros, rezadeiras, cemiterios. Ao chegar ao Recife, descobre a mesma miseria.",
-      "No final, o nascimento de uma crianca restaura a esperanca: a vida, mesmo severina, resiste e renasce.",
-    ],
-    keyIdeas: [
-      "Severino = retirante que encarna a condicao de vida severina",
-      "Percurso sertao -> litoral: esperanca que se frustra e se reconstroi",
-      "Linguagem seca, precisa, sem ornamentos — coerente com o tema",
-      "Auto de Natal no final: nascimento como afirmacao da vida",
-    ],
-    watchOut: [
-      "Dizer que o poema celebra a migracao como solucao (a chegada ao Recife frustra).",
-      "Confundir o genero: nao e romance; e poema dramatico.",
-      "Dizer que o desfecho e pessimista (o nascimento reafirma a vida).",
-    ],
-    topics: ["poesia-pas", "narrativa-pas", "generos-literarios"],
-  },
-  {
-    id: "aleijadinho",
-    title: "Aleijadinho e o Barroco Mineiro",
-    author: "Antonio Francisco Lisboa (Aleijadinho)",
-    year: "sec. XVIII",
+    id: "canto-escravos",
+    title: "Canto dos Escravos - Canto I",
+    author: "Clementina de Jesus",
+    year: "1982",
     discipline: "artes",
-    genre: "Escultura e arquitetura",
+    genre: "Musica (canto afro-brasileiro)",
     summary: [
-      "Antonio Francisco Lisboa, o Aleijadinho (c. 1738-1814), foi o maior expoente do barroco e do rococo em Minas Gerais.",
-      "Suas obras mais conhecidas sao os Doze Profetas em pedra-sabao no Santuario de Congonhas e as capelas dos Passos da Paixao.",
-      "O estilo combina o dramatismo barroco com tracos do rococo (leveza, curvas, ornamentacao delicada).",
+      "Gravacao de cantos de trabalho e de resistencia originarios de comunidades negras de Minas Gerais, interpretados por Clementina de Jesus com voz crua, sem acompanhamento orquestral.",
+      "Os cantos preservam a memoria da escravidao e a forca cultural africana no Brasil: ritmos, melodias e palavras de origem banto que sobreviveram seculos.",
     ],
     keyIdeas: [
-      "Barroco mineiro: dramatismo, contraste, religiosidade",
-      "Profetas de Congonhas: pedra-sabao, expressividade monumental",
-      "Rococo: leveza e ornamentacao que se fundem ao barroco",
-      "Arte colonial brasileira com linguagem propria, nao mera copia europeia",
+      "Patrimonio imaterial: cantos transmitidos oralmente por geracoes",
+      "Clementina de Jesus: voz fundamental da musica negra brasileira",
+      "Resistencia cultural: a musica como forma de preservar identidade sob opressao",
     ],
     watchOut: [
-      "Dizer que Aleijadinho era europeu ou copiava sem criacao propria.",
-      "Classificar como apenas barroco, ignorando o rococo.",
-      "Dizer que a doenca o impediu de trabalhar (ele adaptou os instrumentos).",
+      "Dizer que os cantos sao composicoes de Clementina (ela interpreta tradicoes coletivas anonimas).",
+      "Tratar como simples folclore, ignorando a dimensao de resistencia (troca-sujeito).",
     ],
-    topics: ["arte-brasileira", "patrimonio-cultural"],
+    topics: ["musica-pas", "escravidao-resistencia"],
   },
   {
-    id: "villa-lobos",
-    title: "Villa-Lobos e o nacionalismo musical",
-    author: "Heitor Villa-Lobos",
-    year: "sec. XX",
+    id: "saga-amazonia",
+    title: "Saga da Amazonia (versao Socorro Lira)",
+    author: "Vital Farias",
+    year: "1984 / regravacao",
     discipline: "artes",
-    genre: "Musica erudita / nacionalismo musical",
+    genre: "Musica (MPB / nordestina)",
     summary: [
-      "Heitor Villa-Lobos (1887-1959) e o maior compositor brasileiro. Integrou o movimento modernista e participou da Semana de Arte Moderna de 1922.",
-      "Sua obra funde musica erudita europeia (Bach, impressionismo frances) com ritmos e melodias brasileiros. As Bachianas Brasileiras sao o exemplo mais celebre.",
-      "Criou o canto orfeonico nas escolas publicas, levando a musica coral a milhoes de estudantes durante o governo Vargas.",
+      "Cancao narrativa que conta a historia da destruicao da floresta amazonica pelo avanco da colonizacao, do garimpo e do desmatamento.",
+      "A letra acompanha a transformacao da paisagem e a expulsao dos povos que nela viviam, usando linguagem poetica e tom de denuncia.",
     ],
     keyIdeas: [
-      "Nacionalismo musical: fusao erudito europeu + popular brasileiro",
-      "Bachianas Brasileiras: dialogo entre Bach e musica brasileira",
-      "Semana de 22: Villa-Lobos no modernismo",
-      "Canto orfeonico: projeto de educacao musical nas escolas",
+      "Musica de protesto/denuncia ambiental e social",
+      "Narrativa cronologica da destruicao: da floresta intacta ao desmatamento",
+      "Dialogo com questoes ambientais e direitos dos povos da floresta",
     ],
     watchOut: [
-      "Dizer que Villa-Lobos rejeitava toda influencia europeia (dialogava com Bach).",
-      "Dizer que ele compunha apenas musica popular (e predominantemente erudita).",
-      "Atribuir o canto orfeonico a outro compositor.",
+      "Dizer que a musica celebra o progresso na Amazonia (e denuncia).",
+      "Confundir o compositor (Vital Farias) com a interprete da versao do PAS (Socorro Lira).",
     ],
-    topics: ["musica-pas", "patrimonio-cultural"],
+    topics: ["musica-pas", "questao-ambiental"],
+  },
+  {
+    id: "obrigado-darcy",
+    title: "Obrigado Darcy (O Brasil que vai alem)",
+    author: "Emicida",
+    year: "2020",
+    discipline: "artes",
+    genre: "Musica (rap / hip-hop brasileiro)",
+    summary: [
+      "Emicida homenageia o antropologo Darcy Ribeiro e sua visao de um Brasil plural, desigual e potente. A letra celebra a diversidade cultural brasileira e denuncia as desigualdades persistentes.",
+      "A musica mistura referencias a historia, a cultura popular e a luta antirracista, num estilo que combina rap com melodia e samples de musica brasileira.",
+    ],
+    keyIdeas: [
+      "Homenagem a Darcy Ribeiro: pensador da identidade e da educacao brasileira",
+      "Diversidade como forca: o Brasil que vai alem dos estereotipos",
+      "Rap como genero de reflexao social e politica",
+    ],
+    watchOut: [
+      "Dizer que Emicida rejeita a cultura brasileira (ele a celebra, criticando as desigualdades).",
+      "Confundir Darcy Ribeiro com outro intelectual (troca-sujeito).",
+    ],
+    topics: ["musica-pas", "marcadores-sociais"],
+  },
+  {
+    id: "palmares-1999",
+    title: "Palmares 1999",
+    author: "Natiruts",
+    year: "1999",
+    discipline: "artes",
+    genre: "Musica (reggae brasiliense)",
+    summary: [
+      "Musica do Natiruts (banda de reggae de Brasilia) que atualiza o simbolo de Palmares — maior quilombo da historia do Brasil — para o contexto contemporaneo.",
+      "A letra conecta a resistencia historica de Zumbi a luta contra o racismo nos anos 1990, afirmando identidade negra e igualdade.",
+    ],
+    keyIdeas: [
+      "Palmares e Zumbi: simbolos de resistencia negra no Brasil",
+      "Atualizacao historica: do quilombo colonial a luta antirracista contemporanea",
+      "Reggae brasiliense: genero musical de Brasilia com raizes jamaicanas",
+    ],
+    watchOut: [
+      "Dizer que a musica trata apenas do passado historico (ela faz ponte com o presente).",
+      "Dizer que Palmares foi um movimento pacifico (houve resistencia armada).",
+    ],
+    topics: ["musica-pas", "escravidao-resistencia"],
+  },
+  // ======================= ARTES VISUAIS =======================
+  {
+    id: "serra-capivara",
+    title: "Toca da Entrada do Baixao da Vaca, Serra da Capivara",
+    author: "Arte rupestre (anonimo pre-historico)",
+    year: "c. 12 000-6 000 a.C.",
+    discipline: "artes",
+    genre: "Arte rupestre / pintura parietal",
+    summary: [
+      "Sitio arqueologico no Parque Nacional da Serra da Capivara (Piaui), Patrimonio da Humanidade pela UNESCO, com pinturas rupestres que estao entre as mais antigas das Americas.",
+      "As pinturas retratam cenas de caca, danca, rituais e animais, testemunhando a presenca humana no territorio brasileiro ha milhares de anos.",
+    ],
+    keyIdeas: [
+      "Arte rupestre: primeira forma de expressao artistica humana no Brasil",
+      "Serra da Capivara: Patrimonio Mundial, pesquisas de Niede Guidon",
+      "Ocupacao humana antiga nas Americas: evidencias que desafiam teorias tradicionais",
+    ],
+    watchOut: [
+      "Dizer que nao havia seres humanos no Brasil antes da chegada dos europeus.",
+      "Dizer que arte rupestre e primitiva ou sem significado (ha organizacao e simbolismo).",
+    ],
+    topics: ["arte-brasileira", "pre-historia-brasil"],
+  },
+  {
+    id: "manto-tupinamba",
+    title: "Manto tupinamba",
+    author: "Arte plumaria tupinamba",
+    year: "sec. XVI-XVII",
+    discipline: "artes",
+    genre: "Arte plumaria / indumentaria ritual indigena",
+    summary: [
+      "Manto cerimonial feito com penas vermelhas de guara (ibis-escarlate), usado por lideres tupinamba em rituais. E uma das pecas indigenas mais raras do mundo.",
+      "O exemplar do Museu Nacional do Rio de Janeiro (destruido no incendio de 2018, mas outros existem na Europa) e simbolo da sofisticacao artistica dos povos originarios e da pilhagem colonial.",
+    ],
+    keyIdeas: [
+      "Arte plumaria: tecnica sofisticada que exige conhecimento da natureza",
+      "Funcao ritual: o manto conferia poder e prestigio ao lider",
+      "Patrimonio indigena em museus europeus: questao da repatriacao",
+    ],
+    watchOut: [
+      "Dizer que os tupinamba nao tinham producao artistica elaborada (o manto prova o contrario).",
+      "Tratar o manto como mero artesanato, ignorando sua funcao ritual e simbolica.",
+    ],
+    topics: ["arte-brasileira", "pre-historia-brasil", "patrimonio-cultural"],
+  },
+  {
+    id: "coliseu",
+    title: "Coliseu ou Anfiteatro Flaviano",
+    author: "Arquitetura romana",
+    year: "70-80 d.C.",
+    discipline: "artes",
+    genre: "Arquitetura monumental (Roma Antiga)",
+    summary: [
+      "O Coliseu de Roma e o maior anfiteatro ja construido, capaz de abrigar cerca de 50 mil espectadores para jogos de gladiadores, caca a animais e espetaculos publicos.",
+      "Construido pela dinastia Flavia, representa o poder do Imperio Romano e a engenharia avancada (arcos, concreto, sistema de galerias). Tambem levanta questoes sobre violencia como espetaculo.",
+    ],
+    keyIdeas: [
+      "Anfiteatro: forma eliptica (arena central + arquibancada), diferente do teatro grego (semicirculo)",
+      "Engenharia romana: arcos, abobadas, concreto — inovacoes que permitiram escala monumental",
+      "Funcao politica: panem et circenses (pao e circo) — entretenimento como controle social",
+    ],
+    watchOut: [
+      "Dizer que o Coliseu e um teatro (e um anfiteatro — diferenca tecnica importante).",
+      "Dizer que foi construido por escravos gregos (foi pela dinastia Flavia com trabalho diverso, incluindo escravos judaicos).",
+    ],
+    topics: ["patrimonio-cultural", "arte-brasileira"],
+  },
+  // ======================= AUDIOVISUAIS =======================
+  {
+    id: "guerras-brasil",
+    title: "Guerras do Brasil - Episodio 1: as guerras de conquista",
+    author: "Luiz Bolognesi (direcao)",
+    year: "2018",
+    discipline: "historia",
+    genre: "Documentario (serie Netflix)",
+    summary: [
+      "Primeiro episodio da serie documental que reinterpreta a historia do Brasil a partir de seus conflitos. Foca nas guerras de conquista entre europeus e povos indigenas no seculo XVI.",
+      "O documentario da voz a historiadores e liderancas indigenas, contrastando a narrativa oficial de 'descobrimento pacifico' com a realidade de violencia, escravizacao e resistencia.",
+    ],
+    keyIdeas: [
+      "Conquista, nao descobrimento: revisao critica da narrativa oficial",
+      "Resistencia indigena: os povos originarios nao foram passivos",
+      "Multiplas vozes: historiadores, indigenas, fontes primarias",
+    ],
+    watchOut: [
+      "Dizer que o documentario apresenta a colonizacao como pacifica (e o contrario).",
+      "Dizer que os indigenas nao resistiram a conquista (houve intensa resistencia).",
+    ],
+    topics: ["colonizacao", "pre-historia-brasil"],
+  },
+  {
+    id: "falas-terra",
+    title: "Falas da Terra",
+    author: "Antonia Prado, Felipe Herzog, Daniel Munduruku e outros",
+    year: "2021",
+    discipline: "historia",
+    genre: "Documentario (Globo Filmes)",
+    summary: [
+      "Documentario que reune depoimentos de liderancas indigenas de diversas etnias sobre suas lutas, culturas e visoes de mundo.",
+      "O filme da protagonismo as vozes indigenas, que falam em primeira pessoa sobre territorio, espiritualidade, resistencia e a relacao com a terra.",
+    ],
+    keyIdeas: [
+      "Protagonismo indigena: sao os proprios indigenas que contam suas historias",
+      "Diversidade de etnias e culturas indigenas no Brasil",
+      "Terra como sujeito, nao como recurso: cosmologia indigena",
+    ],
+    watchOut: [
+      "Tratar os povos indigenas como um grupo homogeneo (ha centenas de etnias distintas).",
+      "Dizer que o documentario e narrado por nao-indigenas (as 'falas' sao deles).",
+    ],
+    topics: ["decolonialidade", "pre-historia-brasil"],
+  },
+  {
+    id: "terraplanismo-tedx",
+    title: "Terraplanismo, pos-verdade e as promessas nao cumpridas da modernidade",
+    author: "Mariana Alvim",
+    year: "2019",
+    discipline: "conceitos-de-texto",
+    genre: "Palestra TEDx",
+    summary: [
+      "Palestra que analisa o fenomeno do terraplanismo como sintoma de uma crise de confianca nas instituicoes e na ciencia, ligada ao conceito de pos-verdade.",
+      "A palestrante argumenta que a modernidade prometeu progresso, racionalidade e igualdade, mas nao cumpriu plenamente essas promessas, abrindo espaco para teorias conspiratorias e negacionismo.",
+    ],
+    keyIdeas: [
+      "Pos-verdade: emocoes e crencas pessoais pesam mais que fatos objetivos",
+      "Terraplanismo como sintoma, nao como causa: desconfianca nas instituicoes",
+      "Modernidade: promessas de progresso e racionalidade parcialmente nao cumpridas",
+    ],
+    watchOut: [
+      "Dizer que a palestra defende o terraplanismo (ela o analisa como fenomeno social).",
+      "Dizer que a pos-verdade e um problema apenas de pessoas sem instrucao (atinge todos os grupos).",
+    ],
+    topics: ["interpretacao", "pensamento-critico"],
   },
 ];
 
@@ -833,7 +1276,7 @@ export const QUESTIONS: Question[] = [
     difficulty: 1,
   },
   {
-    id: "lit-02", discipline: "literatura", topic: "generos-literarios", workId: "auto-compadecida", type: "A",
+    id: "lit-02", discipline: "literatura", topic: "generos-literarios", type: "A",
     baseText: "O Auto da Compadecida, de Ariano Suassuna, retoma a tradicao medieval do auto — peca de fundo religioso ou moralizante — e a funde com o humor popular nordestino, o cordel e o mamulengo.",
     baseSource: "Adaptado de estudos sobre Ariano Suassuna.",
     statement: "O Auto da Compadecida pertence ao genero narrativo realista, sem qualquer elemento fantastico ou religioso.",
@@ -872,7 +1315,7 @@ export const QUESTIONS: Question[] = [
     difficulty: 2,
   },
   {
-    id: "lit-05", discipline: "literatura", topic: "poesia-pas", workId: "morte-vida-severina", type: "A",
+    id: "lit-05", discipline: "literatura", topic: "poesia-pas", type: "A",
     baseText: "Em Morte e Vida Severina, Joao Cabral de Melo Neto emprega uma linguagem seca e precisa, sem ornamentos, coerente com a aridez do sertao e a dureza da vida do retirante.",
     baseSource: "Adaptado de estudos sobre Joao Cabral de Melo Neto.",
     statement: "A linguagem de Morte e Vida Severina e ornamentada e rebuscada, tipica do parnasianismo, visando demonstrar erudicao formal.",
@@ -883,7 +1326,7 @@ export const QUESTIONS: Question[] = [
     difficulty: 1,
   },
   {
-    id: "lit-06", discipline: "literatura", topic: "poesia-pas", workId: "morte-vida-severina", type: "C",
+    id: "lit-06", discipline: "literatura", topic: "poesia-pas", type: "C",
     baseText: "O titulo Morte e Vida Severina inverte a ordem natural 'vida e morte'. Essa inversao reflete o tema da obra: no sertao nordestino, a morte precede a vida e a acompanha desde o nascimento.",
     baseSource: "Texto-base elaborado para fins didaticos.",
     statement: "A inversao no titulo da obra tem como principal efeito de sentido:",
@@ -911,7 +1354,7 @@ export const QUESTIONS: Question[] = [
     difficulty: 1,
   },
   {
-    id: "lit-08", discipline: "literatura", topic: "narrativa-pas", workId: "auto-compadecida", type: "C",
+    id: "lit-08", discipline: "literatura", topic: "narrativa-pas", type: "C",
     baseText: "No Auto da Compadecida, Joao Grilo usa a astucia para sobreviver num mundo de poderosos hipocritas. Pobre e faminto, ele engana padre, bispo e padeiro. No julgamento final, a Compadecida intercede por ele.",
     baseSource: "Adaptado de Ariano Suassuna, Auto da Compadecida (1955).",
     statement: "Joao Grilo pode ser classificado como:",
@@ -1080,7 +1523,7 @@ export const QUESTIONS: Question[] = [
   },
   // ======================= ARTES (10) =======================
   {
-    id: "art-01", discipline: "artes", topic: "arte-brasileira", workId: "aleijadinho", type: "A",
+    id: "art-01", discipline: "artes", topic: "arte-brasileira", type: "A",
     baseText: "Aleijadinho (Antonio Francisco Lisboa) e o maior nome do barroco e do rococo em Minas Gerais. Suas esculturas dos Doze Profetas em pedra-sabao, no Santuario de Congonhas, sao patrimonio mundial da UNESCO.",
     baseSource: "Adaptado de estudos sobre arte colonial brasileira.",
     statement: "As esculturas dos Profetas de Congonhas foram feitas por artistas europeus enviados por Portugal e nao possuem qualquer influencia local.",
@@ -1102,7 +1545,7 @@ export const QUESTIONS: Question[] = [
     difficulty: 1,
   },
   {
-    id: "art-03", discipline: "artes", topic: "musica-pas", workId: "villa-lobos", type: "C",
+    id: "art-03", discipline: "artes", topic: "musica-pas", type: "C",
     baseText: "Villa-Lobos compos as Bachianas Brasileiras, serie de nove suites que fundem a linguagem de Johann Sebastian Bach com melodias e ritmos populares brasileiros. A obra simboliza o nacionalismo musical modernista.",
     baseSource: "Adaptado de estudos sobre Heitor Villa-Lobos.",
     statement: "As Bachianas Brasileiras de Villa-Lobos representam:",
@@ -1119,7 +1562,7 @@ export const QUESTIONS: Question[] = [
     difficulty: 1,
   },
   {
-    id: "art-04", discipline: "artes", topic: "musica-pas", workId: "villa-lobos", type: "A",
+    id: "art-04", discipline: "artes", topic: "musica-pas", type: "A",
     baseText: "Villa-Lobos criou o canto orfeonico, projeto de educacao musical que levou o canto coral as escolas publicas brasileiras nas decadas de 1930 e 1940, durante o governo Vargas.",
     baseSource: "Adaptado de estudos sobre educacao musical no Brasil.",
     statement: "O canto orfeonico foi um projeto educacional idealizado por Mario de Andrade e implantado exclusivamente em escolas particulares de Sao Paulo.",
@@ -1191,7 +1634,7 @@ export const QUESTIONS: Question[] = [
     difficulty: 1,
   },
   {
-    id: "art-10", discipline: "artes", topic: "arte-brasileira", workId: "aleijadinho", type: "C",
+    id: "art-10", discipline: "artes", topic: "arte-brasileira", type: "C",
     baseText: "O barroco brasileiro, especialmente em Minas Gerais, desenvolveu caracteristicas proprias: uso da pedra-sabao, integracao com a paisagem local, expressividade intensa. Aleijadinho e o maior nome desse barroco mineiro.",
     baseSource: "Texto-base elaborado para fins didaticos.",
     statement: "O barroco mineiro se distingue do barroco europeu porque:",
