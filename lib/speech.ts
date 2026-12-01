@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Motor de fala do Tigrim + fonte de lip-sync.
+ * Motor de fala do Spike + fonte de lip-sync.
  *
  * Ordem de tentativa para cada fala:
  *  1. Áudio pré-gravado (avatarConfig.audioClips[key])        → RMS real via AnalyserNode

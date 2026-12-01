@@ -149,7 +149,7 @@ export function ResultView() {
           <Card>
             <CardHeader>
               <CardTitle>Sugestão de estudo</CardTitle>
-              <CardDescription>O Tigrim priorizou o que mais vai render na sua nota.</CardDescription>
+              <CardDescription>O Spike priorizou o que mais vai render na sua nota.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {weak.length === 0 ? (

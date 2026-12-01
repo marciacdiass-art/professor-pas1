@@ -9,7 +9,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Professor PAS 1 — Todas as matérias", template: "%s · Professor PAS 1" },
   description:
-    "Professor particular interativo para o PAS 1 da UnB: quizzes no estilo Cebraspe de Filosofia, Sociologia, Literatura, Conceitos de Texto, Artes, Geografia e História, com o avatar Tigrim que fala, explica e reage.",
+    "Professor particular interativo para o PAS 1 da UnB: quizzes no estilo Cebraspe de Filosofia, Sociologia, Literatura, Conceitos de Texto, Artes, Geografia e História, com o avatar Spike que fala, explica e reage.",
   applicationName: "Professor PAS 1",
 };
 

@@ -1,10 +1,14 @@
 "use client";
 
 /**
- * Mascote Tigre em SVG — estilo cartoon 3D baseado na referência visual.
+ * Mascote Spike — fantasminha simpático em SVG.
  *
- * Tigre antropomórfico com jaqueta vermelha com zíper, shorts vermelhos
- * com bolsos cargo, patas brancas e olhos turquesa.
+ * Fantasma cartoon com espinhos no topo da cabeça, olhos grandes expressivos,
+ * corpo flutuante com cauda ondulada.
+ *  - respiração/bobbing e piscadas (CSS)
+ *  - olhos seguem o cursor (pointermove → transform via ref)
+ *  - LIP-SYNC: lê o lipSyncBus a cada frame e altera a abertura da boca
+ *  - estados: idle, neutral, happy, thinking, pointing
  */
 import { useEffect, useRef } from "react";
 import { useMouthValue } from "@/hooks/useAvatarLipSync";
@@ -32,9 +36,9 @@ export function ClaudezinhoSprite({ mood, speaking, className, onClick, size = 2
     if (!m || !t) return;
     const open = 1.2 + v * 10;
     m.setAttribute("ry", open.toFixed(2));
-    m.setAttribute("rx", (6.5 + v * 3).toFixed(2));
+    m.setAttribute("rx", (7 + v * 3).toFixed(2));
     t.setAttribute("ry", Math.max(0, open * 0.45 - 1).toFixed(2));
-    t.setAttribute("cy", (133 + open * 0.45).toFixed(2));
+    t.setAttribute("cy", (158 + open * 0.45).toFixed(2));
   });
 
   useEffect(() => {
@@ -48,7 +52,7 @@ export function ClaudezinhoSprite({ mood, speaking, className, onClick, size = 2
       if (!svg) return;
       const r = svg.getBoundingClientRect();
       const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height * 0.3);
+      const dy = e.clientY - (r.top + r.height * 0.35);
       const d = Math.hypot(dx, dy) || 1;
       const k = Math.min(1, d / 500);
       tx = (dx / d) * k;
@@ -76,279 +80,142 @@ export function ClaudezinhoSprite({ mood, speaking, className, onClick, size = 2
   return (
     <svg
       ref={rootRef}
-      viewBox="0 0 240 320"
+      viewBox="0 0 240 300"
       width={size}
-      height={(size * 320) / 240}
+      height={(size * 300) / 240}
       className={cn("select-none overflow-visible", onClick && "cursor-pointer", className)}
       onClick={onClick}
       aria-hidden="true"
       focusable="false"
     >
       <defs>
-        <radialGradient id="tg-fur" cx="45%" cy="30%" r="75%">
-          <stop offset="0%" stopColor="#FCBF49" />
-          <stop offset="50%" stopColor="#F5921A" />
-          <stop offset="100%" stopColor="#D87010" />
+        <radialGradient id="sp-body" cx="40%" cy="30%" r="75%">
+          <stop offset="0%" stopColor="#E8DFF8" />
+          <stop offset="50%" stopColor="#C9B8F0" />
+          <stop offset="100%" stopColor="#A48DD8" />
         </radialGradient>
-        <radialGradient id="tg-face" cx="50%" cy="40%" r="65%">
-          <stop offset="0%" stopColor="#FCC95C" />
-          <stop offset="60%" stopColor="#F5A030" />
-          <stop offset="100%" stopColor="#E08018" />
+        <radialGradient id="sp-face-glow" cx="50%" cy="45%" r="50%">
+          <stop offset="0%" stopColor="#F0EAFF" />
+          <stop offset="100%" stopColor="#D8CCF0" opacity="0" />
         </radialGradient>
-        <radialGradient id="tg-muzzle" cx="50%" cy="40%" r="70%">
-          <stop offset="0%" stopColor="#fffef8" />
-          <stop offset="100%" stopColor="#f5e8d4" />
+        <radialGradient id="sp-eye-iris" cx="45%" cy="40%" r="55%">
+          <stop offset="0%" stopColor="#9B6EF0" />
+          <stop offset="60%" stopColor="#7B4ED8" />
+          <stop offset="100%" stopColor="#5C30B8" />
         </radialGradient>
-        <radialGradient id="tg-eye-iris" cx="45%" cy="40%" r="55%">
-          <stop offset="0%" stopColor="#5EE0D0" />
-          <stop offset="60%" stopColor="#2CB8A8" />
-          <stop offset="100%" stopColor="#1A9088" />
-        </radialGradient>
-        <linearGradient id="tg-jacket" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#E83838" />
-          <stop offset="100%" stopColor="#C02020" />
-        </linearGradient>
-        <linearGradient id="tg-shorts" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#D52828" />
-          <stop offset="100%" stopColor="#B01818" />
+        <linearGradient id="sp-spike" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stopColor="#A48DD8" />
+          <stop offset="100%" stopColor="#7B5EC8" />
         </linearGradient>
       </defs>
 
-      {/* sombra no chão */}
-      <ellipse cx="120" cy="314" rx="52" ry="6" fill="currentColor" opacity="0.12" className="motion-safe:animate-[pulse_3.2s_ease-in-out_infinite]" />
+      {/* sombra flutuante */}
+      <ellipse cx="120" cy="288" rx="40" ry="8" fill="currentColor" opacity="0.1" className="motion-safe:animate-[pulse_3.2s_ease-in-out_infinite]" />
 
       <g className="origin-bottom motion-safe:animate-bob" style={{ transformBox: "fill-box" }}>
 
-        {/* ===== CAUDA ===== */}
-        <g style={{
-          transformOrigin: "168px 210px",
-          transform: happy ? "rotate(-10deg)" : thinking ? "rotate(6deg)" : "rotate(0deg)",
-          transition: "transform 400ms ease",
-        }}>
-          <path d="M166 208 Q194 186 210 158 Q218 140 226 134 Q232 130 230 136 Q226 148 220 164" stroke="#F5921A" strokeWidth="13" strokeLinecap="round" fill="none" />
-          <path d="M166 208 Q194 186 210 158 Q218 140 226 134" stroke="#D87010" strokeWidth="15" strokeLinecap="round" fill="none" opacity="0.25" />
-          <g stroke="#5A2800" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.6">
-            <path d="M186 192 Q190 188 194 190" />
-            <path d="M200 174 Q204 168 208 170" />
-            <path d="M214 156 Q218 150 222 152" />
-          </g>
+        {/* ===== CORPO DO FANTASMA ===== */}
+        {/* corpo principal — forma de fantasma com cauda ondulada */}
+        <path
+          d="M120 55
+             C170 55 195 90 195 135
+             L195 210
+             Q195 230 185 240
+             Q175 250 170 242
+             Q165 234 155 244
+             Q145 254 138 244
+             Q130 234 120 246
+             Q110 234 102 244
+             Q95 254 85 244
+             Q75 234 70 242
+             Q65 250 55 240
+             Q45 230 45 210
+             L45 135
+             C45 90 70 55 120 55 Z"
+          fill="url(#sp-body)"
+          stroke="#9878C8"
+          strokeWidth="1.5"
+          opacity="0.95"
+        />
+
+        {/* brilho do corpo (efeito translúcido) */}
+        <ellipse cx="100" cy="130" rx="35" ry="50" fill="url(#sp-face-glow)" opacity="0.5" />
+
+        {/* barriguinha mais clara */}
+        <ellipse cx="120" cy="170" rx="38" ry="45" fill="#EDE5FA" opacity="0.4" />
+
+        {/* ===== ESPINHOS (Spike!) ===== */}
+        <g fill="url(#sp-spike)" stroke="#7050B0" strokeWidth="1.2">
+          <path d="M90 60 Q88 32 82 20 Q86 28 92 38 Q94 42 96 55 Z" />
+          <path d="M108 52 Q104 18 100 4 Q106 16 110 30 Q112 38 114 48 Z" />
+          <path d="M126 48 Q128 12 132 0 Q130 14 128 30 Q126 38 126 46 Z" />
+          <path d="M142 52 Q146 22 150 10 Q148 24 144 38 Q142 44 140 50 Z" />
+          <path d="M154 60 Q158 38 162 28 Q158 36 154 46 Q152 52 150 58 Z" />
         </g>
 
-        {/* ===== PERNAS (mais longas e proporcionais) ===== */}
-        {/* perna esquerda */}
-        <g>
-          {/* coxa fur */}
-          <path d="M92 252 L88 278 Q86 284 90 286 L108 286 Q112 284 110 278 L106 252 Z" fill="#F5921A" />
-          {/* shorts */}
-          <rect x="88" y="248" width="26" height="20" rx="4" fill="url(#tg-shorts)" />
-          {/* bolso cargo */}
-          <rect x="91" y="254" width="12" height="9" rx="2" fill="#A01818" stroke="#801414" strokeWidth="0.8" />
-          <line x1="91" y1="259" x2="103" y2="259" stroke="#801414" strokeWidth="0.6" />
-          {/* pata branca */}
-          <path d="M86 286 Q84 294 88 298 L110 298 Q114 294 112 286 Z" fill="#FFF8F0" stroke="#E8D8C8" strokeWidth="1.2" />
-          <circle cx="91" cy="298" r="4.5" fill="#F0E4D8" stroke="#D8C8B8" strokeWidth="0.8" />
-          <circle cx="99" cy="300" r="4.5" fill="#F0E4D8" stroke="#D8C8B8" strokeWidth="0.8" />
-          <circle cx="107" cy="298" r="4.5" fill="#F0E4D8" stroke="#D8C8B8" strokeWidth="0.8" />
-          <ellipse cx="99" cy="293" rx="7" ry="3.5" fill="#E8B8A0" opacity="0.4" />
-        </g>
-        {/* perna direita */}
-        <g>
-          <path d="M134 252 L130 278 Q128 284 132 286 L150 286 Q154 284 152 278 L148 252 Z" fill="#F5921A" />
-          <rect x="130" y="248" width="26" height="20" rx="4" fill="url(#tg-shorts)" />
-          <rect x="141" y="254" width="12" height="9" rx="2" fill="#A01818" stroke="#801414" strokeWidth="0.8" />
-          <line x1="141" y1="259" x2="153" y2="259" stroke="#801414" strokeWidth="0.6" />
-          <path d="M128 286 Q126 294 130 298 L152 298 Q156 294 154 286 Z" fill="#FFF8F0" stroke="#E8D8C8" strokeWidth="1.2" />
-          <circle cx="133" cy="298" r="4.5" fill="#F0E4D8" stroke="#D8C8B8" strokeWidth="0.8" />
-          <circle cx="141" cy="300" r="4.5" fill="#F0E4D8" stroke="#D8C8B8" strokeWidth="0.8" />
-          <circle cx="149" cy="298" r="4.5" fill="#F0E4D8" stroke="#D8C8B8" strokeWidth="0.8" />
-          <ellipse cx="141" cy="293" rx="7" ry="3.5" fill="#E8B8A0" opacity="0.4" />
-        </g>
-
-        {/* ===== CORPO / JAQUETA (retangular/trapézio, não balão) ===== */}
-        <path d="M120 134 C150 134 168 142 172 158 L176 230 C178 244 168 254 148 256 L92 256 C72 254 62 244 64 230 L68 158 C72 142 90 134 120 134 Z" fill="url(#tg-jacket)" />
-
-        {/* listras de ombro — branco/prata */}
-        <path d="M80 148 L68 138" stroke="#E8E0D8" strokeWidth="5" strokeLinecap="round" opacity="0.85" />
-        <path d="M80 148 L68 138" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" opacity="0.4" />
-        <path d="M160 148 L172 138" stroke="#E8E0D8" strokeWidth="5" strokeLinecap="round" opacity="0.85" />
-        <path d="M160 148 L172 138" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" opacity="0.4" />
-
-        {/* gola V */}
-        <path d="M100 138 L120 164 L140 138" fill="#C82828" stroke="#A01818" strokeWidth="1.5" />
-        <line x1="120" y1="138" x2="120" y2="164" stroke="#A01818" strokeWidth="1" opacity="0.4" />
-
-        {/* zíper central */}
-        <line x1="120" y1="164" x2="120" y2="246" stroke="#B8B0A0" strokeWidth="2.5" />
-        <line x1="120" y1="164" x2="120" y2="246" stroke="#D8D0C0" strokeWidth="1" />
-        <g stroke="#A0988C" strokeWidth="0.8" opacity="0.5">
-          <line x1="118" y1="172" x2="122" y2="172" />
-          <line x1="118" y1="182" x2="122" y2="182" />
-          <line x1="118" y1="192" x2="122" y2="192" />
-          <line x1="118" y1="202" x2="122" y2="202" />
-          <line x1="118" y1="212" x2="122" y2="212" />
-          <line x1="118" y1="222" x2="122" y2="222" />
-          <line x1="118" y1="232" x2="122" y2="232" />
-          <line x1="118" y1="242" x2="122" y2="242" />
-        </g>
-        {/* puxador do zíper */}
-        <rect x="117" y="161" width="6" height="8" rx="2" fill="#C8C0B4" stroke="#A09888" strokeWidth="1" />
-        <circle cx="120" cy="167" r="1.2" fill="#888" />
-
-        {/* vincos laterais da jaqueta (dão volume 3D) */}
-        <g stroke="#A01818" strokeWidth="1.2" fill="none" opacity="0.2">
-          <path d="M76 160 Q72 190 74 230" />
-          <path d="M164 160 Q168 190 166 230" />
-        </g>
-
-        {/* cinto preto */}
-        <rect x="66" y="244" width="108" height="7" rx="2.5" fill="#2A2420" />
-        <rect x="113" y="242" width="14" height="11" rx="2.5" fill="#C8C0B4" stroke="#A09888" strokeWidth="1" />
-
-        {/* pescoço */}
-        <path d="M104 108 Q120 116 136 108 L138 128 Q120 134 102 128 Z" fill="#F5921A" />
-        <path d="M106 116 Q120 122 134 116" fill="#D87010" opacity="0.2" />
-
-        {/* ===== BRAÇO ESQUERDO (conectado ao corpo) ===== */}
+        {/* ===== BRAÇO ESQUERDO ===== */}
         <g
           style={{
-            transformOrigin: "74px 148px",
-            transform: pointing ? "rotate(48deg)" : happy ? "rotate(85deg)" : thinking ? "rotate(-6deg)" : "rotate(0deg)",
+            transformOrigin: "60px 150px",
+            transform: pointing ? "rotate(48deg)" : happy ? "rotate(75deg)" : thinking ? "rotate(-8deg)" : "rotate(0deg)",
             transition: "transform 380ms cubic-bezier(.34,1.56,.64,1)",
           }}
         >
-          {/* ombro+manga vermelha */}
-          <path d="M74 146 Q60 154 48 172" stroke="#D02828" strokeWidth="20" strokeLinecap="round" fill="none" />
-          <path d="M74 146 Q60 154 48 172" stroke="#A01818" strokeWidth="20" strokeLinecap="round" fill="none" opacity="0.15" />
-          {/* listra ombro */}
-          <path d="M70 146 L60 138" stroke="#E8E0D8" strokeWidth="3" strokeLinecap="round" opacity="0.5" />
-          {/* antebraço fur */}
-          <path d="M48 172 Q38 188 34 200" stroke="#F5921A" strokeWidth="15" strokeLinecap="round" fill="none" />
-          {/* listras do antebraço */}
-          <g stroke="#5A2800" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.4">
-            <path d="M44 178 Q40 180 38 184" />
-            <path d="M40 190 Q36 192 34 196" />
-          </g>
-          {/* pata branca */}
-          <ellipse cx="33" cy="204" rx="13" ry="12" fill="#FFF8F0" stroke="#E8D8C8" strokeWidth="1.5" />
-          <g fill="#F0E4D8">
-            <circle cx="25" cy="208" r="4.5" />
-            <circle cx="31" cy="213" r="4.5" />
-            <circle cx="38" cy="213" r="4.5" />
-          </g>
-          <ellipse cx="33" cy="206" rx="6" ry="4" fill="#E8B8A0" opacity="0.35" />
-          {pointing && <path d="M22 212 L8 222" stroke="#E8D8C8" strokeWidth="5" strokeLinecap="round" />}
+          <path d="M58 148 Q38 158 24 174" stroke="#C0AAE8" strokeWidth="16" strokeLinecap="round" fill="none" />
+          <path d="M58 148 Q38 158 24 174" stroke="#A890D8" strokeWidth="16" strokeLinecap="round" fill="none" opacity="0.3" />
+          {/* mãozinha */}
+          <circle cx="22" cy="178" r="12" fill="#E0D4F4" stroke="#B8A0D8" strokeWidth="1.5" />
+          {pointing && <path d="M14 184 L2 194" stroke="#C0AAE8" strokeWidth="5" strokeLinecap="round" />}
         </g>
 
         {/* ===== BRAÇO DIREITO ===== */}
         <g
           style={{
-            transformOrigin: "166px 148px",
-            transform: thinking ? "rotate(150deg)" : happy ? "rotate(-85deg)" : "rotate(0deg)",
+            transformOrigin: "180px 150px",
+            transform: thinking ? "rotate(140deg)" : happy ? "rotate(-75deg)" : "rotate(0deg)",
             transition: "transform 380ms cubic-bezier(.34,1.56,.64,1)",
           }}
         >
-          <path d="M166 146 Q180 154 192 172" stroke="#D02828" strokeWidth="20" strokeLinecap="round" fill="none" />
-          <path d="M166 146 Q180 154 192 172" stroke="#A01818" strokeWidth="20" strokeLinecap="round" fill="none" opacity="0.15" />
-          <path d="M170 146 L180 138" stroke="#E8E0D8" strokeWidth="3" strokeLinecap="round" opacity="0.5" />
-          <path d="M192 172 Q202 188 206 200" stroke="#F5921A" strokeWidth="15" strokeLinecap="round" fill="none" />
-          <g stroke="#5A2800" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.4">
-            <path d="M196 178 Q200 180 202 184" />
-            <path d="M200 190 Q204 192 206 196" />
-          </g>
-          <ellipse cx="207" cy="204" rx="13" ry="12" fill="#FFF8F0" stroke="#E8D8C8" strokeWidth="1.5" />
-          <g fill="#F0E4D8">
-            <circle cx="215" cy="208" r="4.5" />
-            <circle cx="209" cy="213" r="4.5" />
-            <circle cx="202" cy="213" r="4.5" />
-          </g>
-          <ellipse cx="207" cy="206" rx="6" ry="4" fill="#E8B8A0" opacity="0.35" />
+          <path d="M182 148 Q202 158 216 174" stroke="#C0AAE8" strokeWidth="16" strokeLinecap="round" fill="none" />
+          <path d="M182 148 Q202 158 216 174" stroke="#A890D8" strokeWidth="16" strokeLinecap="round" fill="none" opacity="0.3" />
+          <circle cx="218" cy="178" r="12" fill="#E0D4F4" stroke="#B8A0D8" strokeWidth="1.5" />
         </g>
 
         {/* ===== ROSTO ===== */}
         <g ref={faceRef}>
-          {/* cabeça (um pouco menor, mais proporcional) */}
-          <ellipse cx="120" cy="68" rx="52" ry="46" fill="url(#tg-face)" />
-
-          {/* orelhas */}
-          <g>
-            <ellipse cx="78" cy="32" rx="16" ry="20" fill="#F5921A" stroke="#D87010" strokeWidth="1.5" transform="rotate(-12 78 32)" />
-            <ellipse cx="78" cy="32" rx="11" ry="14" fill="#F0A8A0" transform="rotate(-12 78 32)" />
-            <ellipse cx="78" cy="32" rx="6" ry="8" fill="#E89090" opacity="0.5" transform="rotate(-12 78 32)" />
-            <ellipse cx="162" cy="32" rx="16" ry="20" fill="#F5921A" stroke="#D87010" strokeWidth="1.5" transform="rotate(12 162 32)" />
-            <ellipse cx="162" cy="32" rx="11" ry="14" fill="#F0A8A0" transform="rotate(12 162 32)" />
-            <ellipse cx="162" cy="32" rx="6" ry="8" fill="#E89090" opacity="0.5" transform="rotate(12 162 32)" />
-          </g>
-
-          {/* listras da testa */}
-          <g stroke="#5A2800" strokeLinecap="round" fill="none">
-            <path d="M106 40 Q100 30 94 26" strokeWidth="4.5" opacity="0.65" />
-            <path d="M120 36 L120 24" strokeWidth="5" opacity="0.7" />
-            <path d="M134 40 Q140 30 146 26" strokeWidth="4.5" opacity="0.65" />
-            <path d="M96 46 Q90 40 84 38" strokeWidth="3" opacity="0.45" />
-            <path d="M144 46 Q150 40 156 38" strokeWidth="3" opacity="0.45" />
-          </g>
-
-          {/* manchas marrons nas bochechas */}
-          <ellipse cx="80" cy="78" rx="9" ry="7" fill="#A05818" opacity="0.3" />
-          <ellipse cx="160" cy="78" rx="9" ry="7" fill="#A05818" opacity="0.3" />
-
-          {/* focinho */}
-          <ellipse cx="120" cy="94" rx="30" ry="20" fill="url(#tg-muzzle)" />
-          <ellipse cx="120" cy="94" rx="30" ry="20" fill="none" stroke="#E8D8C0" strokeWidth="0.8" opacity="0.4" />
-
-          {/* nariz marrom */}
-          <ellipse cx="120" cy="86" rx="7.5" ry="5" fill="#6B3822" />
-          <ellipse cx="118" cy="84.5" rx="3" ry="2" fill="#8B5030" opacity="0.5" />
-          <g fill="#4A2818" opacity="0.5">
-            <circle cx="115" cy="89" r="1.2" />
-            <circle cx="118" cy="90.5" r="1.2" />
-            <circle cx="121" cy="91" r="1.2" />
-            <circle cx="124" cy="90.5" r="1.2" />
-            <circle cx="127" cy="89" r="1.2" />
-          </g>
-
-          {/* philtrum */}
-          <path d="M120 91 L120 100" stroke="#D0B8A0" strokeWidth="1.5" opacity="0.4" />
-
           {/* bochechas (blush) */}
-          <ellipse cx="84" cy="94" rx="10" ry="6" fill="#F08870" opacity={happy ? 0.5 : 0.12} style={{ transition: "opacity 300ms" }} />
-          <ellipse cx="156" cy="94" rx="10" ry="6" fill="#F08870" opacity={happy ? 0.5 : 0.12} style={{ transition: "opacity 300ms" }} />
-
-          {/* bigodes */}
-          <g stroke="#444" strokeLinecap="round" fill="none" opacity="0.35">
-            <path d="M90 90 Q70 84 50 82" strokeWidth="1.5" />
-            <path d="M90 96 Q66 94 46 96" strokeWidth="1.8" />
-            <path d="M90 102 Q70 106 52 112" strokeWidth="1.5" />
-            <path d="M150 90 Q170 84 190 82" strokeWidth="1.5" />
-            <path d="M150 96 Q174 94 194 96" strokeWidth="1.8" />
-            <path d="M150 102 Q170 106 188 112" strokeWidth="1.5" />
-          </g>
+          <ellipse cx="78" cy="140" rx="14" ry="8" fill="#D8A0D0" opacity={happy ? 0.55 : 0.2} style={{ transition: "opacity 300ms" }} />
+          <ellipse cx="162" cy="140" rx="14" ry="8" fill="#D8A0D0" opacity={happy ? 0.55 : 0.2} style={{ transition: "opacity 300ms" }} />
 
           {/* sobrancelhas */}
-          <g stroke="#3A1800" strokeWidth="3.5" strokeLinecap="round" fill="none" style={{ transition: "transform 300ms" }}>
-            <path d={thinking ? "M92 54 Q102 48 112 56" : happy ? "M92 52 Q102 44 112 52" : "M94 56 Q102 52 110 56"} />
-            <path d={thinking ? "M128 52 Q138 44 148 48" : happy ? "M128 52 Q138 44 148 52" : "M130 56 Q138 52 146 56"} />
+          <g stroke="#6040A0" strokeWidth="3.5" strokeLinecap="round" fill="none" style={{ transition: "transform 300ms" }}>
+            <path d={thinking ? "M82 102 Q96 94 110 104" : happy ? "M84 98 Q96 88 108 98" : "M86 104 Q96 98 106 104"} />
+            <path d={thinking ? "M130 100 Q144 88 158 94" : happy ? "M132 98 Q144 88 156 98" : "M134 104 Q144 98 154 104"} />
           </g>
 
           {/* olhos */}
           {happy ? (
-            <g stroke="#1a1a1a" strokeWidth="4.5" strokeLinecap="round" fill="none">
-              <path d="M92 70 Q102 58 112 70" />
-              <path d="M128 70 Q138 58 148 70" />
+            <g stroke="#4A2888" strokeWidth="5" strokeLinecap="round" fill="none">
+              <path d="M84 120 Q97 106 110 120" />
+              <path d="M130 120 Q143 106 156 120" />
             </g>
           ) : (
-            <g className="motion-safe:animate-blink" style={{ transformOrigin: "120px 68px", transformBox: "view-box" }}>
-              <ellipse cx="102" cy="68" rx="13" ry="15" fill="#fff" stroke="#1a1a1a" strokeWidth="2.5" />
-              <ellipse cx="138" cy="68" rx="13" ry="15" fill="#fff" stroke="#1a1a1a" strokeWidth="2.5" />
+            <g className="motion-safe:animate-blink" style={{ transformOrigin: "120px 118px", transformBox: "view-box" }}>
+              {/* sclera */}
+              <ellipse cx="97" cy="118" rx="16" ry="18" fill="#fff" stroke="#4A2888" strokeWidth="2.5" />
+              <ellipse cx="143" cy="118" rx="16" ry="18" fill="#fff" stroke="#4A2888" strokeWidth="2.5" />
+              {/* iris */}
               <g ref={pupilsRef}>
-                <circle cx={thinking ? 99 : 102} cy={thinking ? 66 : 70} r="8.5" fill="url(#tg-eye-iris)" />
-                <circle cx={thinking ? 135 : 138} cy={thinking ? 66 : 70} r="8.5" fill="url(#tg-eye-iris)" />
-                <circle cx={thinking ? 99 : 102} cy={thinking ? 66 : 70} r="4.5" fill="#1a1a1a" />
-                <circle cx={thinking ? 135 : 138} cy={thinking ? 66 : 70} r="4.5" fill="#1a1a1a" />
-                <circle cx={thinking ? 104 : 107} cy={thinking ? 63 : 66} r="3.2" fill="#fff" />
-                <circle cx={thinking ? 140 : 143} cy={thinking ? 63 : 66} r="3.2" fill="#fff" />
-                <circle cx={thinking ? 97 : 100} cy={thinking ? 69 : 73} r="1.6" fill="#fff" opacity="0.7" />
-                <circle cx={thinking ? 133 : 136} cy={thinking ? 69 : 73} r="1.6" fill="#fff" opacity="0.7" />
+                <circle cx={thinking ? 94 : 97} cy={thinking ? 116 : 120} r="10" fill="url(#sp-eye-iris)" />
+                <circle cx={thinking ? 140 : 143} cy={thinking ? 116 : 120} r="10" fill="url(#sp-eye-iris)" />
+                {/* pupila */}
+                <circle cx={thinking ? 94 : 97} cy={thinking ? 116 : 120} r="5.5" fill="#1a1a1a" />
+                <circle cx={thinking ? 140 : 143} cy={thinking ? 116 : 120} r="5.5" fill="#1a1a1a" />
+                {/* brilho */}
+                <circle cx={thinking ? 100 : 103} cy={thinking ? 112 : 115} r="4" fill="#fff" />
+                <circle cx={thinking ? 146 : 149} cy={thinking ? 112 : 115} r="4" fill="#fff" />
+                <circle cx={thinking ? 91 : 94} cy={thinking ? 120 : 124} r="2" fill="#fff" opacity="0.6" />
+                <circle cx={thinking ? 137 : 140} cy={thinking ? 120 : 124} r="2" fill="#fff" opacity="0.6" />
               </g>
             </g>
           )}
@@ -356,11 +223,11 @@ export function ClaudezinhoSprite({ mood, speaking, className, onClick, size = 2
           {/* boca */}
           <g>
             {!speaking && (happy || mood === "idle" || mood === "pointing") ? (
-              <path d={happy ? "M108 106 Q120 122 132 106" : "M112 108 Q120 114 128 108"} stroke="#1a1a1a" strokeWidth="3" strokeLinecap="round" fill={happy ? "#8B3028" : "none"} />
+              <path d={happy ? "M104 150 Q120 168 136 150" : "M110 152 Q120 160 130 152"} stroke="#4A2888" strokeWidth="3" strokeLinecap="round" fill={happy ? "#6040A0" : "none"} />
             ) : null}
             <g opacity={speaking || thinking || mood === "neutral" ? 1 : 0}>
-              <ellipse ref={mouthRef} cx="120" cy="112" rx="6.5" ry="1.2" fill="#6e2a22" stroke="#1a1a1a" strokeWidth="2" />
-              <ellipse ref={tongueRef} cx="120" cy="113" rx="4.5" ry="0" fill="#e58f7a" />
+              <ellipse ref={mouthRef} cx="120" cy="156" rx="7" ry="1.2" fill="#5030A0" stroke="#4A2888" strokeWidth="2" />
+              <ellipse ref={tongueRef} cx="120" cy="157" rx="4.5" ry="0" fill="#C090E0" />
             </g>
           </g>
         </g>
@@ -369,21 +236,21 @@ export function ClaudezinhoSprite({ mood, speaking, className, onClick, size = 2
       {/* ===== BALÕES DE ESTADO ===== */}
       {thinking && (
         <g className="motion-safe:animate-bounce" style={{ animationDuration: "1.6s" }}>
-          <circle cx="200" cy="14" r="18" fill="#fff8f0" stroke="#1a1a1a" strokeWidth="2.5" />
-          <text x="200" y="22" textAnchor="middle" fontSize="24" fontWeight="800" fill="#E8720C">?</text>
-          <circle cx="184" cy="36" r="5" fill="#fff8f0" stroke="#1a1a1a" strokeWidth="1.5" />
-          <circle cx="178" cy="46" r="3" fill="#fff8f0" stroke="#1a1a1a" strokeWidth="1" />
+          <circle cx="200" cy="50" r="18" fill="#F0EAFF" stroke="#7B5EC8" strokeWidth="2.5" />
+          <text x="200" y="58" textAnchor="middle" fontSize="24" fontWeight="800" fill="#7B5EC8">?</text>
+          <circle cx="184" cy="72" r="5" fill="#F0EAFF" stroke="#7B5EC8" strokeWidth="1.5" />
+          <circle cx="178" cy="82" r="3" fill="#F0EAFF" stroke="#7B5EC8" strokeWidth="1" />
         </g>
       )}
       {happy && (
         <g>
-          <g fill="#F5921A">
-            <path d="M28 36 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" className="motion-safe:animate-ping" style={{ transformOrigin: "28px 50px", animationDuration: "1.4s" }} />
-            <path d="M212 16 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z" />
+          <g fill="#9B6EF0">
+            <path d="M28 56 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" className="motion-safe:animate-ping" style={{ transformOrigin: "28px 70px", animationDuration: "1.4s" }} />
+            <path d="M212 36 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z" />
           </g>
-          <g fill="#D4A843" opacity="0.7">
-            <path d="M44 20 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" className="motion-safe:animate-ping" style={{ transformOrigin: "44px 27px", animationDuration: "1.8s", animationDelay: "0.3s" }} />
-            <path d="M198 40 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" className="motion-safe:animate-ping" style={{ transformOrigin: "198px 47px", animationDuration: "2s", animationDelay: "0.6s" }} />
+          <g fill="#C9A0F0" opacity="0.7">
+            <path d="M44 40 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" className="motion-safe:animate-ping" style={{ transformOrigin: "44px 47px", animationDuration: "1.8s", animationDelay: "0.3s" }} />
+            <path d="M198 60 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" className="motion-safe:animate-ping" style={{ transformOrigin: "198px 67px", animationDuration: "2s", animationDelay: "0.6s" }} />
           </g>
         </g>
       )}

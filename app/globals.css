@@ -2,55 +2,55 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Paleta: laranja (primária) + vermelho (acento). Contraste AA verificado para texto. */
+/* Paleta: roxo (primária) + lilás (acento). Contraste AA verificado para texto. */
 @layer base {
   :root {
-    --background: 30 40% 97%;
-    --foreground: 15 40% 12%;
+    --background: 270 30% 97%;
+    --foreground: 270 30% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 15 40% 12%;
-    --primary: 18 85% 48%;
+    --card-foreground: 270 30% 12%;
+    --primary: 268 65% 48%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 25 55% 92%;
-    --secondary-foreground: 15 40% 14%;
-    --muted: 25 25% 92%;
-    --muted-foreground: 15 15% 38%;
-    --accent: 0 72% 45%;
+    --secondary: 270 40% 93%;
+    --secondary-foreground: 270 30% 14%;
+    --muted: 270 20% 92%;
+    --muted-foreground: 270 12% 38%;
+    --accent: 280 50% 65%;
     --accent-foreground: 0 0% 100%;
     --success: 152 58% 28%;
     --success-foreground: 0 0% 100%;
-    --destructive: 6 68% 42%;
+    --destructive: 0 68% 42%;
     --destructive-foreground: 0 0% 100%;
     --warning: 34 85% 38%;
     --warning-foreground: 0 0% 100%;
-    --border: 25 20% 82%;
-    --input: 25 20% 78%;
-    --ring: 18 80% 50%;
+    --border: 270 15% 82%;
+    --input: 270 15% 78%;
+    --ring: 268 60% 52%;
     --radius: 0.9rem;
   }
 
   .dark {
-    --background: 15 30% 7%;
-    --foreground: 30 40% 90%;
-    --card: 15 25% 10%;
-    --card-foreground: 30 40% 90%;
-    --primary: 22 85% 58%;
-    --primary-foreground: 15 40% 6%;
-    --secondary: 15 25% 16%;
-    --secondary-foreground: 30 40% 90%;
-    --muted: 15 20% 15%;
-    --muted-foreground: 30 15% 65%;
-    --accent: 0 65% 58%;
-    --accent-foreground: 15 40% 6%;
+    --background: 270 25% 7%;
+    --foreground: 270 30% 90%;
+    --card: 270 20% 10%;
+    --card-foreground: 270 30% 90%;
+    --primary: 270 70% 62%;
+    --primary-foreground: 270 30% 6%;
+    --secondary: 270 20% 16%;
+    --secondary-foreground: 270 30% 90%;
+    --muted: 270 15% 15%;
+    --muted-foreground: 270 12% 65%;
+    --accent: 280 50% 72%;
+    --accent-foreground: 270 30% 6%;
     --success: 152 50% 45%;
-    --success-foreground: 15 40% 6%;
-    --destructive: 6 72% 62%;
-    --destructive-foreground: 15 40% 6%;
+    --success-foreground: 270 30% 6%;
+    --destructive: 0 72% 62%;
+    --destructive-foreground: 270 30% 6%;
     --warning: 38 85% 60%;
-    --warning-foreground: 15 40% 6%;
-    --border: 15 20% 20%;
-    --input: 15 20% 24%;
-    --ring: 22 80% 60%;
+    --warning-foreground: 270 30% 6%;
+    --border: 270 15% 20%;
+    --input: 270 15% 24%;
+    --ring: 270 65% 64%;
   }
 
   * { @apply border-border; }
@@ -66,17 +66,14 @@
   .text-balance { text-wrap: balance; }
   .bg-grain {
     background-image:
-      radial-gradient(1200px 500px at 10% -10%, hsl(var(--accent) / 0.45), transparent 60%),
-      radial-gradient(900px 500px at 110% 10%, hsl(var(--primary) / 0.16), transparent 60%);
+      radial-gradient(1200px 500px at 10% -10%, hsl(var(--accent) / 0.35), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, hsl(var(--primary) / 0.14), transparent 60%);
   }
-  /* Espaço reservado para o avatar fixo no rodapé (mobile) */
   .pb-avatar { padding-bottom: 232px; }
   @media (min-width: 1024px) { .pb-avatar { padding-bottom: 2rem; } }
-  /* Desktop: reserva a faixa direita para o avatar fixo (só quando visível) */
   @media (min-width: 1024px) { html[data-avatar="on"] .pb-avatar { padding-right: 272px; } }
 }
 
-/* Opção "desligar animações" (classe no <html>) + preferência do sistema */
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
   animation-duration: 0.001ms !important;
   animation-iteration-count: 1 !important;

@@ -84,7 +84,7 @@ export default function Live2DAvatar({ onReady, onFail }: Props) {
 
     const fail = (reason: string) => {
       if (disposed) return;
-      console.warn("[Tigrim] Live2D indisponível → usando sprite SVG:", reason);
+      console.warn("[Spike] Live2D indisponível → usando sprite SVG:", reason);
       onFail(reason);
     };
 

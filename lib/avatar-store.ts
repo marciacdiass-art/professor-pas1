@@ -3,7 +3,7 @@
 import { create } from "zustand";
 
 /**
- * Estados emocionais do Tigrim:
+ * Estados emocionais do Spike:
  *  - idle: respirando, aguardando
  *  - neutral: explicando (fala)
  *  - happy: reação a acerto
