@@ -29,9 +29,14 @@ const MOOD_LABEL: Record<AvatarMood, string> = {
 };
 
 const GREETINGS = [
-  "Oi! Eu sou o Claudezinho, seu professor de Filosofia e Sociologia para o PAS 1.",
+  "Oi! Eu sou o Claudezinho, seu professor para o PAS 1. Estou aqui para te ajudar em todas as 7 matérias!",
   "Clicou em mim? Bora treinar mais uma? Lembre: no Cebraspe, palavra absoluta pede atenção!",
   "Dica rápida: no tipo A, só chute com mais de 50% de certeza. Errar tira ponto!",
+  "Sabia que no PAS a nota pode ficar negativa? Por isso o botão Não Sei existe. Use com sabedoria!",
+  "Filosofia e Sociologia são as matérias com mais questões no PAS 1. Foque nelas primeiro!",
+  "Em Literatura, fique de olho nas armadilhas de troca de sujeito. A banca adora trocar autor e personagem.",
+  "Na dúvida entre Certo e Errado, procure a palavra que torna a frase absoluta. Essa é a pegadinha clássica.",
+  "Tente o Simulado PAS quando se sentir pronto. São 30 questões misturando todas as matérias!",
 ];
 
 export function AvatarStage() {

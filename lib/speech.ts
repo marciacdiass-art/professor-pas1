@@ -166,20 +166,28 @@ let accent = 0;
 let pauseUntil = 0;
 function syntheticMouth(t: number): number {
   if (performance.now() < pauseUntil) return 0;
-  const syll = Math.max(0, Math.sin(t * Math.PI * 2 * 6.5));
-  const wobble = 0.65 + 0.35 * Math.sin(t * 2.3 + Math.sin(t * 7.1));
-  accent *= 0.9;
-  return Math.min(1, syll * wobble * 0.85 + accent * 0.35);
+  const syll1 = Math.max(0, Math.sin(t * Math.PI * 2 * 5.8));
+  const syll2 = Math.max(0, Math.sin(t * Math.PI * 2 * 3.2 + 0.7));
+  const syll = syll1 * 0.6 + syll2 * 0.4;
+  const wobble = 0.6 + 0.4 * Math.sin(t * 1.9 + Math.sin(t * 5.3));
+  accent *= 0.85;
+  return Math.min(1, syll * wobble * 0.9 + accent * 0.4);
 }
 
 function pickVoice(): SpeechSynthesisVoice | null {
   const voices = window.speechSynthesis.getVoices();
   const pt = voices.filter((v) => v.lang?.toLowerCase().replace("_", "-").startsWith("pt-br"));
-  const preferred = ["Google português do Brasil", "Luciana", "Francisca", "Thalita", "Antonio", "Daniel"];
+  const preferred = [
+    "Google português do Brasil", "Luciana", "Francisca", "Thalita",
+    "Microsoft Daniel", "Daniel", "Antonio", "Felipe", "Fernanda",
+  ];
   for (const name of preferred) {
     const v = pt.find((x) => x.name.includes(name));
     if (v) return v;
   }
+  // Prefere vozes locais (melhor qualidade) sobre remotas
+  const local = pt.find((v) => v.localService);
+  if (local) return local;
   return pt[0] ?? voices.find((v) => v.lang?.toLowerCase().startsWith("pt")) ?? null;
 }
 
@@ -261,12 +269,13 @@ function speakWebSpeech(text: string, my: number): Promise<boolean> {
       u.lang = "pt-BR";
       if (voice) u.voice = voice;
       u.rate = rate;
-      u.pitch = 1.08;
-      // Eventos de fronteira de palavra: acentuam a boca e fecham em pontuação.
+      u.pitch = 1.05;
+      u.volume = 0.95;
       u.onboundary = (e) => {
         accent = 1;
         const prev = part.slice(Math.max(0, e.charIndex - 2), e.charIndex);
-        if (/[,.;:!?]/.test(prev)) pauseUntil = performance.now() + 140;
+        if (/[.!?]/.test(prev)) pauseUntil = performance.now() + 200;
+        else if (/[,;:]/.test(prev)) pauseUntil = performance.now() + 120;
       };
       // Segurança: alguns navegadores não disparam onend.
       const guard = setTimeout(() => next(), estimateDurationMs(part) * 1.8 + 1500);
