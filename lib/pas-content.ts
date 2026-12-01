@@ -58,7 +58,23 @@ export type TopicId =
   | "pre-historia-brasil"
   | "colonizacao"
   | "independencia"
-  | "escravidao-resistencia";
+  | "escravidao-resistencia"
+  | "mito-e-razao"
+  | "etica-filosofica"
+  | "filosofia-politica"
+  | "trabalho-sociedade"
+  | "instituicoes-sociais"
+  | "populacao"
+  | "recursos-hidricos"
+  | "clima-vegetacao"
+  | "antiguidade-classica"
+  | "medieval"
+  | "africa-precolonial"
+  | "trovadorismo"
+  | "barroco-arcadismo"
+  | "generos-textuais"
+  | "arte-antiga"
+  | "arte-africana-indigena";
 
 export type TrapType =
   | "absoluta"
@@ -217,6 +233,22 @@ export const TOPICS: Topic[] = [
   { id: "colonizacao", discipline: "historia", label: "Colonizacao", description: "Periodo colonial brasileiro: capitanias, plantation, Igreja e sociedade." },
   { id: "independencia", discipline: "historia", label: "Independencia", description: "Processo de independencia, Primeiro Reinado e formacao do Estado." },
   { id: "escravidao-resistencia", discipline: "historia", label: "Escravidao e resistencia", description: "Trafico, trabalho escravo, quilombos e movimentos abolicionistas." },
+  { id: "mito-e-razao", discipline: "filosofia", label: "Mito e razao", description: "Passagem do pensamento mitico ao racional; narrativa mitica vs. explicacao filosofica." },
+  { id: "etica-filosofica", discipline: "filosofia", label: "Etica filosofica", description: "Conceitos de etica, moral, virtude e dever; Socrates, Aristoteles e dilemas eticos." },
+  { id: "filosofia-politica", discipline: "filosofia", label: "Filosofia politica", description: "Estado, poder, justica; Platao, Maquiavel e contrato social." },
+  { id: "trabalho-sociedade", discipline: "sociologia", label: "Trabalho e sociedade", description: "Divisao social do trabalho, alienacao, precarizacao e mundo do trabalho contemporaneo." },
+  { id: "instituicoes-sociais", discipline: "sociologia", label: "Instituicoes sociais", description: "Familia, escola, Estado, religiao; socializacao e controle social." },
+  { id: "populacao", discipline: "geografia", label: "Populacao", description: "Crescimento demografico, piramide etaria, migracoes e transicao demografica no Brasil." },
+  { id: "recursos-hidricos", discipline: "geografia", label: "Recursos hidricos", description: "Bacias hidrograficas brasileiras, crise hidrica, Sao Francisco e transposicao." },
+  { id: "clima-vegetacao", discipline: "geografia", label: "Clima e vegetacao", description: "Climas do Brasil, massas de ar, relacao clima-bioma e mudancas climaticas." },
+  { id: "antiguidade-classica", discipline: "historia", label: "Antiguidade classica", description: "Grecia (democracia, filosofia, teatro) e Roma (republica, imperio, direito, expansao)." },
+  { id: "medieval", discipline: "historia", label: "Idade Media", description: "Feudalismo, Igreja, Cruzadas, renascimento comercial e urbano." },
+  { id: "africa-precolonial", discipline: "historia", label: "Africa pre-colonial", description: "Reinos e civilizacoes africanas: Mali, Songhai, Etiopia, Zimbabue; rotas comerciais." },
+  { id: "trovadorismo", discipline: "literatura", label: "Trovadorismo", description: "Cantigas de amigo, amor e escarnio; caracteristicas do periodo medieval portugues." },
+  { id: "barroco-arcadismo", discipline: "literatura", label: "Barroco e Arcadismo", description: "Gregorio de Matos, Pe. Vieira, Claudio Manuel da Costa; antitese barroca vs. simplicidade arcade." },
+  { id: "generos-textuais", discipline: "conceitos-de-texto", label: "Generos textuais", description: "Artigo, reportagem, entrevista, editorial, HQ, infografico; suporte e finalidade." },
+  { id: "arte-antiga", discipline: "artes", label: "Arte antiga e medieval", description: "Arte rupestre, arte egipcia, arte greco-romana, arte bizantina e romanica." },
+  { id: "arte-africana-indigena", discipline: "artes", label: "Arte africana e indigena", description: "Manto tupinamba, arte plumaria, mascaras africanas, grafismo indigena." },
 ];
 
 /* --------------------------------- OBRAS ---------------------------------- */
