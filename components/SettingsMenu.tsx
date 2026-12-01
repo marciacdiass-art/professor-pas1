@@ -95,9 +95,9 @@ export function SettingsMenu() {
           </div>
           <div className="divide-y">
             <Row idPrefix={id} label="Desligar animações" desc="Remove transições e movimentos da interface." checked={s.reduceMotion} onChange={s.setReduceMotion} />
-            <Row idPrefix={id} label="Voz do professor" desc="Narração por síntese de voz (pt-BR)." checked={s.voiceEnabled} onChange={s.setVoiceEnabled} />
+            <Row idPrefix={id} label="Voz do Tigrim" desc="Narração por síntese de voz (pt-BR)." checked={s.voiceEnabled} onChange={s.setVoiceEnabled} />
             <Row idPrefix={id} label="Cronômetro" desc="Mostra o tempo durante o quiz." checked={s.timerEnabled} onChange={s.setTimerEnabled} />
-            <Row idPrefix={id} label="Mostrar avatar" desc="Exibe o Claudezinho na tela." checked={s.avatarVisible} onChange={s.setAvatarVisible} />
+            <Row idPrefix={id} label="Mostrar Tigrim" desc="Exibe o Tigrim na tela." checked={s.avatarVisible} onChange={s.setAvatarVisible} />
           </div>
           <div className="pt-3">
             <label htmlFor={`${id}-rate`} className="flex justify-between text-sm font-semibold">

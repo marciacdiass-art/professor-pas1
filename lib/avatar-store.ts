@@ -3,7 +3,7 @@
 import { create } from "zustand";
 
 /**
- * Estados emocionais do Claudezinho:
+ * Estados emocionais do Tigrim:
  *  - idle: respirando, aguardando
  *  - neutral: explicando (fala)
  *  - happy: reação a acerto

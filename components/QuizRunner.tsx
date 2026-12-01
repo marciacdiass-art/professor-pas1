@@ -285,7 +285,7 @@ function QuizSetup({ pool, wrongCount, onStart }: { pool: Question[]; wrongCount
   return (
     <div className="container max-w-4xl py-8 lg:py-12">
       <h1 className="text-3xl font-extrabold tracking-tight">Monte seu quiz</h1>
-      <p className="mt-1 text-muted-foreground">Escolha o que treinar. O Claudezinho corrige na hora e explica cada armadilha.</p>
+      <p className="mt-1 text-muted-foreground">Escolha o que treinar. O Tigrim corrige na hora e explica cada armadilha.</p>
 
       <div className="mt-6 grid gap-6 md:grid-cols-[1fr_280px]">
         <Card>

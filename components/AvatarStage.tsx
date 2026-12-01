@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Palco fixo do Claudezinho.
+ * Palco fixo do Tigrim.
  *  - Desktop: canto inferior direito, ~260px, fundo transparente, balão de fala acima.
  *  - Mobile: faixa no rodapé com avatar à esquerda e legenda à direita.
  *
@@ -29,14 +29,14 @@ const MOOD_LABEL: Record<AvatarMood, string> = {
 };
 
 const GREETINGS = [
-  "Oi! Eu sou o Claudezinho, seu professor para o PAS 1. Estou aqui para te ajudar em todas as 7 matérias!",
-  "Clicou em mim? Bora treinar mais uma? Lembre: no Cebraspe, palavra absoluta pede atenção!",
-  "Dica rápida: no tipo A, só chute com mais de 50% de certeza. Errar tira ponto!",
-  "Sabia que no PAS a nota pode ficar negativa? Por isso o botão Não Sei existe. Use com sabedoria!",
-  "Filosofia e Sociologia são as matérias com mais questões no PAS 1. Foque nelas primeiro!",
-  "Em Literatura, fique de olho nas armadilhas de troca de sujeito. A banca adora trocar autor e personagem.",
-  "Na dúvida entre Certo e Errado, procure a palavra que torna a frase absoluta. Essa é a pegadinha clássica.",
-  "Tente o Simulado PAS quando se sentir pronto. São 30 questões misturando todas as matérias!",
+  "Raawr! Eu sou o Tigrim, seu professor para o PAS 1. Vamos mandar bem nas 7 matérias!",
+  "Clicou em mim? Bora treinar! No Cebraspe, palavra absoluta é cilada, hein!",
+  "Dica do Tigrim: no tipo A, só chute com mais de 50% de certeza. Errar tira ponto!",
+  "Sabia que no PAS a nota pode ficar negativa? Use o botão Não Sei com sabedoria!",
+  "Filosofia e Sociologia são as matérias com mais questões no PAS 1. Foque nelas!",
+  "Em Literatura, cuidado com troca de sujeito. A banca adora trocar autor e personagem.",
+  "Na dúvida entre Certo e Errado, procure a palavra absoluta. Essa é a pegadinha clássica.",
+  "Tente o Simulado PAS quando estiver pronto. São 30 questões de todas as matérias!",
 ];
 
 export function AvatarStage() {
@@ -81,7 +81,7 @@ export function AvatarStage() {
 
   // O sprite fica visível até o Live2D estar pronto (sem "buraco" durante o carregamento).
   const showSprite = renderer !== "live2d";
-  const label = `Claudezinho, professor virtual, ${MOOD_LABEL[mood]}${speaking ? " e falando" : ""}.`;
+  const label = `Tigrim, professor virtual, ${MOOD_LABEL[mood]}${speaking ? " e falando" : ""}.`;
 
   if (!avatarVisible) {
     return (
@@ -90,14 +90,14 @@ export function AvatarStage() {
         onClick={() => setAvatarVisible(true)}
         className="fixed bottom-4 right-4 z-40 flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-lg"
       >
-        <ChevronUp className="size-4" aria-hidden /> Mostrar professor
+        <ChevronUp className="size-4" aria-hidden /> Mostrar Tigrim
       </button>
     );
   }
 
   return (
     <aside
-      aria-label="Professor virtual Claudezinho"
+      aria-label="Tigrim, professor virtual"
       className={cn(
         "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-end gap-3 px-3 pb-2",
         "border-t bg-background/90 backdrop-blur-md lg:inset-x-auto lg:right-4 lg:bottom-4 lg:flex-col lg:items-end lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none",
@@ -116,7 +116,7 @@ export function AvatarStage() {
           {caption ? (
             <p>{caption}</p>
           ) : (
-            <p className="text-muted-foreground lg:hidden">Toque no Claudezinho para uma dica.</p>
+            <p className="text-muted-foreground lg:hidden">Toque no Tigrim para uma dica.</p>
           )}
           <span className="absolute -bottom-2 right-16 hidden size-4 rotate-45 border-b border-r bg-card lg:block" aria-hidden />
         </div>
@@ -132,7 +132,7 @@ export function AvatarStage() {
           {tryLive2D && renderer !== "sprite" && (
             <button
               type="button"
-              aria-label="Falar com o Claudezinho"
+              aria-label="Falar com o Tigrim"
               onClick={onAvatarClick}
               className={cn("absolute inset-0 z-10 rounded-3xl transition-opacity duration-500", renderer === "live2d" ? "opacity-100" : "opacity-0")}
             >
@@ -142,7 +142,7 @@ export function AvatarStage() {
           {showSprite && (
             <button
               type="button"
-              aria-label="Falar com o Claudezinho"
+              aria-label="Falar com o Tigrim"
               onClick={onAvatarClick}
               className="absolute inset-0 flex items-end justify-center rounded-3xl text-foreground"
             >
@@ -181,8 +181,8 @@ export function AvatarStage() {
           <button
             type="button"
             onClick={() => setAvatarVisible(false)}
-            aria-label="Esconder professor"
-            title="Esconder professor"
+            aria-label="Esconder Tigrim"
+            title="Esconder Tigrim"
             className="grid size-9 place-items-center rounded-full hover:bg-secondary"
           >
             <ChevronDown className="size-4" />

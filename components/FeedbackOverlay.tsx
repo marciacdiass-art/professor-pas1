@@ -123,7 +123,7 @@ export function FeedbackOverlay({ question, record, isLast, onNext, onAskTeacher
           )}
           {(explainStatus === "streaming" || explainStatus === "done") && (
             <div className="rounded-xl bg-secondary/60 p-4">
-              <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-primary">Claudezinho explica</h3>
+              <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-primary">Tigrim explica</h3>
               <div className="whitespace-pre-wrap text-[15px] leading-relaxed">
                 {teacherText}
                 {explainStatus === "streaming" && <span className="ml-0.5 inline-block h-4 w-2 animate-pulse bg-primary align-middle" aria-hidden />}

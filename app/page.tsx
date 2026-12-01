@@ -29,7 +29,7 @@ export default function HomePage() {
             Professor PAS 1
           </h1>
           <p className="max-w-xl text-lg text-muted-foreground">
-            Treine com itens no estilo Cebraspe em {ALL_DISCIPLINES.length} matérias, entenda cada pegadinha e tire dúvidas com o Claudezinho.
+            Treine com itens no estilo Cebraspe em {ALL_DISCIPLINES.length} matérias, entenda cada pegadinha e tire dúvidas com o Tigrim.
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
             <li><strong className="text-foreground">{QUESTIONS.length}</strong> itens comentados</li>
