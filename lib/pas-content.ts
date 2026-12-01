@@ -1,15 +1,30 @@
 /**
- * Conteúdo PAS 1 (UnB/Cebraspe) — Filosofia + Sociologia.
+ * Conteudo PAS 1 (UnB/Cebraspe) — Todas as disciplinas.
  *
- * Fonte de domínio do app: tópicos da Matriz de Referência (Humanidades, 1ª etapa),
- * obras do subprograma 2026–2028 usadas no app e o banco inicial de 30 questões.
+ * Fonte de dominio do app: topicos da Matriz de Referencia (1a etapa),
+ * obras do subprograma 2026-2028 usadas no app e o banco de 80 questoes.
  *
- * ⚠️ Antes de cada ciclo, confira a lista de obras com a Matriz/edital vigente do PAS.
- * Textos-base são paráfrases didáticas curtas (adaptadas), salvo trechos breves entre aspas.
- * Validação automática: `npm run validate:content`.
+ * Validacao automatica: `npm run validate:content`.
  */
 
-export type Discipline = "filosofia" | "sociologia";
+export type Discipline =
+  | "filosofia"
+  | "sociologia"
+  | "literatura"
+  | "conceitos-de-texto"
+  | "artes"
+  | "geografia"
+  | "historia";
+
+export const ALL_DISCIPLINES: Discipline[] = [
+  "filosofia",
+  "sociologia",
+  "literatura",
+  "conceitos-de-texto",
+  "artes",
+  "geografia",
+  "historia",
+];
 
 export type TopicId =
   | "existencia"
@@ -23,9 +38,28 @@ export type TopicId =
   | "bauman"
   | "krenak"
   | "lelia-gonzalez"
-  | "urbano-ii";
+  | "urbano-ii"
+  | "generos-literarios"
+  | "figuras-linguagem"
+  | "poesia-pas"
+  | "narrativa-pas"
+  | "interpretacao"
+  | "coesao-coerencia"
+  | "tipologia-textual"
+  | "intertextualidade"
+  | "arte-brasileira"
+  | "musica-pas"
+  | "artes-cenicas"
+  | "patrimonio-cultural"
+  | "cartografia"
+  | "biomas-cerrado"
+  | "urbanizacao"
+  | "questao-ambiental"
+  | "pre-historia-brasil"
+  | "colonizacao"
+  | "independencia"
+  | "escravidao-resistencia";
 
-/** Armadilhas típicas do Cebraspe trabalhadas pelo banco. */
 export type TrapType =
   | "absoluta"
   | "causa-efeito"
@@ -41,21 +75,14 @@ interface QuestionBase {
   id: string;
   discipline: Discipline;
   topic: TopicId;
-  /** Obra relacionada (para links da página de revisão). */
   workId?: WorkId;
-  /** Texto-base curto (2–4 linhas), no estilo PAS. */
   baseText: string;
-  /** Referência do texto-base. */
   baseSource: string;
   statement: string;
-  /** Conceito correto, explicado de forma cirúrgica. */
   explanation: string;
-  /** Armadilha(s) presentes no item. */
   traps: TrapType[];
-  /** Como a armadilha opera neste item específico. */
   trapExplanation: string;
   difficulty: 1 | 2 | 3;
-  /** true quando a questão foi gerada pelo Claude (não pertence ao banco estático). */
   generated?: boolean;
 }
 
@@ -72,7 +99,16 @@ export interface TypeCQuestion extends QuestionBase {
 
 export type Question = TypeAQuestion | TypeCQuestion;
 
-export type WorkId = "apologia" | "bauman-redes" | "krenak-ideias" | "lelia-amefricanidade" | "urbano-clermont";
+export type WorkId =
+  | "apologia"
+  | "bauman-redes"
+  | "krenak-ideias"
+  | "lelia-amefricanidade"
+  | "urbano-clermont"
+  | "auto-compadecida"
+  | "morte-vida-severina"
+  | "aleijadinho"
+  | "villa-lobos";
 
 export interface Topic {
   id: TopicId;
@@ -90,7 +126,6 @@ export interface Work {
   genre: string;
   summary: string[];
   keyIdeas: string[];
-  /** Pegadinhas mais prováveis sobre esta obra. */
   watchOut: string[];
   topics: TopicId[];
 }
@@ -98,96 +133,123 @@ export interface Work {
 export const DISCIPLINE_LABEL: Record<Discipline, string> = {
   filosofia: "Filosofia",
   sociologia: "Sociologia",
+  literatura: "Literatura",
+  "conceitos-de-texto": "Conceitos de Texto",
+  artes: "Artes",
+  geografia: "Geografia",
+  historia: "Historia",
 };
 
 export const TRAP_LABEL: Record<TrapType, { label: string; tip: string }> = {
   absoluta: {
     label: "Palavra absoluta",
-    tip: "“Sempre”, “nunca”, “exclusivamente”, “somente”, “qualquer”. Desconfie — mas confira: às vezes o absoluto está correto.",
+    tip: "Sempre, nunca, exclusivamente, somente, qualquer. Desconfie, mas confira: as vezes o absoluto esta correto.",
   },
   "causa-efeito": {
-    label: "Causa ↔ efeito invertidos",
-    tip: "O item troca o que provoca pelo que é provocado, ou cria causalidade onde só há sucessão.",
+    label: "Causa e efeito invertidos",
+    tip: "O item troca o que provoca pelo que e provocado, ou cria causalidade onde so ha sucessao.",
   },
   "troca-sujeito": {
     label: "Troca de sujeito",
-    tip: "Atribui a ideia ou a ação a outro autor/personagem (ex.: Sócrates × Platão).",
+    tip: "Atribui a ideia ou a acao a outro autor/personagem (ex.: Socrates x Platao).",
   },
   "conceito-invertido": {
     label: "Conceito invertido",
-    tip: "Usa o vocabulário certo para afirmar o contrário do que o autor defende.",
+    tip: "Usa o vocabulario certo para afirmar o contrario do que o autor defende.",
   },
   "etnocentrismo-relativismo": {
-    label: "Etnocentrismo × relativismo",
-    tip: "Troca um conceito pelo outro: julgar pelo próprio padrão (etnocentrismo) × compreender pelo padrão do outro (relativismo).",
+    label: "Etnocentrismo x relativismo",
+    tip: "Troca um conceito pelo outro: julgar pelo proprio padrao (etnocentrismo) x compreender pelo padrao do outro (relativismo).",
   },
 };
 
+/* -------------------------------- TOPICOS --------------------------------- */
+
 export const TOPICS: Topic[] = [
-  { id: "existencia", discipline: "filosofia", label: "Existência humana como problema", description: "Sentido, finitude, liberdade e a pergunta “o que é o ser humano?”." },
-  { id: "pensamento-critico", discipline: "filosofia", label: "Pensamento crítico", description: "Atitude filosófica, senso comum, exame de razões e evidências." },
-  { id: "argumentacao", discipline: "filosofia", label: "Argumentação", description: "Premissas, conclusão, validade × verdade e falácias." },
-  { id: "apologia", discipline: "filosofia", label: "Apologia de Sócrates", description: "Platão narra a defesa de Sócrates: oráculo, ignorância sábia, vida examinada." },
-  { id: "reducionismo", discipline: "filosofia", label: "Crítica ao reducionismo", description: "Por que explicar o humano por um único fator é insuficiente." },
-  { id: "cultura", discipline: "sociologia", label: "Cultura, etnocentrismo e relativismo", description: "Conceito antropológico de cultura e o olhar sobre o outro." },
-  { id: "marcadores-sociais", discipline: "sociologia", label: "Marcadores sociais da diferença", description: "Classe, raça, gênero e religião articulados na produção de desigualdades." },
-  { id: "decolonialidade", discipline: "sociologia", label: "Decolonialidade", description: "Colonialidade do poder e do saber; pluralidade epistêmica." },
-  { id: "bauman", discipline: "sociologia", label: "Bauman — redes sociais", description: "“As redes sociais são uma armadilha”: comunidade × rede, zona de conforto." },
-  { id: "krenak", discipline: "sociologia", label: "Krenak — adiar o fim do mundo", description: "Crítica à “humanidade” separada da Terra e à homogeneização." },
-  { id: "lelia-gonzalez", discipline: "sociologia", label: "Lélia Gonzalez — amefricanidade", description: "Améfrica Ladina, racismo por denegação, pretuguês." },
-  { id: "urbano-ii", discipline: "sociologia", label: "Urbano II — Discurso de Clermont", description: "Convocação da Primeira Cruzada e a construção do “outro” inimigo." },
+  { id: "existencia", discipline: "filosofia", label: "Existencia humana como problema", description: "Sentido, finitude, liberdade e a pergunta 'o que e o ser humano?'." },
+  { id: "pensamento-critico", discipline: "filosofia", label: "Pensamento critico", description: "Atitude filosofica, senso comum, exame de razoes e evidencias." },
+  { id: "argumentacao", discipline: "filosofia", label: "Argumentacao", description: "Premissas, conclusao, validade x verdade e falacias." },
+  { id: "apologia", discipline: "filosofia", label: "Apologia de Socrates", description: "Platao narra a defesa de Socrates: oraculo, ignorancia sabia, vida examinada." },
+  { id: "reducionismo", discipline: "filosofia", label: "Critica ao reducionismo", description: "Por que explicar o humano por um unico fator e insuficiente." },
+  { id: "cultura", discipline: "sociologia", label: "Cultura, etnocentrismo e relativismo", description: "Conceito antropologico de cultura e o olhar sobre o outro." },
+  { id: "marcadores-sociais", discipline: "sociologia", label: "Marcadores sociais da diferenca", description: "Classe, raca, genero e religiao articulados na producao de desigualdades." },
+  { id: "decolonialidade", discipline: "sociologia", label: "Decolonialidade", description: "Colonialidade do poder e do saber; pluralidade epistemica." },
+  { id: "bauman", discipline: "sociologia", label: "Bauman — redes sociais", description: "As redes sociais sao uma armadilha: comunidade x rede, zona de conforto." },
+  { id: "krenak", discipline: "sociologia", label: "Krenak — adiar o fim do mundo", description: "Critica a humanidade separada da Terra e a homogeneizacao." },
+  { id: "lelia-gonzalez", discipline: "sociologia", label: "Lelia Gonzalez — amefricanidade", description: "Amefrica Ladina, racismo por denegacao, pretugues." },
+  { id: "urbano-ii", discipline: "sociologia", label: "Urbano II — Discurso de Clermont", description: "Convocacao da Primeira Cruzada e a construcao do outro inimigo." },
+  { id: "generos-literarios", discipline: "literatura", label: "Generos literarios", description: "Epico/narrativo, lirico e dramatico: caracteristicas e exemplos." },
+  { id: "figuras-linguagem", discipline: "literatura", label: "Figuras de linguagem", description: "Metafora, metonimia, antitese, ironia, hiperbole e outras." },
+  { id: "poesia-pas", discipline: "literatura", label: "Poesia no PAS", description: "Verso, estrofe, rima, ritmo, eu lirico e obras poeticas do programa." },
+  { id: "narrativa-pas", discipline: "literatura", label: "Narrativa no PAS", description: "Narrador, personagem, tempo, espaco e obras narrativas do programa." },
+  { id: "interpretacao", discipline: "conceitos-de-texto", label: "Interpretacao textual", description: "Compreensao, inferencia, ideia principal e informacoes explicitas/implicitas." },
+  { id: "coesao-coerencia", discipline: "conceitos-de-texto", label: "Coesao e coerencia", description: "Conectivos, referenciacao, progressao tematica e sentido global." },
+  { id: "tipologia-textual", discipline: "conceitos-de-texto", label: "Tipologia textual", description: "Narracao, descricao, dissertacao, injuncao e exposicao." },
+  { id: "intertextualidade", discipline: "conceitos-de-texto", label: "Intertextualidade", description: "Parodia, parafrase, citacao, alusao e dialogo entre textos." },
+  { id: "arte-brasileira", discipline: "artes", label: "Arte brasileira", description: "Do rupestre ao contemporaneo: arte indigena, barroco, modernismo." },
+  { id: "musica-pas", discipline: "artes", label: "Musica no PAS", description: "Villa-Lobos, MPB, tropicalia e diversidade musical brasileira." },
+  { id: "artes-cenicas", discipline: "artes", label: "Artes cenicas", description: "Teatro brasileiro, Auto da Compadecida, dramatizacao e performance." },
+  { id: "patrimonio-cultural", discipline: "artes", label: "Patrimonio cultural", description: "Patrimonio material e imaterial, IPHAN, tombamento e preservacao." },
+  { id: "cartografia", discipline: "geografia", label: "Cartografia", description: "Escalas, projecoes, coordenadas e representacao espacial." },
+  { id: "biomas-cerrado", discipline: "geografia", label: "Biomas e Cerrado", description: "Biomas brasileiros com enfase no Cerrado: vegetacao, clima, ameacas." },
+  { id: "urbanizacao", discipline: "geografia", label: "Urbanizacao", description: "Processo de urbanizacao brasileira, metropoles e problemas urbanos." },
+  { id: "questao-ambiental", discipline: "geografia", label: "Questao ambiental", description: "Desmatamento, recursos hidricos, mudancas climaticas e sustentabilidade." },
+  { id: "pre-historia-brasil", discipline: "historia", label: "Pre-historia e povos originarios", description: "Ocupacao do territorio, sambaquis, arte rupestre e diversidade indigena." },
+  { id: "colonizacao", discipline: "historia", label: "Colonizacao", description: "Periodo colonial brasileiro: capitanias, plantation, Igreja e sociedade." },
+  { id: "independencia", discipline: "historia", label: "Independencia", description: "Processo de independencia, Primeiro Reinado e formacao do Estado." },
+  { id: "escravidao-resistencia", discipline: "historia", label: "Escravidao e resistencia", description: "Trafico, trabalho escravo, quilombos e movimentos abolicionistas." },
 ];
+
+/* --------------------------------- OBRAS ---------------------------------- */
 
 export const WORKS: Work[] = [
   {
     id: "apologia",
-    title: "Apologia de Sócrates",
-    author: "Platão",
-    year: "c. 399–390 a.C.",
+    title: "Apologia de Socrates",
+    author: "Platao",
+    year: "c. 399-390 a.C.",
     discipline: "filosofia",
-    genre: "Diálogo/discurso filosófico",
+    genre: "Dialogo/discurso filosofico",
     summary: [
-      "Platão reconstrói a defesa que Sócrates fez diante do tribunal de Atenas, em 399 a.C. Sócrates não deixou nada escrito: o que sabemos dele chega sobretudo por Platão e Xenofonte.",
-      "Acusado por Meleto (com Ânito e Lícon) de corromper a juventude e de não reconhecer os deuses da cidade, introduzindo novas divindades, Sócrates explica a origem de sua má fama: o oráculo de Delfos, consultado por Querefonte, disse que ninguém era mais sábio do que ele.",
-      "Intrigado, Sócrates interroga políticos, poetas e artesãos e descobre que eles julgam saber o que não sabem. Sua sabedoria consiste em reconhecer a própria ignorância. Ele entende esse exame como uma missão e se compara a um moscardo (tavão) que desperta a cidade.",
-      "Condenado à morte, não renuncia à filosofia: “uma vida sem exame não vale a pena ser vivida”.",
+      "Platao reconstroi a defesa que Socrates fez diante do tribunal de Atenas, em 399 a.C. Socrates nao deixou nada escrito: o que sabemos dele chega sobretudo por Platao e Xenofonte.",
+      "Acusado por Meleto de corromper a juventude e de nao reconhecer os deuses da cidade, Socrates explica a origem de sua ma fama: o oraculo de Delfos disse que ninguem era mais sabio do que ele.",
+      "Intrigado, Socrates interroga politicos, poetas e artesaos e descobre que eles julgam saber o que nao sabem. Sua sabedoria consiste em reconhecer a propria ignorancia.",
+      "Condenado a morte, nao renuncia a filosofia: uma vida sem exame nao vale a pena ser vivida.",
     ],
     keyIdeas: [
-      "Autor: Platão · Personagem que discursa: Sócrates",
-      "Oráculo de Delfos → investigação → “sábio é quem sabe que não sabe”",
-      "Filosofia como exame de si e dos outros (missão, moscardo)",
-      "Coerência: prefere morrer a deixar de filosofar",
-      "Daimon: voz interior que o dissuadia de certas ações",
+      "Autor: Platao. Personagem que discursa: Socrates",
+      "Oraculo de Delfos -> investigacao -> sabio e quem sabe que nao sabe",
+      "Filosofia como exame de si e dos outros (missao, moscardo)",
+      "Coerencia: prefere morrer a deixar de filosofar",
     ],
     watchOut: [
-      "Dizer que Sócrates escreveu a Apologia (foi Platão).",
-      "Dizer que Sócrates se declarou detentor de saber completo ou que cobrava como os sofistas.",
-      "Inverter a ordem: ele não se achava o mais sábio antes do oráculo; ficou perplexo e foi investigar.",
+      "Dizer que Socrates escreveu a Apologia (foi Platao).",
+      "Dizer que Socrates se declarou detentor de saber completo.",
+      "Inverter a ordem: ele nao se achava sabio antes do oraculo.",
     ],
     topics: ["apologia", "pensamento-critico", "existencia"],
   },
   {
     id: "bauman-redes",
-    title: "“As redes sociais são uma armadilha” (entrevista)",
+    title: "As redes sociais sao uma armadilha (entrevista)",
     author: "Zygmunt Bauman",
     year: "2016",
     discipline: "sociologia",
-    genre: "Entrevista (jornal El País)",
+    genre: "Entrevista (jornal El Pais)",
     summary: [
-      "O sociólogo polonês, conhecido pelo conceito de modernidade/sociedade líquida, analisa a vida nas redes sociais.",
-      "Para Bauman, as redes são úteis e prazerosas, mas funcionam como armadilha: nelas é fácil adicionar ou deletar contatos, o que permite evitar o confronto com quem pensa diferente. Cria-se uma zona de conforto em que se ouve apenas o eco da própria voz.",
-      "Ele distingue comunidade e rede: você pertence à comunidade, mas a rede pertence a você. Na comunidade, é preciso negociar, conviver com o diferente e desenvolver habilidades sociais; na rede, o controle é do indivíduo.",
+      "O sociologo polones, conhecido pelo conceito de modernidade liquida, analisa a vida nas redes sociais.",
+      "Para Bauman, as redes sao uteis e prazerosas, mas funcionam como armadilha: nelas e facil adicionar ou deletar contatos, o que permite evitar o confronto com quem pensa diferente.",
+      "Ele distingue comunidade e rede: voce pertence a comunidade, mas a rede pertence a voce.",
     ],
     keyIdeas: [
-      "Redes: úteis e prazerosas, MAS armadilha (não é uma celebração)",
-      "Comunidade (você pertence a ela) × rede (ela pertence a você)",
-      "Zona de conforto, eco da própria voz, fuga do diálogo com o diferente",
-      "Laços frágeis e substituíveis — marca da modernidade líquida",
+      "Redes: uteis e prazerosas, MAS armadilha",
+      "Comunidade (voce pertence a ela) x rede (ela pertence a voce)",
+      "Zona de conforto, eco da propria voz, fuga do dialogo com o diferente",
     ],
     watchOut: [
-      "Afirmar que Bauman celebra as redes como espaço de diálogo (conceito invertido).",
-      "Afirmar que ele propõe abolir a internet ou que toda tecnologia é sempre ruim (absoluto).",
-      "Trocar comunidade por rede na frase “a rede pertence a você”.",
+      "Afirmar que Bauman celebra as redes como espaco de dialogo (conceito invertido).",
+      "Afirmar que ele propoe abolir a internet (absoluto).",
+      "Trocar comunidade por rede na frase 'a rede pertence a voce'.",
     ],
     topics: ["bauman"],
   },
@@ -199,690 +261,1230 @@ export const WORKS: Work[] = [
     discipline: "sociologia",
     genre: "Ensaio (palestras)",
     summary: [
-      "O pensador e líder indígena Ailton Krenak questiona a ideia de uma “humanidade” que se considera separada da Terra e trata rios, montanhas e florestas como recursos.",
-      "Essa “humanidade” homogênea, consumidora e urbana exclui outros modos de existir — tratados como “sub-humanidade” — como os de povos indígenas, caiçaras e ribeirinhos, que mantêm vínculos de parentesco com a natureza (o rio Doce, Watu, é chamado de avô).",
-      "Para os povos indígenas, o fim do mundo já começou com a colonização. Adiar o fim do mundo é preservar a pluralidade: “poder sempre contar mais uma história”, cantar, dançar, sonhar e “suspender o céu”.",
+      "O pensador e lider indigena Ailton Krenak questiona a ideia de uma humanidade que se considera separada da Terra e trata rios, montanhas e florestas como recursos.",
+      "Essa humanidade homogenea exclui outros modos de existir, como os de povos indigenas e ribeirinhos, que mantem vinculos de parentesco com a natureza.",
+      "Adiar o fim do mundo e preservar a pluralidade: poder sempre contar mais uma historia.",
     ],
     keyIdeas: [
-      "Crítica à separação humanidade × natureza",
-      "Homogeneização e exclusão de outros modos de vida",
-      "Natureza como parente, não como recurso",
-      "Adiar o fim do mundo = manter a diversidade de histórias e de existências",
+      "Critica a separacao humanidade x natureza",
+      "Homogeneizacao e exclusao de outros modos de vida",
+      "Natureza como parente, nao como recurso",
+      "Adiar o fim do mundo = manter a diversidade de existencias",
     ],
     watchOut: [
-      "Dizer que Krenak defende o progresso como exploração plena da Terra (conceito invertido).",
-      "Dizer que ele propõe que todos adotem um único modo de vida (é o contrário: pluralidade).",
+      "Dizer que Krenak defende o progresso como exploracao plena da Terra (conceito invertido).",
+      "Dizer que ele propoe que todos adotem um unico modo de vida (e o contrario: pluralidade).",
     ],
     topics: ["krenak", "decolonialidade", "cultura"],
   },
   {
     id: "lelia-amefricanidade",
-    title: "A categoria político-cultural de amefricanidade",
-    author: "Lélia Gonzalez",
+    title: "A categoria politico-cultural de amefricanidade",
+    author: "Lelia Gonzalez",
     year: "1988",
     discipline: "sociologia",
     genre: "Ensaio",
     summary: [
-      "A intelectual e militante negra Lélia Gonzalez propõe a categoria de amefricanidade para pensar a formação histórico-cultural das Américas a partir das experiências africanas e indígenas, de resistência, reinterpretação e criação de novas formas culturais.",
-      "Critica a ideia de “América Latina” como identidade centrada na herança europeia e propõe “Améfrica Ladina”. Identifica no Brasil um racismo “por denegação”, disfarçado pelo mito da democracia racial, diferente do racismo aberto e segregacionista de países anglo-saxões.",
-      "Valoriza a marca africana na língua (o “pretuguês”) e na cultura, articulando raça, gênero e classe.",
+      "Lelia Gonzalez propoe a categoria de amefricanidade para pensar a formacao historico-cultural das Americas a partir das experiencias africanas e indigenas.",
+      "Critica a ideia de America Latina como identidade centrada na heranca europeia e propoe Amefrica Ladina.",
+      "Identifica no Brasil um racismo por denegacao, disfarcado pelo mito da democracia racial.",
     ],
     keyIdeas: [
-      "Amefricanidade: categoria político-cultural (não biológica)",
-      "Améfrica Ladina × “América Latina” eurocentrada",
-      "Racismo por denegação × racismo aberto (segregação explícita)",
-      "Pretuguês: presença africana no português do Brasil",
+      "Amefricanidade: categoria politico-cultural (nao biologica)",
+      "Amefrica Ladina x America Latina eurocentrada",
+      "Racismo por denegacao x racismo aberto (segregacao explicita)",
+      "Pretugues: presenca africana no portugues do Brasil",
     ],
     watchOut: [
-      "Dizer que a amefricanidade é herança apenas biológica.",
-      "Dizer que Lélia descreve o racismo brasileiro como aberto e legalizado (isso é o modelo segregacionista).",
-      "Dizer que ela reforça a identidade latina/europeia do continente (conceito invertido).",
+      "Dizer que a amefricanidade e heranca apenas biologica.",
+      "Dizer que Lelia descreve o racismo brasileiro como aberto e legalizado.",
+      "Dizer que ela reforca a identidade europeia do continente (conceito invertido).",
     ],
     topics: ["lelia-gonzalez", "marcadores-sociais", "decolonialidade"],
   },
   {
     id: "urbano-clermont",
-    title: "Discurso no Concílio de Clermont",
+    title: "Discurso no Concilio de Clermont",
     author: "Papa Urbano II",
     year: "1095",
     discipline: "sociologia",
-    genre: "Discurso (conhecido por versões de cronistas, como Fulquério de Chartres)",
+    genre: "Discurso (cronicas de Fulquerio de Chartres)",
     summary: [
-      "No Concílio de Clermont (França), o papa Urbano II convocou os cristãos do Ocidente a socorrer os cristãos do Oriente, ameaçados pelos turcos, e a marchar rumo a Jerusalém — origem da Primeira Cruzada.",
-      "O discurso promete a remissão dos pecados aos que partirem e pede que os cavaleiros parem de lutar entre si para combater o inimigo externo.",
-      "As versões conhecidas descrevem os povos do Oriente de modo desumanizador (“raça” estranha, bárbara), construindo um “outro” inimigo e legitimando a guerra — um caso clássico para discutir etnocentrismo e alteridade.",
+      "No Concilio de Clermont, o papa Urbano II convocou os cristaos do Ocidente a marchar rumo a Jerusalem, origem da Primeira Cruzada.",
+      "O discurso promete a remissao dos pecados e pede que os cavaleiros parem de lutar entre si para combater o inimigo externo.",
+      "As versoes descrevem os povos do Oriente de modo desumanizador, construindo o outro como barbaro.",
     ],
     keyIdeas: [
-      "1095, Clermont → Primeira Cruzada",
-      "Promessa de remissão dos pecados; “Deus o quer”",
-      "Construção do outro como bárbaro: etnocentrismo que legitima violência",
-      "Motivações entrelaçadas: religiosas, políticas e sociais",
+      "1095, Clermont -> Primeira Cruzada",
+      "Promessa de remissao dos pecados",
+      "Construcao do outro como barbaro: etnocentrismo que legitima violencia",
+      "Motivacoes entrelaçadas: religiosas, politicas e sociais",
     ],
     watchOut: [
-      "Atribuir o discurso a outro sujeito (Lutero, Carlos Magno, um imperador).",
-      "Chamar a postura do discurso de relativismo cultural (é etnocentrismo).",
-      "Dizer que a motivação era exclusivamente econômica ou exclusivamente religiosa.",
+      "Atribuir o discurso a outro sujeito (Lutero, Carlos Magno).",
+      "Chamar a postura do discurso de relativismo cultural (e etnocentrismo).",
+      "Dizer que a motivacao era exclusivamente economica ou religiosa.",
     ],
     topics: ["urbano-ii", "cultura"],
   },
+  {
+    id: "auto-compadecida",
+    title: "Auto da Compadecida",
+    author: "Ariano Suassuna",
+    year: "1955",
+    discipline: "literatura",
+    genre: "Auto / peca teatral (comedia)",
+    summary: [
+      "Peca em tres atos ambientada no sertao nordestino. Os protagonistas Joao Grilo e Chico sao tipos populares: espertos, pobres e famintos.",
+      "Joao Grilo usa a astucia para sobreviver e enganar os poderosos (padre, bispo, padeiro e sua mulher).",
+      "No terceiro ato (Julgamento), os personagens morrem e sao levados ao tribunal divino. A Compadecida (Nossa Senhora) intercede pelos pecadores com misericordia.",
+    ],
+    keyIdeas: [
+      "Genero: auto (teatro de tradicao medieval com elementos populares)",
+      "Joao Grilo: anti-heroi picaresco que usa a esperteza contra a exploracao",
+      "Julgamento: satira e critica social com desfecho de misericordia",
+      "Fusao de cordel + auto vicentino + religiosidade popular",
+    ],
+    watchOut: [
+      "Dizer que Joao Grilo e heroi tragico (e anti-heroi picaresco).",
+      "Atribuir a peca ao genero romance (e auto/teatro).",
+      "Dizer que a Compadecida condena os pecadores (ela intercede por eles).",
+    ],
+    topics: ["narrativa-pas", "generos-literarios", "artes-cenicas"],
+  },
+  {
+    id: "morte-vida-severina",
+    title: "Morte e Vida Severina",
+    author: "Joao Cabral de Melo Neto",
+    year: "1955",
+    discipline: "literatura",
+    genre: "Poema dramatico / auto de Natal",
+    summary: [
+      "Poema narrativo que acompanha o retirante Severino, que foge da seca e da morte no sertao e caminha ate o Recife em busca de vida melhor.",
+      "No caminho, Severino encontra apenas morte: enterros, rezadeiras, cemiterios. Ao chegar ao Recife, descobre a mesma miseria.",
+      "No final, o nascimento de uma crianca restaura a esperanca: a vida, mesmo severina, resiste e renasce.",
+    ],
+    keyIdeas: [
+      "Severino = retirante que encarna a condicao de vida severina",
+      "Percurso sertao -> litoral: esperanca que se frustra e se reconstroi",
+      "Linguagem seca, precisa, sem ornamentos — coerente com o tema",
+      "Auto de Natal no final: nascimento como afirmacao da vida",
+    ],
+    watchOut: [
+      "Dizer que o poema celebra a migracao como solucao (a chegada ao Recife frustra).",
+      "Confundir o genero: nao e romance; e poema dramatico.",
+      "Dizer que o desfecho e pessimista (o nascimento reafirma a vida).",
+    ],
+    topics: ["poesia-pas", "narrativa-pas", "generos-literarios"],
+  },
+  {
+    id: "aleijadinho",
+    title: "Aleijadinho e o Barroco Mineiro",
+    author: "Antonio Francisco Lisboa (Aleijadinho)",
+    year: "sec. XVIII",
+    discipline: "artes",
+    genre: "Escultura e arquitetura",
+    summary: [
+      "Antonio Francisco Lisboa, o Aleijadinho (c. 1738-1814), foi o maior expoente do barroco e do rococo em Minas Gerais.",
+      "Suas obras mais conhecidas sao os Doze Profetas em pedra-sabao no Santuario de Congonhas e as capelas dos Passos da Paixao.",
+      "O estilo combina o dramatismo barroco com tracos do rococo (leveza, curvas, ornamentacao delicada).",
+    ],
+    keyIdeas: [
+      "Barroco mineiro: dramatismo, contraste, religiosidade",
+      "Profetas de Congonhas: pedra-sabao, expressividade monumental",
+      "Rococo: leveza e ornamentacao que se fundem ao barroco",
+      "Arte colonial brasileira com linguagem propria, nao mera copia europeia",
+    ],
+    watchOut: [
+      "Dizer que Aleijadinho era europeu ou copiava sem criacao propria.",
+      "Classificar como apenas barroco, ignorando o rococo.",
+      "Dizer que a doenca o impediu de trabalhar (ele adaptou os instrumentos).",
+    ],
+    topics: ["arte-brasileira", "patrimonio-cultural"],
+  },
+  {
+    id: "villa-lobos",
+    title: "Villa-Lobos e o nacionalismo musical",
+    author: "Heitor Villa-Lobos",
+    year: "sec. XX",
+    discipline: "artes",
+    genre: "Musica erudita / nacionalismo musical",
+    summary: [
+      "Heitor Villa-Lobos (1887-1959) e o maior compositor brasileiro. Integrou o movimento modernista e participou da Semana de Arte Moderna de 1922.",
+      "Sua obra funde musica erudita europeia (Bach, impressionismo frances) com ritmos e melodias brasileiros. As Bachianas Brasileiras sao o exemplo mais celebre.",
+      "Criou o canto orfeonico nas escolas publicas, levando a musica coral a milhoes de estudantes durante o governo Vargas.",
+    ],
+    keyIdeas: [
+      "Nacionalismo musical: fusao erudito europeu + popular brasileiro",
+      "Bachianas Brasileiras: dialogo entre Bach e musica brasileira",
+      "Semana de 22: Villa-Lobos no modernismo",
+      "Canto orfeonico: projeto de educacao musical nas escolas",
+    ],
+    watchOut: [
+      "Dizer que Villa-Lobos rejeitava toda influencia europeia (dialogava com Bach).",
+      "Dizer que ele compunha apenas musica popular (e predominantemente erudita).",
+      "Atribuir o canto orfeonico a outro compositor.",
+    ],
+    topics: ["musica-pas", "patrimonio-cultural"],
+  },
 ];
 
-/* -------------------------------------------------------------------------- */
-/*                         BANCO DE QUESTÕES (30 itens)                        */
-/* -------------------------------------------------------------------------- */
+/* ========================================================================== */
+/*                   BANCO DE QUESTOES (80 itens: 15+15+10x5)                 */
+/* ========================================================================== */
 
 export const QUESTIONS: Question[] = [
-  /* ------------------------------ FILOSOFIA ------------------------------ */
+  // ======================= FILOSOFIA (15) =======================
   {
-    id: "fil-01",
-    discipline: "filosofia",
-    topic: "existencia",
-    type: "A",
-    baseText:
-      "Diferentemente de outros seres, o ser humano pergunta pelo sentido da própria existência: quem sou, o que devo fazer, o que posso esperar. Essa interrogação acompanha a filosofia desde a Antiguidade e atravessa a vida comum.",
-    baseSource: "Texto-base elaborado para fins didáticos.",
-    statement:
-      "Depreende-se do texto que a existência humana só se torna problema filosófico quando o indivíduo enfrenta situações extremas, como a morte, e nunca no cotidiano.",
+    id: "fil-01", discipline: "filosofia", topic: "existencia", type: "A",
+    baseText: "Diferentemente de outros seres, o ser humano pergunta pelo sentido da propria existencia: quem sou, o que devo fazer, o que posso esperar. Essa interrogacao acompanha a filosofia desde a Antiguidade e atravessa a vida comum.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Depreende-se do texto que a existencia humana so se torna problema filosofico quando o individuo enfrenta situacoes extremas, como a morte, e nunca no cotidiano.",
     answer: "E",
-    explanation:
-      "O texto diz que a interrogação sobre o sentido da existência “acompanha” a filosofia e “atravessa a vida comum”. Não há restrição a situações extremas.",
+    explanation: "O texto diz que a interrogacao 'acompanha' a filosofia e 'atravessa a vida comum'. Nao ha restricao a situacoes extremas.",
     traps: ["absoluta"],
-    trapExplanation:
-      "“Só” e “nunca” fecham a afirmação de modo que o texto não autoriza. O texto aponta continuidade, e não exclusividade.",
+    trapExplanation: "'So' e 'nunca' fecham a afirmacao de modo que o texto nao autoriza.",
     difficulty: 1,
   },
   {
-    id: "fil-02",
-    discipline: "filosofia",
-    topic: "existencia",
-    type: "A",
-    baseText:
-      "Para Jean-Paul Sartre, “a existência precede a essência”: o ser humano primeiro existe, encontra-se no mundo, e só depois se define pelas escolhas que faz.",
-    baseSource: "Adaptado de J.-P. Sartre, O existencialismo é um humanismo.",
-    statement:
-      "Segundo essa perspectiva, cada ser humano nasce com uma essência fixa, definida previamente pela natureza, que determina aquilo que ele será.",
+    id: "fil-02", discipline: "filosofia", topic: "existencia", type: "A",
+    baseText: "Para Jean-Paul Sartre, a existencia precede a essencia: o ser humano primeiro existe, encontra-se no mundo, e so depois se define pelas escolhas que faz.",
+    baseSource: "Adaptado de J.-P. Sartre, O existencialismo e um humanismo.",
+    statement: "Segundo essa perspectiva, cada ser humano nasce com uma essencia fixa, definida previamente pela natureza, que determina aquilo que ele sera.",
     answer: "E",
-    explanation:
-      "Para Sartre, não há essência prévia: o ser humano se faz pelas próprias escolhas e é responsável por elas. A essência é construída depois da existência.",
+    explanation: "Para Sartre, nao ha essencia previa: o ser humano se faz pelas proprias escolhas. A essencia e construida depois da existencia.",
     traps: ["conceito-invertido"],
-    trapExplanation:
-      "O item usa o vocabulário do texto (essência, existência) para afirmar o oposto: põe a essência antes da existência.",
+    trapExplanation: "O item usa o vocabulario do texto (essencia, existencia) para afirmar o oposto: poe a essencia antes da existencia.",
     difficulty: 2,
   },
   {
-    id: "fil-03",
-    discipline: "filosofia",
-    topic: "existencia",
-    type: "C",
-    baseText:
-      "A consciência da própria finitude leva o ser humano a interrogar o sentido de suas escolhas: saber que o tempo é limitado torna urgente perguntar o que vale a pena.",
-    baseSource: "Texto-base elaborado para fins didáticos.",
-    statement: "Assinale a opção que interpreta corretamente a relação estabelecida no texto.",
+    id: "fil-03", discipline: "filosofia", topic: "existencia", type: "C",
+    baseText: "A consciencia da propria finitude leva o ser humano a interrogar o sentido de suas escolhas: saber que o tempo e limitado torna urgente perguntar o que vale a pena.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Assinale a opcao que interpreta corretamente a relacao estabelecida no texto.",
     options: [
-      "A consciência da finitude é apresentada como algo que motiva a reflexão sobre o sentido das escolhas.",
-      "A interrogação sobre o sentido das escolhas é a causa de o ser humano ser finito.",
-      "Somente seres que ignoram a própria morte são capazes de filosofar.",
-      "A finitude impede qualquer reflexão sobre escolhas, pois tudo termina com a morte.",
+      "A consciencia da finitude e apresentada como algo que motiva a reflexao sobre o sentido das escolhas.",
+      "A interrogacao sobre o sentido das escolhas e a causa de o ser humano ser finito.",
+      "Somente seres que ignoram a propria morte sao capazes de filosofar.",
+      "A finitude impede qualquer reflexao sobre escolhas, pois tudo termina com a morte.",
     ],
     answer: "A",
-    explanation:
-      "No texto, a consciência da finitude (causa) leva à interrogação sobre o sentido das escolhas (efeito).",
+    explanation: "No texto, a consciencia da finitude (causa) leva a interrogacao sobre o sentido das escolhas (efeito).",
     traps: ["causa-efeito", "absoluta"],
-    trapExplanation:
-      "A opção B inverte causa e efeito; C (“somente”) e D (“qualquer”) usam absolutos que contradizem o texto.",
+    trapExplanation: "B inverte causa e efeito; C (somente) e D (qualquer) usam absolutos que contradizem o texto.",
     difficulty: 1,
   },
   {
-    id: "fil-04",
-    discipline: "filosofia",
-    topic: "pensamento-critico",
-    type: "A",
-    baseText:
-      "Pensar criticamente é examinar razões, identificar pressupostos e avaliar evidências antes de aceitar uma afirmação — inclusive as nossas próprias.",
-    baseSource: "Texto-base elaborado para fins didáticos.",
-    statement:
-      "De acordo com essa concepção, o pensamento crítico exige que se rejeite sempre qualquer afirmação proveniente de uma autoridade.",
+    id: "fil-04", discipline: "filosofia", topic: "pensamento-critico", type: "A",
+    baseText: "Pensar criticamente e examinar razoes, identificar pressupostos e avaliar evidencias antes de aceitar uma afirmacao — inclusive as nossas proprias.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "De acordo com essa concepcao, o pensamento critico exige que se rejeite sempre qualquer afirmacao proveniente de uma autoridade.",
     answer: "E",
-    explanation:
-      "Pensamento crítico é examinar e avaliar, não rejeitar por princípio. Uma afirmação de autoridade pode ser aceita se bem fundamentada.",
+    explanation: "Pensamento critico e examinar e avaliar, nao rejeitar por principio. Uma afirmacao de autoridade pode ser aceita se bem fundamentada.",
     traps: ["absoluta", "conceito-invertido"],
-    trapExplanation:
-      "“Sempre” e “qualquer” transformam exame em rejeição automática, o que é dogmatismo às avessas, e não crítica.",
+    trapExplanation: "'Sempre' e 'qualquer' transformam exame em rejeicao automatica, o que e dogmatismo as avessas.",
     difficulty: 1,
   },
   {
-    id: "fil-05",
-    discipline: "filosofia",
-    topic: "pensamento-critico",
-    type: "A",
-    baseText:
-      "A filosofia não despreza o senso comum, mas o problematiza: converte certezas cotidianas em perguntas e exige que elas apresentem suas razões.",
-    baseSource: "Texto-base elaborado para fins didáticos.",
-    statement:
-      "Infere-se do texto que a atitude filosófica não consiste em abandonar o senso comum, mas em transformar certezas cotidianas em objeto de investigação.",
+    id: "fil-05", discipline: "filosofia", topic: "pensamento-critico", type: "A",
+    baseText: "A filosofia nao despreza o senso comum, mas o problematiza: converte certezas cotidianas em perguntas e exige que elas apresentem suas razoes.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Infere-se do texto que a atitude filosofica nao consiste em abandonar o senso comum, mas em transformar certezas cotidianas em objeto de investigacao.",
     answer: "C",
-    explanation:
-      "É exatamente a ideia do texto: problematizar não é desprezar. O senso comum vira ponto de partida da investigação.",
+    explanation: "E exatamente a ideia do texto: problematizar nao e desprezar. O senso comum vira ponto de partida da investigacao.",
     traps: ["conceito-invertido"],
-    trapExplanation:
-      "A armadilha está na expectativa do aluno: muitos acham que filosofia “despreza” o senso comum. O item está correto justamente por negar isso.",
+    trapExplanation: "A armadilha esta na expectativa do aluno: muitos acham que filosofia despreza o senso comum. O item esta correto justamente por negar isso.",
     difficulty: 1,
   },
   {
-    id: "fil-06",
-    discipline: "filosofia",
-    topic: "pensamento-critico",
-    type: "C",
-    baseText:
-      "Diante de uma notícia viral, o leitor crítico pergunta: quem afirma? Com base em quê? Outras fontes confirmam? O número de compartilhamentos não responde a nenhuma dessas perguntas.",
-    baseSource: "Texto-base elaborado para fins didáticos.",
-    statement: "Com base no texto, assinale a opção correta.",
+    id: "fil-06", discipline: "filosofia", topic: "pensamento-critico", type: "C",
+    baseText: "Diante de uma noticia viral, o leitor critico pergunta: quem afirma? Com base em que? Outras fontes confirmam? O numero de compartilhamentos nao responde a nenhuma dessas perguntas.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Com base no texto, assinale a opcao correta.",
     options: [
-      "O leitor crítico nunca deve compartilhar informações, pois nenhuma fonte é confiável.",
-      "Uma notícia é verdadeira sempre que é compartilhada por muitas pessoas.",
-      "O leitor crítico avalia a origem e as evidências de uma informação antes de aceitá-la.",
-      "O pensamento crítico consiste em desconfiar exclusivamente de fontes oficiais.",
+      "O leitor critico nunca deve compartilhar informacoes, pois nenhuma fonte e confiavel.",
+      "Uma noticia e verdadeira sempre que e compartilhada por muitas pessoas.",
+      "O leitor critico avalia a origem e as evidencias de uma informacao antes de aceita-la.",
+      "O pensamento critico consiste em desconfiar exclusivamente de fontes oficiais.",
     ],
     answer: "C",
-    explanation:
-      "As três perguntas do texto (quem, com base em quê, outras fontes) são critérios de avaliação de origem e evidência.",
+    explanation: "As tres perguntas do texto (quem, com base em que, outras fontes) sao criterios de avaliacao de origem e evidencia.",
     traps: ["absoluta"],
-    trapExplanation:
-      "“Nunca”, “nenhuma”, “sempre” e “exclusivamente” aparecem nas opções erradas. A opção B ainda contém o apelo à popularidade, que o texto rejeita.",
+    trapExplanation: "A (nunca), B (sempre) e D (exclusivamente) usam absolutos que distorcem a ideia de exame criterioso.",
     difficulty: 1,
   },
   {
-    id: "fil-07",
-    discipline: "filosofia",
-    topic: "argumentacao",
-    type: "A",
-    baseText: "Todo mamífero voa. Os cães são mamíferos. Logo, os cães voam.",
-    baseSource: "Exemplo clássico de silogismo.",
-    statement:
-      "O argumento apresentado é logicamente válido, embora sua conclusão seja falsa, o que se explica pelo fato de uma de suas premissas ser falsa.",
-    answer: "C",
-    explanation:
-      "Validade diz respeito à forma: se as premissas fossem verdadeiras, a conclusão seria necessariamente verdadeira. A forma é válida; a primeira premissa é falsa, e por isso a conclusão é falsa.",
-    traps: ["conceito-invertido"],
-    trapExplanation:
-      "A banca explora a confusão entre validade (forma) e verdade (conteúdo). Quem acha que “válido = verdadeiro” marca Errado.",
-    difficulty: 2,
-  },
-  {
-    id: "fil-08",
-    discipline: "filosofia",
-    topic: "argumentacao",
-    type: "A",
-    baseText: "— Sua tese sobre o meio ambiente não vale nada. Afinal, você nem terminou a faculdade.",
-    baseSource: "Diálogo elaborado para fins didáticos.",
-    statement:
-      "A fala ilustra a falácia do espantalho, pois distorce a tese do interlocutor para refutá-la com mais facilidade.",
+    id: "fil-07", discipline: "filosofia", topic: "argumentacao", type: "A",
+    baseText: "Todo argumento tem premissas (pontos de partida) e uma conclusao (o que se pretende provar). Se as premissas, caso fossem verdadeiras, garantissem a conclusao, o argumento e valido — mesmo que alguma premissa seja, de fato, falsa.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "De acordo com o texto, um argumento cujas premissas sao todas falsas e necessariamente invalido.",
     answer: "E",
-    explanation:
-      "É um argumento ad hominem: ataca a pessoa (sua formação), e não a tese. O espantalho deformaria o conteúdo da tese, o que não ocorre.",
+    explanation: "Validade se refere a estrutura: se as premissas garantiriam a conclusao caso fossem verdadeiras. Premissas falsas nao anulam a validade formal.",
     traps: ["conceito-invertido"],
-    trapExplanation:
-      "O item troca o nome da falácia e apresenta uma definição correta de espantalho, mas aplicada ao caso errado.",
+    trapExplanation: "O item confunde validade (forma) com verdade (conteudo), um erro classico de logica que o texto distingue.",
     difficulty: 2,
   },
   {
-    id: "fil-09",
-    discipline: "filosofia",
-    topic: "argumentacao",
-    type: "C",
-    baseText:
-      "Desde que comecei a usar este boné, meu time não perdeu mais nenhuma partida. Portanto, o boné é a causa das vitórias.",
-    baseSource: "Exemplo elaborado para fins didáticos.",
-    statement: "O raciocínio apresentado caracteriza",
-    options: [
-      "apelo à autoridade, pois se apoia na opinião de um especialista.",
-      "falsa causa (post hoc), pois toma uma sucessão temporal como relação causal.",
-      "argumento dedutivo válido, pois a conclusão decorre necessariamente das premissas.",
-      "argumento ad hominem, pois ataca o adversário em vez de seus argumentos.",
-    ],
-    answer: "B",
-    explanation:
-      "“Depois disso, logo por causa disso” (post hoc ergo propter hoc): o fato de algo vir antes não prova que causou o que veio depois.",
-    traps: ["causa-efeito"],
-    trapExplanation:
-      "Este é o modelo de toda armadilha de causalidade: sucessão ou correlação apresentada como causa.",
-    difficulty: 1,
-  },
-  {
-    id: "fil-10",
-    discipline: "filosofia",
-    topic: "apologia",
-    workId: "apologia",
-    type: "A",
-    baseText:
-      "Na Apologia, Sócrates relata que o oráculo de Delfos, consultado por Querefonte, declarou que ninguém era mais sábio do que ele.",
-    baseSource: "Adaptado de Platão, Apologia de Sócrates.",
-    statement:
-      "A Apologia de Sócrates foi escrita pelo próprio Sócrates, que registrou por escrito a defesa que apresentou diante do tribunal ateniense.",
-    answer: "E",
-    explanation:
-      "Sócrates não deixou obra escrita. A Apologia é de Platão, discípulo que reconstrói a defesa do mestre.",
-    traps: ["troca-sujeito"],
-    trapExplanation:
-      "Troca de sujeito: o personagem que fala (Sócrates) é apresentado como autor do texto (Platão).",
-    difficulty: 1,
-  },
-  {
-    id: "fil-11",
-    discipline: "filosofia",
-    topic: "apologia",
-    workId: "apologia",
-    type: "A",
-    baseText:
-      "Platão apresenta Sócrates diante de mais de quinhentos juízes, respondendo às acusações de Meleto de corromper a juventude e de não reconhecer os deuses da cidade.",
-    baseSource: "Adaptado de Platão, Apologia de Sócrates.",
-    statement:
-      "Embora a obra seja de autoria de Platão, a personagem que discursa em defesa própria perante os juízes atenienses é Sócrates.",
+    id: "fil-08", discipline: "filosofia", topic: "argumentacao", type: "A",
+    baseText: "Uma falacia e um raciocinio que parece convincente, mas viola regras logicas. Exemplo classico: Todo politico e corrupto; logo, se e politico, e corrupto.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O raciocinio apresentado como exemplo constitui uma falacia porque generaliza de forma precipitada a partir de uma premissa universal indevida.",
     answer: "C",
-    explanation: "Autor: Platão. Personagem que discursa em defesa própria: Sócrates. O item distingue corretamente os dois.",
-    traps: ["troca-sujeito"],
-    trapExplanation:
-      "O item testa a mesma confusão de sujeito, mas na direção correta. Quem decorou “Platão ≠ Sócrates” sem entender pode errar por desconfiança.",
-    difficulty: 1,
-  },
-  {
-    id: "fil-12",
-    discipline: "filosofia",
-    topic: "reducionismo",
-    type: "C",
-    baseText:
-      "Afirmar que “o ser humano não passa de um animal em busca de prazer” ou que “somos apenas consumidores” são exemplos de visões reducionistas da existência humana.",
-    baseSource: "Texto-base elaborado para fins didáticos.",
-    statement: "Assinale a opção que expressa uma crítica filosófica coerente a essas visões.",
-    options: [
-      "Elas estão corretas, pois toda explicação científica precisa reduzir o ser humano a um único fator.",
-      "Elas são falsas porque o ser humano não possui nenhuma dimensão biológica ou econômica.",
-      "A crítica ao reducionismo implica negar todas as contribuições da biologia e da economia.",
-      "Elas são insuficientes por ignorarem dimensões como a linguagem, a cultura, a liberdade e a reflexão sobre valores.",
-    ],
-    answer: "D",
-    explanation:
-      "Criticar o reducionismo não é negar a biologia ou a economia, e sim recusar que um único fator explique toda a realidade humana.",
-    traps: ["absoluta", "conceito-invertido"],
-    trapExplanation:
-      "As opções B e C exageram a crítica (“nenhuma”, “todas”), caindo em outro reducionismo. A opção A inverte o conceito.",
+    explanation: "A premissa 'todo politico e corrupto' e uma generalizacao apressada (usa 'todo' sem base suficiente). A conclusao segue formalmente, mas a premissa e falaciosa.",
+    traps: ["absoluta"],
+    trapExplanation: "O candidato pode achar que 'todo' na premissa a torna automaticamente correta por parecer logica; a armadilha e aceitar a universalidade sem questionar.",
     difficulty: 2,
   },
   {
-    id: "fil-13",
-    discipline: "filosofia",
-    topic: "apologia",
-    workId: "apologia",
-    type: "C",
-    baseText:
-      "Diante da possibilidade de ser absolvido caso deixasse de filosofar, Sócrates responde que continuaria a examinar a si mesmo e aos outros, pois “uma vida sem exame não vale a pena ser vivida”.",
-    baseSource: "Adaptado de Platão, Apologia de Sócrates.",
-    statement: "Com base no texto, assinale a opção correta.",
+    id: "fil-09", discipline: "filosofia", topic: "apologia", workId: "apologia", type: "A",
+    baseText: "Na Apologia, Socrates afirma que, apos a revelacao do oraculo de Delfos, passou a interrogar aqueles que se consideravam sabios — politicos, poetas e artesaos — e descobriu que nenhum deles tinha a sabedoria que pensava ter.",
+    baseSource: "Adaptado de Platao, Apologia de Socrates.",
+    statement: "Depreende-se do texto que Socrates, apos ouvir o oraculo, passou a considerar-se o mais sabio e deixou de dialogar com outras pessoas.",
+    answer: "E",
+    explanation: "Socrates ficou perplexo e foi investigar; a investigacao era justamente dialogar. Ele nunca se declarou o mais sabio.",
+    traps: ["conceito-invertido", "causa-efeito"],
+    trapExplanation: "Inverte o efeito do oraculo: em vez de estimula-lo a investigar, o item diz que ele parou de dialogar.",
+    difficulty: 2,
+  },
+  {
+    id: "fil-10", discipline: "filosofia", topic: "apologia", workId: "apologia", type: "C",
+    baseText: "Socrates se compara a um moscardo (tavao) que pica um cavalo grande e vagaroso para mante-lo desperto. Para ele, a cidade de Atenas e o cavalo, e sua missao e nao deixar que ela adormeca.",
+    baseSource: "Adaptado de Platao, Apologia de Socrates.",
+    statement: "A comparacao entre Socrates e o moscardo significa que:",
     options: [
-      "O exame constante de si e dos outros é apresentado como condição de uma vida digna de ser vivida.",
-      "Sócrates aceitaria parar de filosofar em troca da absolvição, pois valorizava acima de tudo a própria vida.",
-      "Sócrates afirmava possuir um saber completo sobre a virtude e, por isso, ensinava em troca de pagamento, como os sofistas.",
-      "A frase defende que apenas os juízes de Atenas têm o direito de examinar a vida dos cidadãos.",
+      "Socrates se considerava um incomodo inutil para a democracia ateniense.",
+      "A filosofia deveria ser praticada exclusivamente por governantes.",
+      "Socrates via seu papel como o de estimular os cidadaos a examinar suas certezas.",
+      "A missao de Socrates era destruir as instituicoes de Atenas por considera-las corruptas.",
     ],
-    answer: "A",
-    explanation:
-      "Para Sócrates, a filosofia (exame) dá valor à vida; por isso ele prefere a morte a abandoná-la.",
+    answer: "C",
+    explanation: "O moscardo desperta, nao destroi. Socrates via a filosofia como estimulo a reflexao.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "A (incomodo inutil) e D (destruir) exageram ou distorcem; B troca o sujeito (modelo platonico, nao socratico).",
+    difficulty: 1,
+  },
+  {
+    id: "fil-11", discipline: "filosofia", topic: "reducionismo", type: "A",
+    baseText: "Explicar o ser humano por um unico fator — apenas genes, apenas economia, apenas cultura — e reducionismo. Cada fator contribui, mas nenhum, sozinho, da conta da complexidade humana.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O texto sustenta que o ser humano pode ser plenamente explicado pela genetica, sendo as demais dimensoes meramente acessorias.",
+    answer: "E",
+    explanation: "O texto diz exatamente o oposto: nenhum fator, sozinho, da conta. A genetica e um fator, nao a explicacao plena.",
     traps: ["conceito-invertido", "absoluta"],
-    trapExplanation:
-      "A opção B inverte a decisão de Sócrates; C atribui a ele o que criticava (sofistas, saber completo); D usa “apenas”.",
-    difficulty: 2,
-  },
-  {
-    id: "fil-14",
-    discipline: "filosofia",
-    topic: "apologia",
-    workId: "apologia",
-    type: "A",
-    baseText:
-      "Sócrates afirma que foi dado à cidade como um moscardo a um cavalo grande e preguiçoso: sua tarefa é despertá-la, persuadindo e repreendendo cada um sem cessar.",
-    baseSource: "Adaptado de Platão, Apologia de Sócrates.",
-    statement:
-      "Na Apologia, Sócrates compreende o exame dos concidadãos como uma missão e afirma que não abandonaria a filosofia nem mesmo diante da ameaça de morte.",
-    answer: "C",
-    explanation:
-      "A imagem do moscardo e a recusa em deixar de filosofar mostram a filosofia como missão, assumida até as últimas consequências.",
-    traps: ["absoluta"],
-    trapExplanation:
-      "“Nem mesmo diante da morte” soa extremo, mas está correto. Palavra forte não é sinônimo de item errado; confira no texto.",
-    difficulty: 2,
-  },
-  {
-    id: "fil-15",
-    discipline: "filosofia",
-    topic: "reducionismo",
-    type: "A",
-    baseText:
-      "Explicar o comportamento humano apenas pelos genes, apenas pelo mercado ou apenas pelo cérebro é reduzir uma realidade complexa a uma única dimensão.",
-    baseSource: "Texto-base elaborado para fins didáticos.",
-    statement:
-      "Conforme o texto, o comportamento humano é determinado exclusivamente por fatores biológicos, sendo a cultura mero reflexo dos genes.",
-    answer: "E",
-    explanation:
-      "O texto critica justamente explicações de fator único. Afirmar a determinação exclusivamente biológica é o reducionismo que ele condena.",
-    traps: ["absoluta", "conceito-invertido"],
-    trapExplanation:
-      "O item transforma a crítica ao reducionismo em defesa dele, reforçada pelo absoluto “exclusivamente”.",
-    difficulty: 1,
-  },
-
-  /* ------------------------------ SOCIOLOGIA ----------------------------- */
-  {
-    id: "soc-01",
-    discipline: "sociologia",
-    topic: "cultura",
-    type: "A",
-    baseText:
-      "Ao visitar outro país, um turista declarou que os hábitos alimentares locais eram “primitivos” e “atrasados”, por serem diferentes dos de sua terra natal.",
-    baseSource: "Situação elaborada para fins didáticos.",
-    statement:
-      "A postura do turista exemplifica o relativismo cultural, pois ele avalia a cultura alheia com base em seus próprios critérios.",
-    answer: "E",
-    explanation:
-      "Julgar outra cultura pelos padrões da própria e classificá-la como inferior é etnocentrismo. O relativismo busca compreender a prática no contexto de quem a vive.",
-    traps: ["etnocentrismo-relativismo"],
-    trapExplanation:
-      "A descrição (“avalia com base em seus próprios critérios”) é de etnocentrismo, mas o item dá a ela o nome de relativismo.",
+    trapExplanation: "'Plenamente' e 'meramente acessorias' transformam o texto em reducionismo biologico — exatamente o que ele critica.",
     difficulty: 1,
   },
   {
-    id: "soc-02",
-    discipline: "sociologia",
-    topic: "cultura",
-    type: "A",
-    baseText:
-      "O relativismo cultural propõe compreender cada prática no interior do sistema de significados da cultura que a produziu, evitando hierarquizar culturas como superiores ou inferiores.",
-    baseSource: "Texto-base elaborado para fins didáticos.",
-    statement:
-      "Como postura metodológica, o relativismo cultural procura compreender práticas a partir dos significados que elas têm para o próprio grupo, suspendendo julgamentos baseados nos valores do observador.",
+    id: "fil-12", discipline: "filosofia", topic: "reducionismo", type: "A",
+    baseText: "O determinismo economico afirma que a posicao do individuo na estrutura produtiva define tudo o que ele pensa e faz. Essa visao simplifica a relacao entre economia e cultura.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Segundo o texto, o determinismo economico e criticado porque reduz a complexidade humana a um so fator explicativo.",
     answer: "C",
-    explanation:
-      "Definição correta: compreender “de dentro” e suspender o julgamento etnocêntrico (o que não significa aceitar qualquer violação de direitos).",
-    traps: ["etnocentrismo-relativismo"],
-    trapExplanation:
-      "Item correto que exige distinguir bem os dois conceitos. Quem os confunde tende a errar por desconfiança.",
-    difficulty: 1,
-  },
-  {
-    id: "soc-03",
-    discipline: "sociologia",
-    topic: "cultura",
-    type: "C",
-    baseText:
-      "Em sentido antropológico, cultura é o conjunto de modos de vida, crenças, técnicas, valores e símbolos aprendidos e partilhados por um grupo.",
-    baseSource: "Texto-base elaborado para fins didáticos.",
-    statement: "De acordo com esse conceito, assinale a opção correta.",
-    options: [
-      "Cultura refere-se exclusivamente às manifestações artísticas eruditas, como ópera e literatura clássica.",
-      "Há povos sem cultura, pois nem todos desenvolveram a escrita.",
-      "Cultura é transmitida biologicamente, pela herança genética.",
-      "Todo grupo humano produz cultura, que é aprendida socialmente e transmitida entre gerações.",
-    ],
-    answer: "D",
-    explanation: "Se cultura é o modo de vida aprendido e partilhado, todo grupo humano tem cultura, e ela é transmitida socialmente.",
-    traps: ["conceito-invertido", "absoluta", "etnocentrismo-relativismo"],
-    trapExplanation:
-      "A opção A confunde cultura com “alta cultura” (“exclusivamente”); B é etnocêntrica; C troca aprendizagem social por herança biológica.",
-    difficulty: 1,
-  },
-  {
-    id: "soc-04",
-    discipline: "sociologia",
-    topic: "marcadores-sociais",
-    type: "A",
-    baseText:
-      "Marcadores sociais da diferença, como classe, raça, gênero e religião, articulam-se e convertem diferenças em hierarquias, produzindo posições desiguais de acesso a direitos e oportunidades.",
-    baseSource: "Texto-base elaborado para fins didáticos.",
-    statement:
-      "Conforme o texto, as desigualdades de renda são a causa da existência das diferenças de gênero e de raça, que deixariam de existir com a distribuição igualitária da riqueza.",
-    answer: "E",
-    explanation:
-      "O texto diz o inverso: os marcadores convertem diferenças em hierarquias e produzem desigualdades. Além disso, raça e gênero não se reduzem à classe.",
-    traps: ["causa-efeito"],
-    trapExplanation:
-      "Inversão de causa e efeito (desigualdade → diferença) somada a uma redução de todos os marcadores à classe.",
-    difficulty: 2,
-  },
-  {
-    id: "soc-05",
-    discipline: "sociologia",
-    topic: "marcadores-sociais",
-    type: "A",
-    baseText:
-      "Uma mulher negra e pobre pode enfrentar barreiras que não são vividas nem por mulheres brancas pobres nem por homens negros de classe média.",
-    baseSource: "Texto-base elaborado para fins didáticos.",
-    statement:
-      "Depreende-se do texto que os marcadores sociais atuam de forma articulada, de modo que essa experiência não pode ser compreendida considerando-se isoladamente apenas um deles.",
-    answer: "C",
-    explanation:
-      "É a ideia de interseccionalidade: gênero, raça e classe se combinam e produzem experiências específicas.",
-    traps: ["absoluta"],
-    trapExplanation:
-      "O “não pode… apenas” parece absoluto demais, mas é precisamente o que o texto sustenta. Avalie o conteúdo, não só a palavra.",
-    difficulty: 2,
-  },
-  {
-    id: "soc-06",
-    discipline: "sociologia",
-    topic: "decolonialidade",
-    type: "A",
-    baseText:
-      "O pensamento decolonial sustenta que, mesmo após o fim das administrações coloniais, persiste uma colonialidade do poder e do saber, que hierarquiza povos e conhecimentos tomando a Europa como padrão.",
-    baseSource: "Texto-base elaborado para fins didáticos.",
-    statement:
-      "Segundo essa perspectiva, a colonialidade pode persistir mesmo após as independências políticas, manifestando-se, por exemplo, na desvalorização de saberes não europeus.",
-    answer: "C",
-    explanation:
-      "Colonialismo (domínio político-administrativo) terminou em grande parte; a colonialidade (padrão de poder e saber) persiste. O item explora exatamente essa diferença.",
+    explanation: "E isso que 'simplifica' significa aqui: fazer da economia a causa unica e reducionismo.",
     traps: ["conceito-invertido"],
-    trapExplanation:
-      "A confusão entre colonialismo (que acabou com as independências) e colonialidade (que persiste) leva muitos a marcar Errado.",
+    trapExplanation: "Candidatos que confundem 'determinismo' com 'determinacao' podem achar que o texto elogia a abordagem. Mas 'simplifica' e claramente negativo.",
     difficulty: 2,
   },
   {
-    id: "soc-07",
-    discipline: "sociologia",
-    topic: "decolonialidade",
-    type: "C",
-    baseText:
-      "Pensadores decoloniais propõem questionar a ideia de que a Europa seria o ponto de chegada universal da civilização e reconhecer a pluralidade de saberes produzidos por diferentes povos.",
-    baseSource: "Texto-base elaborado para fins didáticos.",
-    statement: "Assinale a opção que corresponde à proposta descrita.",
+    id: "fil-13", discipline: "filosofia", topic: "argumentacao", type: "C",
+    baseText: "Na falacia ad hominem, em vez de refutar o argumento, ataca-se quem o apresentou. Exemplo: Voce nao pode falar de saude publica porque nem e medico. A fala ignora o merito da proposta.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O raciocinio exemplificado no texto e falacioso porque:",
     options: [
-      "Tratar os saberes indígenas e afrodiaspóricos como meras crenças, inferiores à ciência europeia.",
-      "Valorizar a pluralidade de saberes e questionar a ideia de que a Europa seria o padrão universal de civilização.",
-      "Rejeitar qualquer conhecimento produzido na Europa, pois todo saber europeu é necessariamente falso.",
-      "Defender que os povos colonizados assimilem os valores do colonizador para alcançar o progresso.",
+      "Apresenta premissas verdadeiras e conclusao verdadeira, sem erro logico.",
+      "Desvia o debate do conteudo do argumento para a pessoa que o apresenta.",
+      "Prova que somente medicos podem opinar sobre saude publica.",
+      "Generaliza a partir de um unico caso estatistico.",
     ],
     answer: "B",
-    explanation:
-      "A decolonialidade não inverte a hierarquia; ela recusa hierarquizar saberes e valoriza a pluralidade.",
-    traps: ["etnocentrismo-relativismo", "absoluta"],
-    trapExplanation:
-      "As opções A e D são eurocêntricas (etnocentrismo); C cria um absoluto (“qualquer”, “todo”) que a proposta não defende.",
-    difficulty: 2,
-  },
-  {
-    id: "soc-08",
-    discipline: "sociologia",
-    topic: "bauman",
-    workId: "bauman-redes",
-    type: "A",
-    baseText:
-      "Em entrevista, Zygmunt Bauman afirmou que as redes sociais “são muito úteis” e “oferecem serviços muito prazerosos”, “mas são uma armadilha”: nelas é fácil adicionar ou deletar contatos e evitar quem pensa diferente.",
-    baseSource: "Adaptado de entrevista de Z. Bauman ao El País (2016).",
-    statement:
-      "Bauman celebra as redes sociais como espaço privilegiado de diálogo entre diferentes, capaz de substituir com vantagens os vínculos comunitários.",
-    answer: "E",
-    explanation:
-      "Para Bauman, as redes permitem evitar o confronto com o diferente e criam zonas de conforto. Por isso são uma armadilha, e não um espaço de diálogo.",
-    traps: ["conceito-invertido"],
-    trapExplanation:
-      "Conceito invertido clássico: reconhecer a utilidade das redes não é celebrá-las. O item ignora o “mas” da frase.",
-    difficulty: 1,
-  },
-  {
-    id: "soc-09",
-    discipline: "sociologia",
-    topic: "bauman",
-    workId: "bauman-redes",
-    type: "C",
-    baseText:
-      "Para Bauman, a diferença entre comunidade e rede é que você pertence à comunidade, mas a rede pertence a você: é possível adicionar e excluir amigos, controlar com quem se relacionar.",
-    baseSource: "Adaptado de entrevista de Z. Bauman ao El País (2016).",
-    statement: "Com base no texto, assinale a opção correta.",
-    options: [
-      "Na comunidade, o indivíduo pertence ao grupo; na rede, é o indivíduo quem a controla, podendo desfazer vínculos quando quiser.",
-      "A rede exige mais habilidades sociais que a comunidade, porque obriga ao convívio com o diferente.",
-      "Comunidade e rede são, para Bauman, sinônimos, já que ambas criam laços sólidos e duradouros.",
-      "Bauman defende abolir a internet, pois toda tecnologia é sempre prejudicial à vida social.",
-    ],
-    answer: "A",
-    explanation:
-      "Pertencer (comunidade) × possuir/controlar (rede). Por isso a rede dispensa as habilidades de convivência que a comunidade exige.",
-    traps: ["conceito-invertido", "absoluta"],
-    trapExplanation:
-      "A opção B atribui à rede o que é da comunidade (inversão); D usa “abolir”, “toda” e “sempre”.",
-    difficulty: 2,
-  },
-  {
-    id: "soc-10",
-    discipline: "sociologia",
-    topic: "krenak",
-    workId: "krenak-ideias",
-    type: "A",
-    baseText:
-      "Em Ideias para adiar o fim do mundo, Ailton Krenak questiona a ideia de uma “humanidade” separada da Terra, que trata rios, montanhas e florestas como recursos à disposição.",
-    baseSource: "Adaptado de A. Krenak, Ideias para adiar o fim do mundo (2019).",
-    statement:
-      "Krenak defende que o progresso consiste em separar a humanidade da natureza, transformando a Terra em recurso a ser plenamente explorado.",
-    answer: "E",
-    explanation:
-      "Krenak critica justamente essa separação. Para ele, rios e montanhas são parentes, e a lógica do recurso ameaça a vida.",
-    traps: ["conceito-invertido"],
-    trapExplanation: "O item apresenta como tese do autor aquilo que ele critica.",
-    difficulty: 1,
-  },
-  {
-    id: "soc-11",
-    discipline: "sociologia",
-    topic: "krenak",
-    workId: "krenak-ideias",
-    type: "A",
-    baseText:
-      "Krenak observa que a ideia de humanidade homogênea, consumidora e desconectada da Terra deixa à margem outros modos de existir, como os de povos indígenas, caiçaras e ribeirinhos.",
-    baseSource: "Adaptado de A. Krenak, Ideias para adiar o fim do mundo (2019).",
-    statement:
-      "Para Krenak, adiar o fim do mundo significa preservar a pluralidade de modos de existência, de modo a poder sempre contar mais uma história.",
-    answer: "C",
-    explanation:
-      "Krenak afirma que sua provocação sobre adiar o fim do mundo é “exatamente sempre poder contar mais uma história”, ou seja, manter a diversidade diante da homogeneização.",
-    traps: ["absoluta"],
-    trapExplanation:
-      "Aqui o “sempre” pertence ao próprio autor. Palavras absolutas indicam risco, não erro automático.",
-    difficulty: 2,
-  },
-  {
-    id: "soc-12",
-    discipline: "sociologia",
-    topic: "lelia-gonzalez",
-    workId: "lelia-amefricanidade",
-    type: "A",
-    baseText:
-      "Lélia Gonzalez propõe a categoria de amefricanidade para nomear a experiência histórica dos povos negros e indígenas nas Américas, marcada pela resistência e pela criação cultural.",
-    baseSource: "Adaptado de L. Gonzalez, A categoria político-cultural de amefricanidade (1988).",
-    statement:
-      "Ao propor a expressão “Améfrica Ladina”, a autora reforça a ideia de que a identidade do continente deve ser definida pela herança latina europeia.",
-    answer: "E",
-    explanation:
-      "“Améfrica Ladina” desloca o centro da identidade continental para as heranças africanas e indígenas, criticando a visão eurocentrada de “América Latina”.",
-    traps: ["conceito-invertido"],
-    trapExplanation: "O item usa o termo criado pela autora para defender exatamente o eurocentrismo que ela critica.",
-    difficulty: 2,
-  },
-  {
-    id: "soc-13",
-    discipline: "sociologia",
-    topic: "lelia-gonzalez",
-    workId: "lelia-amefricanidade",
-    type: "C",
-    baseText:
-      "Lélia Gonzalez distingue o racismo aberto, típico de sociedades com segregação explícita, do racismo por denegação, que se esconde sob o discurso de igualdade e mistura entre as raças.",
-    baseSource: "Adaptado de L. Gonzalez, A categoria político-cultural de amefricanidade (1988).",
-    statement: "Com base no texto e na obra de Lélia Gonzalez, assinale a opção correta.",
-    options: [
-      "Para a autora, o racismo no Brasil é aberto e legalmente institucionalizado, como no regime segregacionista dos Estados Unidos.",
-      "A amefricanidade designa apenas a herança biológica africana, sem relação com cultura ou política.",
-      "A autora identifica no Brasil um racismo por denegação, disfarçado pelo mito da democracia racial, e valoriza a contribuição africana na cultura, como no “pretuguês”.",
-      "Lélia Gonzalez defende o embranquecimento cultural como forma de integração nacional.",
-    ],
-    answer: "C",
-    explanation:
-      "Brasil: racismo por denegação (mito da democracia racial). Amefricanidade é categoria político-cultural, e o “pretuguês” marca a presença africana na língua.",
-    traps: ["troca-sujeito", "conceito-invertido"],
-    trapExplanation:
-      "A opção A transfere ao Brasil o modelo de racismo aberto (troca do caso analisado); B e D invertem o conceito.",
-    difficulty: 3,
-  },
-  {
-    id: "soc-14",
-    discipline: "sociologia",
-    topic: "urbano-ii",
-    workId: "urbano-clermont",
-    type: "A",
-    baseText:
-      "Em 1095, no Concílio de Clermont, foi feita a convocação para que cristãos do Ocidente partissem em auxílio aos cristãos do Oriente e rumo a Jerusalém, com a promessa de remissão dos pecados.",
-    baseSource: "Adaptado de versões do Discurso de Clermont (Fulquério de Chartres).",
-    statement:
-      "O discurso de Clermont, que convocou a Primeira Cruzada, foi proferido por Martinho Lutero no contexto da Reforma Protestante.",
-    answer: "E",
-    explanation:
-      "Quem discursou foi o papa Urbano II, em 1095. Lutero e a Reforma são do século XVI.",
+    explanation: "A ad hominem desvirtua a discussao: ataca a pessoa em vez de avaliar o merito do que ela diz.",
     traps: ["troca-sujeito"],
-    trapExplanation: "Troca de sujeito (e de época): mantém o evento correto e muda quem o realizou.",
+    trapExplanation: "C repete a falacia como se fosse a resposta correta; A nega que haja erro; D descreve outra falacia.",
+    difficulty: 2,
+  },
+  {
+    id: "fil-14", discipline: "filosofia", topic: "apologia", workId: "apologia", type: "A",
+    baseText: "Ao final do julgamento, Socrates e condenado a morte. Mesmo diante da sentenca, afirma que uma vida sem exame nao vale a pena ser vivida e recusa renunciar a filosofia para salvar a propria vida.",
+    baseSource: "Adaptado de Platao, Apologia de Socrates.",
+    statement: "O trecho mostra que Socrates, apos a condenacao, decidiu abandonar a filosofia e negociar com os juizes para obter uma pena mais branda.",
+    answer: "E",
+    explanation: "E o contrario: Socrates prefere a morte a abandonar a filosofia.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "O item inverte a atitude de Socrates: onde ele e coerente e firme, o item propoe que ele capitulou.",
     difficulty: 1,
   },
   {
-    id: "soc-15",
-    discipline: "sociologia",
-    topic: "urbano-ii",
-    workId: "urbano-clermont",
-    type: "C",
-    baseText:
-      "Nas versões do discurso de Clermont, os povos que ocupavam Jerusalém são descritos como “raça estranha” e bárbara, enquanto os cristãos são chamados a lutar como povo escolhido por Deus.",
-    baseSource: "Adaptado de versões do Discurso de Clermont (1095).",
-    statement: "Do ponto de vista sociológico, assinale a opção correta.",
+    id: "fil-15", discipline: "filosofia", topic: "existencia", type: "A",
+    baseText: "Para Hannah Arendt, a condicao humana e marcada pela pluralidade: somos todos humanos, mas nenhum e identico a outro. Essa singularidade e o que torna possivel a acao politica e o dialogo.",
+    baseSource: "Adaptado de H. Arendt, A condicao humana.",
+    statement: "Segundo Arendt, a acao politica so e possivel porque os seres humanos compartilham uma natureza absolutamente identica entre si.",
+    answer: "E",
+    explanation: "Arendt diz o oposto: e a pluralidade (diferenca entre os individuos) que possibilita a acao politica.",
+    traps: ["conceito-invertido", "absoluta"],
+    trapExplanation: "'Absolutamente identica' nega a pluralidade, que e o conceito central do trecho.",
+    difficulty: 2,
+  },
+  // ======================= SOCIOLOGIA (15) =======================
+  {
+    id: "soc-01", discipline: "sociologia", topic: "cultura", type: "A",
+    baseText: "Para a Antropologia, cultura e o conjunto de praticas, simbolos e significados compartilhados por um grupo. Nao se limita a cultura erudita: o modo de cozinhar, dancar e contar historias tambem e cultura.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Depreende-se do texto que, na perspectiva antropologica, apenas sociedades com escrita formal possuem cultura.",
+    answer: "E",
+    explanation: "O conceito antropologico de cultura e universal: todo grupo humano produz cultura, com ou sem escrita.",
+    traps: ["absoluta", "conceito-invertido"],
+    trapExplanation: "'Apenas' reduz cultura a um criterio (escrita); o texto diz explicitamente que cozinhar e dancar sao cultura.",
+    difficulty: 1,
+  },
+  {
+    id: "soc-02", discipline: "sociologia", topic: "cultura", type: "A",
+    baseText: "Etnocentrismo e a tendencia de julgar outras culturas segundo os valores e padroes da propria. Para o etnocentrista, o diferente e atrasado ou inferior.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O etnocentrismo pressupoe que valores e padroes de um grupo sirvam de medida para julgar todos os demais, frequentemente classificando o diferente como inferior.",
+    answer: "C",
+    explanation: "E exatamente isso: usar o proprio padrao como medida universal e inferiorizar o outro.",
+    traps: ["etnocentrismo-relativismo"],
+    trapExplanation: "O candidato pode confundir etnocentrismo (julgar pelo proprio padrao) com relativismo (entender o outro pelo padrao dele).",
+    difficulty: 1,
+  },
+  {
+    id: "soc-03", discipline: "sociologia", topic: "cultura", type: "C",
+    baseText: "Relativismo cultural propoe compreender as praticas de um povo a partir da logica interna daquela cultura, sem usar outra cultura como regua. Isso nao significa aprovar toda pratica; significa entender o contexto.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Assinale a opcao que melhor define relativismo cultural, de acordo com o texto.",
     options: [
-      "O discurso exemplifica o relativismo cultural, ao reconhecer o valor das práticas dos povos do Oriente.",
-      "Ao desumanizar o outro e exaltar o próprio grupo, o discurso expressa uma visão etnocêntrica que legitima a violência.",
-      "O discurso tinha finalidade exclusivamente econômica, sem motivação religiosa.",
-      "O discurso propõe a convivência pacífica entre cristãos e muçulmanos em Jerusalém.",
+      "Aprovar todas as praticas de qualquer cultura, sem nenhum tipo de reflexao etica.",
+      "Compreender as praticas de uma cultura a partir de sua propria logica interna, sem usar outra como medida.",
+      "Rejeitar qualquer diferenca cultural em nome de valores universais.",
+      "Considerar que a cultura europeia deve servir de parametro para as demais.",
     ],
     answer: "B",
-    explanation:
-      "Exaltar o próprio grupo e desumanizar o outro é etnocentrismo; no discurso, isso serve para justificar a guerra.",
+    explanation: "O texto distingue compreender (relativismo) de aprovar incondicionalmente. Compreender o contexto e o cerne.",
     traps: ["etnocentrismo-relativismo", "absoluta"],
-    trapExplanation:
-      "A opção A troca etnocentrismo por relativismo; C usa “exclusivamente” para apagar a dimensão religiosa explícita.",
+    trapExplanation: "A exagera relativismo para aprovacao total (caricatura); C e D descrevem etnocentrismo.",
+    difficulty: 1,
+  },
+  {
+    id: "soc-04", discipline: "sociologia", topic: "marcadores-sociais", type: "A",
+    baseText: "Desigualdades sociais nao operam isoladamente: classe, raca, genero e religiao se articulam. Uma mulher negra e pobre enfrenta opressoes entrecruzadas que nao se reduzem a uma so categoria.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Depreende-se do texto que a discriminacao racial e a unica responsavel pelas desigualdades enfrentadas por mulheres negras e pobres.",
+    answer: "E",
+    explanation: "O texto fala em opressoes entrecruzadas: classe, raca e genero atuam juntas. Nao ha fator unico.",
+    traps: ["absoluta", "conceito-invertido"],
+    trapExplanation: "'Unica' reduz a um fator o que o texto descreve como multiplo e articulado.",
+    difficulty: 1,
+  },
+  {
+    id: "soc-05", discipline: "sociologia", topic: "marcadores-sociais", type: "C",
+    baseText: "O conceito de interseccionalidade destaca que marcadores sociais como genero, raca e classe se cruzam e produzem experiencias de opressao que nao podem ser compreendidas separadamente.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O conceito de interseccionalidade implica que:",
+    options: [
+      "A opressao se resume a uma unica dimensao — a mais visivel — em cada sociedade.",
+      "Raca, genero e classe sao categorias estanques que nunca interagem entre si.",
+      "A experiencia de opressao resulta do cruzamento de multiplos marcadores sociais.",
+      "Questoes de classe sao sempre mais importantes do que questoes de raca e genero.",
+    ],
+    answer: "C",
+    explanation: "Interseccionalidade = cruzamento. Nenhuma categoria e estanque nem unica.",
+    traps: ["absoluta"],
+    trapExplanation: "A (unica), B (nunca) e D (sempre) usam absolutos que contradizem o conceito de cruzamento.",
     difficulty: 2,
+  },
+  {
+    id: "soc-06", discipline: "sociologia", topic: "decolonialidade", type: "A",
+    baseText: "A colonialidade do saber impoe o conhecimento europeu como universal e legitimo, desqualificando saberes indigenas, africanos e asiaticos como crendices ou folclore.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O texto defende que o conhecimento europeu seja a unica referencia para a producao de saber valido em todo o mundo.",
+    answer: "E",
+    explanation: "O texto critica a colonialidade do saber, e nao a defende. Desqualificar outros saberes e o problema denunciado.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "O item apresenta a posicao criticada pelo texto como se fosse a posicao defendida.",
+    difficulty: 1,
+  },
+  {
+    id: "soc-07", discipline: "sociologia", topic: "decolonialidade", type: "A",
+    baseText: "A pluralidade epistemica reconhece que ha diferentes formas validas de conhecer o mundo. Para autores decoloniais, isso nao significa rejeitar a ciencia moderna, mas situa-la como uma forma de saber entre outras.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "De acordo com o texto, a pluralidade epistemica pressupoe que a ciencia moderna deve ser abandonada e substituida por saberes tradicionais.",
+    answer: "E",
+    explanation: "O texto diz 'situar como uma forma entre outras', nao 'abandonar'. A ciencia e incluida, nao excluida.",
+    traps: ["absoluta", "conceito-invertido"],
+    trapExplanation: "'Abandonada e substituida' cria uma exclusividade as avessas que o texto expressamente nega.",
+    difficulty: 2,
+  },
+  {
+    id: "soc-08", discipline: "sociologia", topic: "bauman", workId: "bauman-redes", type: "A",
+    baseText: "Para Bauman, as redes sociais sao uteis e prazerosas, mas funcionam como armadilha: permitem criar uma zona de conforto em que se ouve apenas o eco da propria voz.",
+    baseSource: "Adaptado de entrevista de Z. Bauman ao El Pais (2016).",
+    statement: "Para Bauman, as redes sociais sao espacos de dialogo autentico, onde os usuarios sao sempre desafiados por opinioes diferentes das suas.",
+    answer: "E",
+    explanation: "Bauman diz o contrario: na rede se evita o diferente, e cria-se uma zona de conforto.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "O item inverte a tese de Bauman: troca 'armadilha' e 'zona de conforto' por 'dialogo autentico' e 'desafio'.",
+    difficulty: 1,
+  },
+  {
+    id: "soc-09", discipline: "sociologia", topic: "bauman", workId: "bauman-redes", type: "C",
+    baseText: "Bauman distingue comunidade e rede: voce pertence a comunidade, mas a rede pertence a voce. Na comunidade, e preciso negociar; na rede, o controle e do individuo.",
+    baseSource: "Adaptado de entrevista de Z. Bauman ao El Pais (2016).",
+    statement: "Qual opcao reflete corretamente a distincao feita por Bauman?",
+    options: [
+      "Na comunidade, o individuo controla quem entra e sai; na rede, ele se submete as regras coletivas.",
+      "Comunidade e rede sao sinonimos na era digital, pois cumprem a mesma funcao social.",
+      "Na comunidade, e preciso conviver e negociar; na rede, o individuo tem controle sobre seus contatos.",
+      "As redes sociais substituiram plenamente as comunidades tradicionais, sem nenhuma perda social.",
+    ],
+    answer: "C",
+    explanation: "Bauman diz: comunidade = pertencimento e negociacao; rede = controle individual sobre contatos.",
+    traps: ["conceito-invertido", "absoluta"],
+    trapExplanation: "A inverte os conceitos; B iguala o que Bauman diferencia; D usa 'plenamente' e 'sem nenhuma'.",
+    difficulty: 2,
+  },
+  {
+    id: "soc-10", discipline: "sociologia", topic: "krenak", workId: "krenak-ideias", type: "A",
+    baseText: "Krenak critica a ideia de uma humanidade que se separa da Terra e trata a natureza como recurso a ser explorado. Para povos indigenas, o rio nao e recurso: e parente.",
+    baseSource: "Adaptado de A. Krenak, Ideias para adiar o fim do mundo (2019).",
+    statement: "Para Krenak, a visao indigena de natureza como parente reforca a separacao entre ser humano e meio ambiente.",
+    answer: "E",
+    explanation: "E o contrario: natureza como parente nega a separacao. Reforca o vinculo, e nao a distancia.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "O item usa o conceito correto (natureza como parente) mas inverte a consequencia (reforca separacao x vinculo).",
+    difficulty: 1,
+  },
+  {
+    id: "soc-11", discipline: "sociologia", topic: "krenak", workId: "krenak-ideias", type: "A",
+    baseText: "Adiar o fim do mundo, para Krenak, e preservar a pluralidade de existencias: poder sempre contar mais uma historia. Quando todos vivem do mesmo modo, o mundo ja acabou.",
+    baseSource: "Adaptado de A. Krenak, Ideias para adiar o fim do mundo (2019).",
+    statement: "Para Krenak, adiar o fim do mundo implica garantir que todas as sociedades adotem um unico modelo de existencia sustentavel.",
+    answer: "E",
+    explanation: "E o oposto: adiar o fim do mundo e preservar a diversidade de modos de existir, nao impor um modelo unico.",
+    traps: ["conceito-invertido", "absoluta"],
+    trapExplanation: "'Unico modelo' contradiz 'pluralidade de existencias' — e exatamente o que Krenak critica.",
+    difficulty: 1,
+  },
+  {
+    id: "soc-12", discipline: "sociologia", topic: "lelia-gonzalez", workId: "lelia-amefricanidade", type: "A",
+    baseText: "Lelia Gonzalez identifica no Brasil um racismo por denegacao, disfarcado pelo mito da democracia racial. Diferente do racismo aberto (como a segregacao legal nos EUA), o racismo brasileiro se nega como tal.",
+    baseSource: "Adaptado de L. Gonzalez, A categoria politico-cultural de amefricanidade (1988).",
+    statement: "Lelia Gonzalez afirma que o racismo no Brasil e aberto e institucionalizado por leis de segregacao, tal como foi nos Estados Unidos.",
+    answer: "E",
+    explanation: "Lelia distingue dois modelos: o racismo aberto e legalizado (EUA) e o racismo por denegacao (Brasil). O brasileiro se disfarca.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "O item atribui ao Brasil o modelo de segregacao explicita (EUA), quando Lelia diz que aqui o racismo e denegado.",
+    difficulty: 2,
+  },
+  {
+    id: "soc-13", discipline: "sociologia", topic: "lelia-gonzalez", workId: "lelia-amefricanidade", type: "C",
+    baseText: "Para Lelia Gonzalez, a categoria de amefricanidade valoriza a heranca africana e indigena nas Americas, em oposicao a America Latina centrada na heranca europeia.",
+    baseSource: "Adaptado de L. Gonzalez (1988).",
+    statement: "A proposta de amefricanidade de Lelia Gonzalez:",
+    options: [
+      "Busca reforcar a identidade latina/europeia do continente americano.",
+      "Propoe o conceito de Amefrica Ladina para valorizar as raizes africanas e indigenas.",
+      "Defende que a formacao cultural das Americas e exclusivamente europeia.",
+      "Ignora as contribuicoes dos povos originarios e se concentra apenas na heranca africana.",
+    ],
+    answer: "B",
+    explanation: "Lelia propoe Amefrica Ladina justamente para descentrar a Europa e valorizar raizes afro-indigenas.",
+    traps: ["conceito-invertido", "absoluta"],
+    trapExplanation: "A e C reforcam eurocentrismo; D usa 'exclusivamente' e 'apenas' para reduzir a amefricanidade.",
+    difficulty: 2,
+  },
+  {
+    id: "soc-14", discipline: "sociologia", topic: "urbano-ii", workId: "urbano-clermont", type: "A",
+    baseText: "Em 1095, no Concilio de Clermont, foi feita a convocacao para que cristaos do Ocidente partissem rumo a Jerusalem, com a promessa de remissao dos pecados.",
+    baseSource: "Adaptado de versoes do Discurso de Clermont (Fulquerio de Chartres).",
+    statement: "O discurso de Clermont, que convocou a Primeira Cruzada, foi proferido por Martinho Lutero no contexto da Reforma Protestante.",
+    answer: "E",
+    explanation: "Quem discursou foi o papa Urbano II, em 1095. Lutero e a Reforma sao do seculo XVI.",
+    traps: ["troca-sujeito"],
+    trapExplanation: "Troca de sujeito (e de epoca): mantem o evento correto e muda quem o realizou.",
+    difficulty: 1,
+  },
+  {
+    id: "soc-15", discipline: "sociologia", topic: "urbano-ii", workId: "urbano-clermont", type: "C",
+    baseText: "Nas versoes do discurso de Clermont, os povos que ocupavam Jerusalem sao descritos como raca estranha e barbara, enquanto os cristaos sao chamados a lutar como povo escolhido por Deus.",
+    baseSource: "Adaptado de versoes do Discurso de Clermont (1095).",
+    statement: "Do ponto de vista sociologico, assinale a opcao correta.",
+    options: [
+      "O discurso exemplifica o relativismo cultural, ao reconhecer o valor das praticas dos povos do Oriente.",
+      "Ao desumanizar o outro e exaltar o proprio grupo, o discurso expressa uma visao etnocentrica que legitima a violencia.",
+      "O discurso tinha finalidade exclusivamente economica, sem motivacao religiosa.",
+      "O discurso propoe a convivencia pacifica entre cristaos e muculmanos em Jerusalem.",
+    ],
+    answer: "B",
+    explanation: "Exaltar o proprio grupo e desumanizar o outro e etnocentrismo; no discurso, isso serve para justificar a guerra.",
+    traps: ["etnocentrismo-relativismo", "absoluta"],
+    trapExplanation: "A troca etnocentrismo por relativismo; C usa 'exclusivamente' para apagar a dimensao religiosa explicita.",
+    difficulty: 2,
+  },
+  // ======================= LITERATURA (10) =======================
+  {
+    id: "lit-01", discipline: "literatura", topic: "generos-literarios", type: "A",
+    baseText: "O genero dramatico caracteriza-se pela presenca de dialogos entre personagens, com indicacoes cenicas (rubricas), sendo escrito para representacao em palco. Diferencia-se do genero narrativo por nao depender de um narrador.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "De acordo com o texto, o genero dramatico sempre possui um narrador que conduz a historia, tal como ocorre no genero narrativo.",
+    answer: "E",
+    explanation: "O texto diz que o dramatico se diferencia do narrativo justamente por nao depender de um narrador.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "O item atribui ao genero dramatico a caracteristica que o texto aponta como propria do narrativo.",
+    difficulty: 1,
+  },
+  {
+    id: "lit-02", discipline: "literatura", topic: "generos-literarios", workId: "auto-compadecida", type: "A",
+    baseText: "O Auto da Compadecida, de Ariano Suassuna, retoma a tradicao medieval do auto — peca de fundo religioso ou moralizante — e a funde com o humor popular nordestino, o cordel e o mamulengo.",
+    baseSource: "Adaptado de estudos sobre Ariano Suassuna.",
+    statement: "O Auto da Compadecida pertence ao genero narrativo realista, sem qualquer elemento fantastico ou religioso.",
+    answer: "E",
+    explanation: "A peca e um auto (genero dramatico com fundo religioso) e contem elementos fantasticos, como o julgamento divino no terceiro ato.",
+    traps: ["conceito-invertido", "absoluta"],
+    trapExplanation: "'Sem qualquer' e absoluto; 'narrativo realista' inverte o genero (e dramatico) e ignora o fantastico.",
+    difficulty: 1,
+  },
+  {
+    id: "lit-03", discipline: "literatura", topic: "figuras-linguagem", type: "C",
+    baseText: "Na frase 'Seus olhos eram dois oceanos de tristeza', o autor emprega uma comparacao implicita, sem conectivo, entre olhos e oceanos para transmitir a intensidade do sentimento.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A figura de linguagem presente na frase e:",
+    options: [
+      "Metonimia, pois substitui o todo pela parte.",
+      "Metafora, pois estabelece uma comparacao implicita sem conectivo.",
+      "Hiperbole, pois se trata de um exagero proposital para causar efeito comico.",
+      "Ironia, pois diz o contrario do que realmente pretende comunicar.",
+    ],
+    answer: "B",
+    explanation: "Metafora e comparacao implicita (sem 'como', 'tal qual'). O texto-base ja indica isso.",
+    traps: ["troca-sujeito"],
+    trapExplanation: "A (metonimia), C (hiperbole) e D (ironia) descrevem outras figuras; o candidato pode trocar a definicao.",
+    difficulty: 1,
+  },
+  {
+    id: "lit-04", discipline: "literatura", topic: "figuras-linguagem", type: "A",
+    baseText: "A antitese consiste na aproximacao de palavras ou ideias de sentido oposto para criar contraste. Ja o paradoxo reune ideias contraditorias que, juntas, fazem sentido.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Antitese e paradoxo sao figuras identicas, pois ambas trabalham exclusivamente com contradicao logica sem que haja diferenca de efeito.",
+    answer: "E",
+    explanation: "Antitese e contraste entre opostos; paradoxo e contradicao aparente que gera sentido. Nao sao identicas.",
+    traps: ["absoluta", "conceito-invertido"],
+    trapExplanation: "'Identicas' e 'exclusivamente' nivelam o que o texto diferencia.",
+    difficulty: 2,
+  },
+  {
+    id: "lit-05", discipline: "literatura", topic: "poesia-pas", workId: "morte-vida-severina", type: "A",
+    baseText: "Em Morte e Vida Severina, Joao Cabral de Melo Neto emprega uma linguagem seca e precisa, sem ornamentos, coerente com a aridez do sertao e a dureza da vida do retirante.",
+    baseSource: "Adaptado de estudos sobre Joao Cabral de Melo Neto.",
+    statement: "A linguagem de Morte e Vida Severina e ornamentada e rebuscada, tipica do parnasianismo, visando demonstrar erudicao formal.",
+    answer: "E",
+    explanation: "Joao Cabral e conhecido pela linguagem enxuta, objetiva. O texto diz 'seca e precisa, sem ornamentos'.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "O item inverte a caracteristica central da obra (secura -> ornamentacao) e atribui ao poeta um estilo que nao e o dele.",
+    difficulty: 1,
+  },
+  {
+    id: "lit-06", discipline: "literatura", topic: "poesia-pas", workId: "morte-vida-severina", type: "C",
+    baseText: "O titulo Morte e Vida Severina inverte a ordem natural 'vida e morte'. Essa inversao reflete o tema da obra: no sertao nordestino, a morte precede a vida e a acompanha desde o nascimento.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A inversao no titulo da obra tem como principal efeito de sentido:",
+    options: [
+      "Indicar que a obra celebra a vida no sertao como mais importante que a morte.",
+      "Criar uma rima entre 'morte' e 'vida' para efeito sonoro.",
+      "Destacar que, naquela realidade, a morte e presenca constante que antecede e permeia a vida.",
+      "Sugerir que o poema trata apenas de rituais funebres nordestinos.",
+    ],
+    answer: "C",
+    explanation: "A inversao coloca 'morte' antes de 'vida' para mostrar que, na condicao severina, a morte e onipresente.",
+    traps: ["conceito-invertido", "absoluta"],
+    trapExplanation: "A inverte o tom (celebracao); D usa 'apenas' para reduzir a obra a um aspecto.",
+    difficulty: 2,
+  },
+  {
+    id: "lit-07", discipline: "literatura", topic: "narrativa-pas", type: "A",
+    baseText: "O narrador em primeira pessoa participa da historia como personagem, o que limita o campo de visao ao que ele pode observar, pensar ou sentir. Ja o narrador onisciente, em terceira pessoa, conhece os pensamentos de todos os personagens.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O narrador em primeira pessoa tem acesso irrestrito aos pensamentos de todos os personagens da narrativa.",
+    answer: "E",
+    explanation: "O narrador em primeira pessoa tem visao limitada. Acesso irrestrito e do narrador onisciente.",
+    traps: ["troca-sujeito"],
+    trapExplanation: "O item atribui ao narrador em primeira pessoa a caracteristica do narrador onisciente.",
+    difficulty: 1,
+  },
+  {
+    id: "lit-08", discipline: "literatura", topic: "narrativa-pas", workId: "auto-compadecida", type: "C",
+    baseText: "No Auto da Compadecida, Joao Grilo usa a astucia para sobreviver num mundo de poderosos hipocritas. Pobre e faminto, ele engana padre, bispo e padeiro. No julgamento final, a Compadecida intercede por ele.",
+    baseSource: "Adaptado de Ariano Suassuna, Auto da Compadecida (1955).",
+    statement: "Joao Grilo pode ser classificado como:",
+    options: [
+      "Heroi epico, pois luta em batalhas e vence pela forca fisica.",
+      "Anti-heroi picaresco, que usa a esperteza para sobreviver num contexto de injustica social.",
+      "Vilao da trama, pois seus enganos causam a ruina dos demais personagens.",
+      "Personagem plano e estatico, sem qualquer evolucao ao longo da peca.",
+    ],
+    answer: "B",
+    explanation: "Joao Grilo e o picaro classico: esperto, pobre, usa a malandragem para sobreviver — nao e heroi nem vilao.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "A o trata como heroi epico (forca fisica); C inverte seu papel (vilao); D ignora o arco do julgamento.",
+    difficulty: 2,
+  },
+  {
+    id: "lit-09", discipline: "literatura", topic: "figuras-linguagem", type: "A",
+    baseText: "A ironia consiste em dizer o contrario do que se pensa, geralmente para criticar ou provocar humor. Na frase 'Que belo aluno: faltou a todas as aulas!', o elogio e fingido.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "No exemplo dado, o falante realmente elogia o aluno por seu desempenho exemplar.",
+    answer: "E",
+    explanation: "E ironia: 'belo aluno' e dito em sentido contrario. O aluno faltou a todas as aulas — logo, nao e elogio real.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "O item finge que a ironia e literal. O candidato que nao percebe a ironia pode aceitar o elogio como verdadeiro.",
+    difficulty: 1,
+  },
+  {
+    id: "lit-10", discipline: "literatura", topic: "generos-literarios", type: "A",
+    baseText: "O genero lirico expressa o mundo interior do eu lirico — emocoes, sentimentos, reflexoes. Diferente da narrativa, que conta uma historia, e do drama, que encena conflitos, a lirica volta-se para a subjetividade.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O genero lirico se caracteriza pela narracao de fatos encadeados em um enredo com comeco, meio e fim.",
+    answer: "E",
+    explanation: "A descricao do item e do genero narrativo, nao do lirico. O lirico expressa subjetividade, e nao narra enredo.",
+    traps: ["troca-sujeito"],
+    trapExplanation: "O item atribui ao lirico a definicao de narrativo, trocando o sujeito entre os generos.",
+    difficulty: 1,
+  },
+  // ======================= CONCEITOS DE TEXTO (10) =======================
+  {
+    id: "txt-01", discipline: "conceitos-de-texto", topic: "interpretacao", type: "A",
+    baseText: "Compreender um texto e captar o que ele diz explicitamente. Interpretar e ir alem: fazer inferencias, relacionar com outros conhecimentos e perceber implicitos que o autor nao declarou.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Depreende-se do texto que compreensao e interpretacao sao operacoes identicas, pois ambas se limitam ao que o texto diz explicitamente.",
+    answer: "E",
+    explanation: "O texto distingue: compreender = explicito; interpretar = ir alem (inferencias, implicitos). Nao sao identicas.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "'Identicas' e 'se limitam' nivelam o que o texto diferencia. Interpretacao vai alem do explicito.",
+    difficulty: 1,
+  },
+  {
+    id: "txt-02", discipline: "conceitos-de-texto", topic: "interpretacao", type: "A",
+    baseText: "A ideia central de um texto e a tese ou mensagem principal que o autor sustenta ao longo do desenvolvimento. Ideias secundarias servem de apoio, exemplificacao ou detalhamento da ideia central.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "As ideias secundarias contradizem necessariamente a ideia central, funcionando como contra-argumentos que enfraquecem a tese do autor.",
+    answer: "E",
+    explanation: "Ideias secundarias apoiam, exemplificam ou detalham a central — nao a contradizem.",
+    traps: ["conceito-invertido", "absoluta"],
+    trapExplanation: "'Necessariamente' e 'contradizem' invertem a funcao das ideias secundarias (apoio -> oposicao).",
+    difficulty: 1,
+  },
+  {
+    id: "txt-03", discipline: "conceitos-de-texto", topic: "coesao-coerencia", type: "C",
+    baseText: "Coesao textual refere-se aos mecanismos linguisticos que conectam as partes de um texto: pronomes, conjuncoes, sinonimos e repeticoes. Coerencia e a unidade de sentido: as ideias devem ser compativeis entre si e progredir logicamente.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A principal diferenca entre coesao e coerencia e:",
+    options: [
+      "Coesao diz respeito a aparencia visual do texto (fonte, margens), e coerencia, ao conteudo.",
+      "Coesao refere-se as ligacoes linguisticas entre as partes; coerencia, a unidade logica de sentido.",
+      "Coesao e coerencia sao sinonimos usados em contextos diferentes.",
+      "Coerencia se aplica apenas a textos literarios; coesao, a textos cientificos.",
+    ],
+    answer: "B",
+    explanation: "Coesao = mecanismos linguisticos de ligacao; coerencia = unidade logica de sentido. Sao complementares, nao sinonimos.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "A define coesao como estetica visual (errado); C diz que sao sinonimos; D restringe a generos especificos.",
+    difficulty: 1,
+  },
+  {
+    id: "txt-04", discipline: "conceitos-de-texto", topic: "coesao-coerencia", type: "A",
+    baseText: "O pronome 'isso', em 'O desmatamento cresce. Isso preocupa ambientalistas', retoma a informacao anterior e conecta as duas frases. Esse mecanismo e chamado de referencia anaforica.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "No exemplo, o pronome 'isso' introduz uma informacao nova, sem qualquer relacao com a frase anterior.",
+    answer: "E",
+    explanation: "'Isso' e anafora: retoma 'o desmatamento cresce'. Nao introduz informacao nova — conecta ao que ja foi dito.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "O item inverte a funcao do pronome: de retomada (anafora) para introducao de informacao nova.",
+    difficulty: 1,
+  },
+  {
+    id: "txt-05", discipline: "conceitos-de-texto", topic: "tipologia-textual", type: "A",
+    baseText: "A dissertacao argumentativa tem como objetivo defender uma tese com base em argumentos. Diferente da narracao, que conta fatos, e da descricao, que caracteriza seres e ambientes, a dissertacao visa convencer.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A dissertacao argumentativa se caracteriza por contar uma sequencia de fatos com personagens, conflito e desfecho.",
+    answer: "E",
+    explanation: "Essa e a definicao de narracao, nao de dissertacao. Dissertacao defende uma tese com argumentos.",
+    traps: ["troca-sujeito"],
+    trapExplanation: "O item atribui a dissertacao a definicao da narracao, trocando a tipologia textual.",
+    difficulty: 1,
+  },
+  {
+    id: "txt-06", discipline: "conceitos-de-texto", topic: "tipologia-textual", type: "C",
+    baseText: "Uma receita de bolo e um exemplo de texto injuntivo: seu objetivo e instruir o leitor a executar uma acao, usando verbos no imperativo ('misture', 'adicione') e organizando etapas em sequencia.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O texto injuntivo se caracteriza por:",
+    options: [
+      "Narrar fatos em ordem cronologica, com climax e desfecho.",
+      "Descrever objetos e paisagens com riqueza de detalhes sensoriais.",
+      "Instruir o leitor a realizar acoes, geralmente com verbos no imperativo.",
+      "Defender uma tese com base em dados estatisticos e citacoes de autoridade.",
+    ],
+    answer: "C",
+    explanation: "Texto injuntivo = instrucao / orientacao. Receitas, manuais e tutoriais sao exemplos classicos.",
+    traps: ["troca-sujeito"],
+    trapExplanation: "A (narracao), B (descricao) e D (dissertacao) descrevem outras tipologias atribuidas ao injuntivo.",
+    difficulty: 1,
+  },
+  {
+    id: "txt-07", discipline: "conceitos-de-texto", topic: "intertextualidade", type: "A",
+    baseText: "Intertextualidade e o dialogo entre textos. Na parafrase, o autor retoma as ideias de outro texto com palavras diferentes, mantendo o sentido. Na parodia, retoma para subverter, criticar ou fazer humor.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Parafrase e parodia sao formas de intertextualidade, mas enquanto a parafrase mantem o sentido original, a parodia o subverte.",
+    answer: "C",
+    explanation: "E exatamente a distincao feita pelo texto: parafrase mantem; parodia subverte.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "A armadilha e para quem troca as definicoes: pode achar que parodia mantem e parafrase subverte.",
+    difficulty: 2,
+  },
+  {
+    id: "txt-08", discipline: "conceitos-de-texto", topic: "intertextualidade", type: "A",
+    baseText: "Quando Chico Buarque escreve 'Pai, afasta de mim esse calice' na cancao Calice, faz alusao a frase biblica de Jesus no Jardim das Oliveiras. O duplo sentido (calice/cale-se) adiciona uma camada de protesto contra a censura da ditadura.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A intertextualidade em Calice se restringe a citacao literal do texto biblico, sem acrescimo de sentido politico.",
+    answer: "E",
+    explanation: "Ha alusao (nao citacao literal) e, alem disso, o trocadilho calice/cale-se acrescenta sentido politico de protesto.",
+    traps: ["absoluta", "conceito-invertido"],
+    trapExplanation: "'Se restringe' e 'sem acrescimo' negam a camada politica que e o ponto central da analise.",
+    difficulty: 2,
+  },
+  {
+    id: "txt-09", discipline: "conceitos-de-texto", topic: "coesao-coerencia", type: "A",
+    baseText: "A progressao tematica garante que o texto avance, acrescentando informacoes novas ao que ja foi dito. Sem progressao, o texto fica circular — repete ideias sem desenvolve-las.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Um texto coeso e coerente pode repetir indefinidamente as mesmas informacoes sem que isso comprometa a qualidade textual.",
+    answer: "E",
+    explanation: "Sem progressao tematica, o texto fica circular. A repeticao indefinida compromete a coerencia e a qualidade.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "O item nega a necessidade de progressao tematica, afirmando que a repeticao e aceitavel.",
+    difficulty: 2,
+  },
+  {
+    id: "txt-10", discipline: "conceitos-de-texto", topic: "interpretacao", type: "C",
+    baseText: "Pressuposto e uma informacao implicita acionada por uma marca linguistica. Em 'Maria parou de fumar', esta pressuposto que Maria fumava antes. Ja subentendido depende do contexto e da intencao do falante.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Na frase 'Maria parou de fumar', o pressuposto e:",
+    options: [
+      "Maria nunca fumou.",
+      "Maria fuma atualmente.",
+      "Maria fumava antes e deixou de fumar.",
+      "Alguem pediu para Maria parar de fumar.",
+    ],
+    answer: "C",
+    explanation: "'Parou de' pressupoe que a acao existia antes e cessou. Logo: Maria fumava e deixou de fumar.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "A (nunca fumou) nega o pressuposto; B (fuma atualmente) inverte o sentido de 'parou'; D e subentendido, nao pressuposto.",
+    difficulty: 1,
+  },
+  // ======================= ARTES (10) =======================
+  {
+    id: "art-01", discipline: "artes", topic: "arte-brasileira", workId: "aleijadinho", type: "A",
+    baseText: "Aleijadinho (Antonio Francisco Lisboa) e o maior nome do barroco e do rococo em Minas Gerais. Suas esculturas dos Doze Profetas em pedra-sabao, no Santuario de Congonhas, sao patrimonio mundial da UNESCO.",
+    baseSource: "Adaptado de estudos sobre arte colonial brasileira.",
+    statement: "As esculturas dos Profetas de Congonhas foram feitas por artistas europeus enviados por Portugal e nao possuem qualquer influencia local.",
+    answer: "E",
+    explanation: "Os Profetas foram esculpidos por Aleijadinho, artista brasileiro nascido em Minas Gerais, com linguagem propria que fundiu barroco, rococo e expressao local.",
+    traps: ["troca-sujeito", "absoluta"],
+    trapExplanation: "Troca o autor (artistas europeus x Aleijadinho) e usa 'qualquer' para negar a influencia local que e central na obra.",
+    difficulty: 1,
+  },
+  {
+    id: "art-02", discipline: "artes", topic: "arte-brasileira", type: "A",
+    baseText: "A arte rupestre encontrada em sitios como a Serra da Capivara (PI) representa uma das mais antigas manifestacoes artisticas das Americas, com pinturas que datam de milhares de anos antes da colonizacao europeia.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A arte rupestre no Brasil surgiu apenas apos o contato com os colonizadores europeus no seculo XVI.",
+    answer: "E",
+    explanation: "A arte rupestre brasileira e pre-colonial, com registros de milhares de anos. Nada tem a ver com o contato europeu.",
+    traps: ["causa-efeito", "absoluta"],
+    trapExplanation: "'Apenas apos' cria uma falsa causalidade (colonizacao -> arte rupestre) que contradiz a cronologia.",
+    difficulty: 1,
+  },
+  {
+    id: "art-03", discipline: "artes", topic: "musica-pas", workId: "villa-lobos", type: "C",
+    baseText: "Villa-Lobos compos as Bachianas Brasileiras, serie de nove suites que fundem a linguagem de Johann Sebastian Bach com melodias e ritmos populares brasileiros. A obra simboliza o nacionalismo musical modernista.",
+    baseSource: "Adaptado de estudos sobre Heitor Villa-Lobos.",
+    statement: "As Bachianas Brasileiras de Villa-Lobos representam:",
+    options: [
+      "A rejeicao total de qualquer influencia europeia na musica brasileira.",
+      "Uma fusao entre a tradicao musical de Bach e elementos da musica popular brasileira.",
+      "Uma copia fiel das composicoes de Bach, sem adaptacao ao contexto brasileiro.",
+      "Uma obra de musica popular feita exclusivamente com instrumentos de percussao.",
+    ],
+    answer: "B",
+    explanation: "As Bachianas sao o exemplo maximo de fusao: estrutura bachiana + melodias/ritmos brasileiros.",
+    traps: ["absoluta", "conceito-invertido"],
+    trapExplanation: "A (rejeicao total) e C (copia fiel) sao opostos extremos; D usa 'exclusivamente' e ignora a orquestra.",
+    difficulty: 1,
+  },
+  {
+    id: "art-04", discipline: "artes", topic: "musica-pas", workId: "villa-lobos", type: "A",
+    baseText: "Villa-Lobos criou o canto orfeonico, projeto de educacao musical que levou o canto coral as escolas publicas brasileiras nas decadas de 1930 e 1940, durante o governo Vargas.",
+    baseSource: "Adaptado de estudos sobre educacao musical no Brasil.",
+    statement: "O canto orfeonico foi um projeto educacional idealizado por Mario de Andrade e implantado exclusivamente em escolas particulares de Sao Paulo.",
+    answer: "E",
+    explanation: "O canto orfeonico foi idealizado por Villa-Lobos (nao Mario de Andrade) e implantado em escolas publicas (nao particulares).",
+    traps: ["troca-sujeito", "absoluta"],
+    trapExplanation: "Troca o criador do projeto (Villa-Lobos x Mario de Andrade) e usa 'exclusivamente' para mudar o publico-alvo.",
+    difficulty: 2,
+  },
+  {
+    id: "art-05", discipline: "artes", topic: "artes-cenicas", type: "A",
+    baseText: "O Cinema Novo brasileiro, liderado por cineastas como Glauber Rocha, propunha uma estetica da fome: filmes de baixo orcamento que retratassem a realidade social brasileira sem os padroes hollywoodianos.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A estetica da fome do Cinema Novo defendia que o cinema brasileiro deveria imitar os padroes de producao de Hollywood para alcancar qualidade.",
+    answer: "E",
+    explanation: "E o oposto: a estetica da fome recusava os padroes hollywoodianos e valorizava a precariedade como linguagem.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "O item inverte a proposta: onde o Cinema Novo se opoe a Hollywood, o item diz que o imitaria.",
+    difficulty: 2,
+  },
+  {
+    id: "art-06", discipline: "artes", topic: "artes-cenicas", type: "A",
+    baseText: "O Teatro de Arena de Sao Paulo, nos anos 1950-60, levou temas sociais e politicos brasileiros ao palco. Augusto Boal, um de seus diretores, desenvolveu o Teatro do Oprimido, no qual o espectador pode intervir na cena.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O Teatro do Oprimido, de Augusto Boal, buscava que o espectador se tornasse tambem ator, participando ativamente da acao cenica.",
+    answer: "C",
+    explanation: "No Teatro do Oprimido, o espectador (chamado 'espect-ator') intervem na cena para buscar solucoes para problemas sociais encenados.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "O candidato pode achar que teatro e sempre passivo para o publico. A armadilha e desconhecer que Boal rompeu essa barreira.",
+    difficulty: 2,
+  },
+  {
+    id: "art-07", discipline: "artes", topic: "patrimonio-cultural", type: "C",
+    baseText: "Patrimonio cultural imaterial inclui praticas, saberes e celebracoes transmitidos de geracao em geracao: o samba de roda do Reconcavo Baiano, a capoeira, o frevo e o modo de fazer queijo de Minas sao exemplos registrados pelo IPHAN.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O patrimonio cultural imaterial se diferencia do material porque:",
+    options: [
+      "Refere-se exclusivamente a monumentos e edificacoes historicas.",
+      "Inclui praticas, saberes e celebracoes transmitidos entre geracoes.",
+      "E reconhecido apenas por organismos internacionais, sem participacao do IPHAN.",
+      "Compreende somente obras de arte expostas em museus.",
+    ],
+    answer: "B",
+    explanation: "Imaterial = praticas, saberes, celebracoes (intangivel). Material = edificacoes, objetos (tangivel).",
+    traps: ["conceito-invertido", "absoluta"],
+    trapExplanation: "A e D descrevem patrimonio material; C usa 'apenas' para excluir o IPHAN.",
+    difficulty: 1,
+  },
+  {
+    id: "art-08", discipline: "artes", topic: "patrimonio-cultural", type: "A",
+    baseText: "O tombamento e o instrumento legal que protege bens culturais materiais no Brasil, impedindo sua demolicao ou descaracterizacao sem autorizacao. E diferente do registro, voltado ao patrimonio imaterial.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O tombamento e o registro sao instrumentos identicos, aplicados indistintamente a qualquer tipo de patrimonio cultural.",
+    answer: "E",
+    explanation: "O texto distingue: tombamento protege bens materiais; registro protege bens imateriais. Nao sao identicos.",
+    traps: ["conceito-invertido", "absoluta"],
+    trapExplanation: "'Identicos' e 'indistintamente' apagam a distincao material/imaterial que e o ponto central do texto.",
+    difficulty: 1,
+  },
+  {
+    id: "art-09", discipline: "artes", topic: "arte-brasileira", type: "A",
+    baseText: "A Semana de Arte Moderna de 1922, realizada no Teatro Municipal de Sao Paulo, e considerada um marco do modernismo brasileiro. Artistas como Anita Malfatti, Di Cavalcanti e Villa-Lobos propunham uma arte nacional, livre dos modelos academicos europeus.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A Semana de Arte Moderna de 1922 defendia a manutencao dos padroes academicos europeus como ideal artistico para o Brasil.",
+    answer: "E",
+    explanation: "A Semana de 22 rompeu com os padroes academicos europeus. Propunha uma arte brasileira, nacional e inovadora.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "O item inverte a proposta central do movimento: onde havia ruptura, afirma 'manutencao'.",
+    difficulty: 1,
+  },
+  {
+    id: "art-10", discipline: "artes", topic: "arte-brasileira", workId: "aleijadinho", type: "C",
+    baseText: "O barroco brasileiro, especialmente em Minas Gerais, desenvolveu caracteristicas proprias: uso da pedra-sabao, integracao com a paisagem local, expressividade intensa. Aleijadinho e o maior nome desse barroco mineiro.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O barroco mineiro se distingue do barroco europeu porque:",
+    options: [
+      "Copiava fielmente os modelos italianos, sem adaptacao ao contexto local.",
+      "Utilizava exclusivamente materiais importados da Europa.",
+      "Desenvolveu linguagem propria, com materiais locais (pedra-sabao) e expressividade adaptada ao contexto brasileiro.",
+      "Rejeitava qualquer referencia religiosa, diferente do barroco europeu.",
+    ],
+    answer: "C",
+    explanation: "O barroco mineiro manteve a base barroca (religiosidade, dramatismo) mas adaptou materiais e expressao ao contexto local.",
+    traps: ["absoluta", "conceito-invertido"],
+    trapExplanation: "A (fielmente) e B (exclusivamente) negam a adaptacao local; D (qualquer) ignora que o barroco mineiro e profundamente religioso.",
+    difficulty: 2,
+  },
+  // ======================= GEOGRAFIA (10) =======================
+  {
+    id: "geo-01", discipline: "geografia", topic: "cartografia", type: "A",
+    baseText: "A escala de um mapa indica a relacao entre a distancia no mapa e a distancia real. Uma escala de 1:100.000 significa que 1 cm no mapa corresponde a 100.000 cm (1 km) no terreno.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Um mapa na escala 1:100.000 mostra mais detalhes do que um mapa na escala 1:1.000.000 da mesma area.",
+    answer: "C",
+    explanation: "Quanto menor o denominador, maior a escala e mais detalhes. 1:100.000 e escala maior que 1:1.000.000.",
+    traps: ["causa-efeito"],
+    trapExplanation: "Candidatos confundem 'numero maior no denominador' com 'mais detalhe'. A relacao e inversa.",
+    difficulty: 1,
+  },
+  {
+    id: "geo-02", discipline: "geografia", topic: "cartografia", type: "C",
+    baseText: "As projecoes cartograficas transferem a superficie esferica da Terra para um plano. Toda projecao implica distorcoes: nao e possivel representar com total fidelidade forma, area, distancia e direcao simultaneamente.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Sobre projecoes cartograficas, e correto afirmar que:",
+    options: [
+      "A projecao de Mercator mantem as areas proporcionais, sendo ideal para comparar tamanhos de paises.",
+      "Toda projecao implica algum tipo de distorcao, pois transfere uma esfera para um plano.",
+      "A projecao de Peters elimina todas as distorcoes, representando a Terra com total fidelidade.",
+      "As projecoes cartograficas sao irrelevantes na era dos GPS e satelites.",
+    ],
+    answer: "B",
+    explanation: "E impossivel representar uma esfera num plano sem distorcoes. Toda projecao distorce algo.",
+    traps: ["absoluta"],
+    trapExplanation: "A inverte Mercator (mantem formas, nao areas); C usa 'todas' e 'total fidelidade'; D diz 'irrelevantes'.",
+    difficulty: 2,
+  },
+  {
+    id: "geo-03", discipline: "geografia", topic: "biomas-cerrado", type: "A",
+    baseText: "O Cerrado e o segundo maior bioma do Brasil e abriga as nascentes de importantes bacias hidrograficas (Tocantins, Sao Francisco, Parana). Sua vegetacao e adaptada ao fogo natural e ao solo acido, com raizes profundas.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O Cerrado e um bioma sem importancia hidrica, pois sua vegetacao rasteira nao contribui para a recarga de aquiferos.",
+    answer: "E",
+    explanation: "O Cerrado e a caixa-d'agua do Brasil: abriga nascentes de grandes rios e as raizes profundas contribuem para a infiltracao e recarga de aquiferos.",
+    traps: ["conceito-invertido", "absoluta"],
+    trapExplanation: "'Sem importancia' nega a funcao hidrica central do Cerrado. Vegetacao 'rasteira' e simplificacao; ha estratos diversos.",
+    difficulty: 1,
+  },
+  {
+    id: "geo-04", discipline: "geografia", topic: "biomas-cerrado", type: "A",
+    baseText: "O avanco do agronegocio sobre o Cerrado transformou grandes areas de vegetacao nativa em lavouras de soja e pastagens. Estima-se que mais de 50% da cobertura original ja tenha sido perdida.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O desmatamento do Cerrado e consequencia exclusiva da expansao urbana das capitais do Centro-Oeste.",
+    answer: "E",
+    explanation: "O texto aponta o agronegocio (soja e pastagens) como principal vetor, nao a expansao urbana. E 'exclusiva' exagera.",
+    traps: ["absoluta", "causa-efeito"],
+    trapExplanation: "'Exclusiva' reduz a um fator; e a causa principal (agronegocio) e trocada por outra (expansao urbana).",
+    difficulty: 1,
+  },
+  {
+    id: "geo-05", discipline: "geografia", topic: "urbanizacao", type: "A",
+    baseText: "A urbanizacao brasileira foi acelerada a partir dos anos 1950, impulsionada pela industrializacao e pelo exodo rural. Hoje, mais de 85% da populacao vive em areas urbanas, mas a distribuicao e desigual.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A urbanizacao brasileira ocorreu de forma lenta e gradual, com planejamento adequado, garantindo acesso igualitario a servicos em todas as cidades.",
+    answer: "E",
+    explanation: "A urbanizacao foi acelerada (nao lenta) e desigual (nao igualitaria). Muitas cidades cresceram sem planejamento.",
+    traps: ["conceito-invertido", "absoluta"],
+    trapExplanation: "'Lenta', 'adequado' e 'igualitario' invertem as caracteristicas reais. 'Todas' e absoluto.",
+    difficulty: 1,
+  },
+  {
+    id: "geo-06", discipline: "geografia", topic: "urbanizacao", type: "C",
+    baseText: "A segregacao socioespacial nas grandes cidades brasileiras se manifesta na concentracao de infraestrutura e servicos nas areas centrais e na precariedade das periferias, onde vivem as populacoes de menor renda.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A segregacao socioespacial descrita no texto resulta de:",
+    options: [
+      "Uma politica deliberada de distribuicao igualitaria de recursos entre centro e periferia.",
+      "Desigualdades socioeconomicas que se expressam na organizacao desigual do espaco urbano.",
+      "A preferencia espontanea da populacao de baixa renda por areas sem infraestrutura.",
+      "Uma caracteristica natural das cidades, sem relacao com fatores economicos ou politicos.",
+    ],
+    answer: "B",
+    explanation: "A segregacao reflete desigualdades socioeconomicas no espaco: quem tem menos renda mora onde ha menos infraestrutura.",
+    traps: ["conceito-invertido", "causa-efeito"],
+    trapExplanation: "A inverte (igualitaria); C inverte causa e efeito (preferencia x imposicao); D naturaliza o que e social.",
+    difficulty: 2,
+  },
+  {
+    id: "geo-07", discipline: "geografia", topic: "questao-ambiental", type: "A",
+    baseText: "O efeito estufa e um fenomeno natural que mantem a temperatura da Terra em niveis habitaveis. O problema e a intensificacao desse efeito pela emissao excessiva de gases como CO2 e metano, o que provoca o aquecimento global.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "De acordo com o texto, o efeito estufa e um fenomeno exclusivamente causado pela acao humana e sempre prejudicial a vida na Terra.",
+    answer: "E",
+    explanation: "O efeito estufa e natural e necessario. O problema e sua intensificacao pela acao humana, nao sua existencia.",
+    traps: ["absoluta", "conceito-invertido"],
+    trapExplanation: "'Exclusivamente' e 'sempre prejudicial' transformam um fenomeno natural positivo em algo inteiramente negativo.",
+    difficulty: 1,
+  },
+  {
+    id: "geo-08", discipline: "geografia", topic: "questao-ambiental", type: "C",
+    baseText: "A crise hidrica que atinge diversas regioes do Brasil resulta de fatores combinados: desmatamento de nascentes, poluicao de rios, desperdicio e ma gestao dos recursos hidricos, agravados pelas mudancas climaticas.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A crise hidrica no Brasil:",
+    options: [
+      "Deve-se exclusivamente a falta de chuvas, sem qualquer relacao com a acao humana.",
+      "E um problema restrito a regiao Nordeste, sem relevancia nas demais regioes do pais.",
+      "Resulta da combinacao de fatores naturais e humanos, incluindo desmatamento, poluicao e ma gestao.",
+      "Foi completamente solucionada pela construcao de grandes represas no seculo XX.",
+    ],
+    answer: "C",
+    explanation: "O texto lista multiplos fatores (desmatamento, poluicao, desperdicio, gestao, clima). Nao ha fator unico.",
+    traps: ["absoluta"],
+    trapExplanation: "A (exclusivamente), B (restrito) e D (completamente) usam absolutos que contradizem o texto multifatorial.",
+    difficulty: 1,
+  },
+  {
+    id: "geo-09", discipline: "geografia", topic: "biomas-cerrado", type: "C",
+    baseText: "O Cerrado apresenta vegetacao com troncos retorcidos, cascas grossas e raizes profundas. Essas adaptacoes estao relacionadas ao solo acido, a sazonalidade das chuvas e a ocorrencia natural de queimadas.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "As raizes profundas da vegetacao do Cerrado sao uma adaptacao que permite:",
+    options: [
+      "Proteger as plantas contra a neve durante o inverno.",
+      "Captar agua em camadas mais profundas do solo durante a estacao seca.",
+      "Absorver poluentes industriais presentes no ar.",
+      "Impedir que o vento derrube as arvores durante furacoes tropicais.",
+    ],
+    answer: "B",
+    explanation: "No Cerrado, a estacao seca dura meses. Raizes profundas captam agua em camadas inferiores do solo.",
+    traps: ["causa-efeito"],
+    trapExplanation: "As outras opcoes criam relacoes causais inexistentes (neve, poluentes, furacoes) com as raizes profundas.",
+    difficulty: 1,
+  },
+  {
+    id: "geo-10", discipline: "geografia", topic: "cartografia", type: "A",
+    baseText: "As coordenadas geograficas (latitude e longitude) permitem localizar qualquer ponto da superficie terrestre. A latitude varia de 0 graus (Equador) a 90 graus (polos); a longitude, de 0 graus (Greenwich) a 180 graus.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A latitude e medida a partir do Meridiano de Greenwich, variando de 0 a 180 graus leste ou oeste.",
+    answer: "E",
+    explanation: "A descricao do item e de longitude, nao de latitude. Latitude e medida a partir do Equador (0 a 90 graus N/S).",
+    traps: ["troca-sujeito"],
+    trapExplanation: "O item atribui a latitude a definicao de longitude, trocando os conceitos cartograficos.",
+    difficulty: 1,
+  },
+  // ======================= HISTORIA (10) =======================
+  {
+    id: "his-01", discipline: "historia", topic: "pre-historia-brasil", type: "A",
+    baseText: "O Parque Nacional da Serra da Capivara, no Piaui, abriga um dos maiores acervos de arte rupestre das Americas, com pinturas datadas de mais de 25 mil anos, e evidencias de presenca humana muito anterior a chegada dos europeus.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "As pinturas rupestres da Serra da Capivara comprovam que a ocupacao humana no Brasil e anterior a chegada dos colonizadores europeus.",
+    answer: "C",
+    explanation: "Pinturas de mais de 25 mil anos mostram que havia presenca humana muito antes do seculo XVI.",
+    traps: ["causa-efeito"],
+    trapExplanation: "A armadilha e para quem acha que arte rupestre nao prova ocupacao humana — mas pinturas feitas por humanos sao prova direta.",
+    difficulty: 1,
+  },
+  {
+    id: "his-02", discipline: "historia", topic: "pre-historia-brasil", type: "A",
+    baseText: "Antes da colonizacao, o territorio hoje chamado Brasil era habitado por centenas de povos indigenas com linguas, organizacoes sociais e culturas diversas — tupis, jes, aruaques, caraibas, entre outros.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Os povos indigenas que habitavam o territorio brasileiro antes de 1500 formavam uma unica nacao, com lingua e cultura homogeneas.",
+    answer: "E",
+    explanation: "Havia centenas de povos com grande diversidade linguistica e cultural. 'Unica nacao' e 'homogeneas' sao incorretos.",
+    traps: ["absoluta", "conceito-invertido"],
+    trapExplanation: "'Unica' e 'homogeneas' negam a diversidade explicitamente descrita no texto.",
+    difficulty: 1,
+  },
+  {
+    id: "his-03", discipline: "historia", topic: "colonizacao", type: "A",
+    baseText: "O sistema de capitanias hereditarias, implantado por D. Joao III em 1534, dividia o territorio colonial em faixas de terra doadas a capitaes-donatarios, que tinham o dever de coloniza-las as proprias custas.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O sistema de capitanias hereditarias foi bem-sucedido em todo o territorio, garantindo ocupacao uniforme e prospera de norte a sul.",
+    answer: "E",
+    explanation: "A maioria das capitanias fracassou. Apenas Sao Vicente e Pernambuco tiveram relativo sucesso.",
+    traps: ["absoluta"],
+    trapExplanation: "'Todo o territorio', 'uniforme' e 'prospera' generalizam de forma que nao corresponde a realidade historica.",
+    difficulty: 1,
+  },
+  {
+    id: "his-04", discipline: "historia", topic: "colonizacao", type: "C",
+    baseText: "A economia colonial brasileira baseou-se na producao de generos tropicais para exportacao (acucar, tabaco, algodao), utilizando mao de obra escravizada e grandes propriedades monocultoras (latifundio).",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "O modelo economico colonial brasileiro se caracterizava por:",
+    options: [
+      "Pequenas propriedades policultoras voltadas para o mercado interno.",
+      "Latifundio, monocultura de exportacao e trabalho escravizado.",
+      "Industrializacao acelerada desde o seculo XVI, com fabricas no Nordeste.",
+      "Ausencia completa de comercio exterior, pois toda a producao era consumida internamente.",
+    ],
+    answer: "B",
+    explanation: "Latifundio + monocultura + exportacao + escravidao e o tripe classico da economia colonial.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "A inverte todas as caracteristicas (pequena, poli, interno); C e D sao anacronismos ou absurdos.",
+    difficulty: 1,
+  },
+  {
+    id: "his-05", discipline: "historia", topic: "independencia", type: "A",
+    baseText: "A independencia do Brasil, proclamada em 7 de setembro de 1822 por D. Pedro I, nao resultou em ruptura radical com a estrutura social colonial: a escravidao foi mantida, o latifundio continuou e a monarquia substituiu o dominio portugues.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A independencia do Brasil promoveu transformacoes sociais profundas, abolindo imediatamente a escravidao e redistribuindo as terras dos latifundios.",
+    answer: "E",
+    explanation: "A independencia foi politica, nao social. A escravidao durou ate 1888 e o latifundio se manteve.",
+    traps: ["conceito-invertido"],
+    trapExplanation: "O item inverte: onde o texto diz 'nao houve ruptura radical', o item afirma 'transformacoes profundas'.",
+    difficulty: 1,
+  },
+  {
+    id: "his-06", discipline: "historia", topic: "independencia", type: "C",
+    baseText: "O processo de independencia do Brasil foi peculiar: diferente dos vizinhos hispanicos, que se tornaram republicas apos guerras, o Brasil manteve a monarquia e a transicao foi conduzida por um principe da propria familia real portuguesa.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Uma particularidade do processo de independencia do Brasil foi:",
+    options: [
+      "A instauracao imediata de uma republica democratica, com voto universal.",
+      "A manutencao da monarquia e a conducao da independencia por membro da familia real portuguesa.",
+      "Uma longa guerra civil que dividiu o pais por mais de duas decadas.",
+      "A total ruptura com Portugal, sem qualquer continuidade institucional.",
+    ],
+    answer: "B",
+    explanation: "D. Pedro I, principe portugues, proclamou a independencia e se tornou imperador. Monarquia foi mantida.",
+    traps: ["conceito-invertido", "absoluta"],
+    trapExplanation: "A (imediata, universal) e D (total ruptura, sem qualquer) usam absolutos; C contradiz o carater relativamente pacifico.",
+    difficulty: 2,
+  },
+  {
+    id: "his-07", discipline: "historia", topic: "escravidao-resistencia", type: "A",
+    baseText: "O Quilombo dos Palmares, localizado na Serra da Barriga (atual Alagoas), foi a maior comunidade de resistencia negra no Brasil colonial. Liderado por Zumbi, resistiu por quase um seculo as expedicoes militares enviadas para destrui-lo.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Os escravizados aceitavam passivamente sua condicao, sem qualquer forma de resistencia individual ou coletiva.",
+    answer: "E",
+    explanation: "Palmares e prova de resistencia coletiva organizada. Houve tambem fugas, revoltas, sabotagens e praticas culturais de resistencia.",
+    traps: ["absoluta", "conceito-invertido"],
+    trapExplanation: "'Passivamente' e 'sem qualquer' negam toda a historia de resistencia que o texto exemplifica.",
+    difficulty: 1,
+  },
+  {
+    id: "his-08", discipline: "historia", topic: "escravidao-resistencia", type: "C",
+    baseText: "A Lei Aurea, assinada pela Princesa Isabel em 13 de maio de 1888, aboliu a escravidao no Brasil. No entanto, nao foi acompanhada de politicas de integracao, educacao ou distribuicao de terras para a populacao recem-liberta.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "Uma consequencia da abolicao sem politicas de integracao foi:",
+    options: [
+      "A rapida ascensao social da populacao negra, que imediatamente alcancou igualdade economica.",
+      "A marginalizacao da populacao negra, que ficou sem terra, sem educacao e sem renda.",
+      "A imediata redistribuicao das terras dos antigos senhores para os ex-escravizados.",
+      "A eliminacao completa do racismo no Brasil a partir de 1888.",
+    ],
+    answer: "B",
+    explanation: "Sem terra, educacao nem renda, a populacao negra foi marginalizada. As desigualdades raciais persistem como legado.",
+    traps: ["conceito-invertido", "absoluta"],
+    trapExplanation: "A (imediatamente), C (imediata) e D (completa, eliminacao) descrevem cenarios opostos a realidade.",
+    difficulty: 2,
+  },
+  {
+    id: "his-09", discipline: "historia", topic: "escravidao-resistencia", type: "A",
+    baseText: "O trafico transatlantico de pessoas escravizadas durou mais de tres seculos e trouxe ao Brasil cerca de 4 milhoes de africanos, o maior contingente das Americas. O trafico foi proibido em 1850 pela Lei Eusebio de Queiros.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A Lei Eusebio de Queiros (1850) aboliu a escravidao no Brasil, libertando imediatamente todos os escravizados.",
+    answer: "E",
+    explanation: "A Lei Eusebio de Queiros proibiu o trafico transatlantico, nao a escravidao. A abolicao so veio em 1888 com a Lei Aurea.",
+    traps: ["troca-sujeito"],
+    trapExplanation: "Troca o objeto da lei: a Eusebio de Queiros proibiu o trafico; a Lei Aurea aboliu a escravidao.",
+    difficulty: 2,
+  },
+  {
+    id: "his-10", discipline: "historia", topic: "colonizacao", type: "A",
+    baseText: "A catequizacao dos povos indigenas pelos jesuitas, a partir de 1549, tinha dupla funcao: converter os nativos ao cristianismo e 'civiliza-los' segundo padroes europeus, o que significava abandonar lingua, religiao e costumes proprios.",
+    baseSource: "Texto-base elaborado para fins didaticos.",
+    statement: "A catequizacao jesuitica respeitava integralmente as culturas indigenas, preservando suas linguas e praticas religiosas originais.",
+    answer: "E",
+    explanation: "A catequizacao impunha o cristianismo e os padroes europeus. Lingua e costumes proprios eram suprimidos, nao preservados.",
+    traps: ["conceito-invertido", "absoluta"],
+    trapExplanation: "'Integralmente' e 'preservando' invertem a realidade: a catequizacao substituia, nao preservava.",
+    difficulty: 1,
   },
 ];
 
-/* ------------------------------- Utilitários ------------------------------ */
+/* ------------------------------- Utilitarios ------------------------------ */
 
 export const topicById = (id: TopicId): Topic => {
   const t = TOPICS.find((x) => x.id === id);
-  if (!t) throw new Error(`Tópico desconhecido: ${id}`);
+  if (!t) throw new Error(`Topico desconhecido: ${id}`);
   return t;
 };
 
 export const workById = (id: WorkId): Work | undefined => WORKS.find((w) => w.id === id);
 
-export const isTopicId = (v: unknown): v is TopicId => typeof v === "string" && TOPICS.some((t) => t.id === v);
+export const isTopicId = (v: unknown): v is TopicId =>
+  typeof v === "string" && TOPICS.some((t) => t.id === v);
 
 export const questionsForWork = (id: WorkId): Question[] => {
   const work = workById(id);

@@ -56,7 +56,7 @@ export interface SessionScore {
   /** acertos / respondidas (sem brancos), 0–1 */
   accuracy: number;
   byTopic: TopicScore[];
-  byDiscipline: Record<Discipline, { points: number; maxPoints: number; correct: number; answered: number }>;
+  byDiscipline: Partial<Record<Discipline, { points: number; maxPoints: number; correct: number; answered: number }>>;
   /** armadilhas em que o aluno caiu (contagem) */
   trapsFallen: Partial<Record<TrapType, number>>;
 }
@@ -164,10 +164,7 @@ export function buildRecord(q: Question, answer: UserAnswer, timeMs: number): An
 
 export function computeScore(records: AnswerRecord[]): SessionScore {
   const byTopicMap = new Map<TopicId, TopicScore>();
-  const byDiscipline: SessionScore["byDiscipline"] = {
-    filosofia: { points: 0, maxPoints: 0, correct: 0, answered: 0 },
-    sociologia: { points: 0, maxPoints: 0, correct: 0, answered: 0 },
-  };
+  const byDiscipline: SessionScore["byDiscipline"] = {};
   const trapsFallen: SessionScore["trapsFallen"] = {};
   let points = 0;
   let maxPoints = 0;
@@ -182,7 +179,7 @@ export function computeScore(records: AnswerRecord[]): SessionScore {
     const t = byTopicMap.get(r.topic) ?? { topic: r.topic, correct: 0, wrong: 0, blank: 0, points: 0, maxPoints: 0 };
     t.points += r.points;
     t.maxPoints += max;
-    const d = byDiscipline[r.discipline];
+    const d = byDiscipline[r.discipline] ?? (byDiscipline[r.discipline] = { points: 0, maxPoints: 0, correct: 0, answered: 0 });
     d.points += r.points;
     d.maxPoints += max;
     if (r.status === "correct") {

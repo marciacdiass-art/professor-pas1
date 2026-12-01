@@ -24,7 +24,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/
 import { teacherSay } from "@/hooks/useAvatarLipSync";
 import { useProgress, useProgressHydrated, useWrongIds } from "@/hooks/useProgress";
 import { useQuestionPool, useQuiz } from "@/hooks/useQuiz";
-import { DISCIPLINE_LABEL, TOPICS, isTopicId, questionsForWork, type Discipline, type Question, type TopicId, type WorkId } from "@/lib/pas-content";
+import { ALL_DISCIPLINES, DISCIPLINE_LABEL, TOPICS, isTopicId, questionsForWork, type Discipline, type Question, type TopicId, type WorkId } from "@/lib/pas-content";
 import { selectQuestions } from "@/lib/quiz-engine";
 import { useQuizStore, type QuizMode } from "@/lib/quiz-store";
 import { useSettings } from "@/lib/settings-store";
@@ -44,15 +44,19 @@ export function QuizRunner() {
   const topico = params.get("topico");
   const obra = params.get("obra");
   const ids = params.get("ids");
-  const paramKey = `${modo}|${topico}|${obra}|${ids}`;
-  const hasParams = Boolean(modo || topico || obra || ids);
+  const disciplina = params.get("disciplina");
+  const paramKey = `${modo}|${topico}|${obra}|${ids}|${disciplina}`;
+  const hasParams = Boolean(modo || topico || obra || ids || disciplina);
 
   // Início automático a partir da URL (após hidratar o progresso, p/ "erradas").
   useEffect(() => {
     if (!hydrated || !hasParams || autoStarted === paramKey) return;
     let qs: Question[] = [];
     let mode: QuizMode = "padrao";
-    if (modo === "maratona") {
+    if (modo === "simulado") {
+      qs = selectQuestions({ pool, count: 30 });
+      mode = "simulado";
+    } else if (modo === "maratona") {
       qs = selectQuestions({ pool });
       mode = "maratona";
     } else if (modo === "erradas") {
@@ -63,6 +67,8 @@ export function QuizRunner() {
     } else if (obra) {
       qs = selectQuestions({ pool: questionsForWork(obra as WorkId) });
       mode = "obra";
+    } else if (disciplina) {
+      qs = selectQuestions({ pool, disciplines: [disciplina as Discipline], count: 10 });
     } else if (topico && isTopicId(topico)) {
       qs = selectQuestions({ pool, topics: [topico] });
     }
@@ -111,7 +117,7 @@ export function QuizRunner() {
     <div className="container py-6 lg:py-10">
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <h1 className="text-xl font-bold">
-          {quiz.mode === "maratona" ? "Modo maratona" : quiz.mode === "erradas" ? "Refazendo erradas" : quiz.mode === "gerado" ? "Questões inéditas" : "Quiz"}
+          {quiz.mode === "simulado" ? "Simulado PAS" : quiz.mode === "maratona" ? "Modo maratona" : quiz.mode === "erradas" ? "Refazendo erradas" : quiz.mode === "gerado" ? "Questões inéditas" : "Quiz"}
         </h1>
         <Badge variant="secondary">{quiz.total} itens</Badge>
         <Button
@@ -287,7 +293,7 @@ function QuizSetup({ pool, wrongCount, onStart }: { pool: Question[]; wrongCount
             <fieldset>
               <legend className="mb-2 text-sm font-bold">Disciplinas</legend>
               <div className="flex flex-wrap gap-2">
-                {(["filosofia", "sociologia"] as Discipline[]).map((d) => (
+                {ALL_DISCIPLINES.map((d) => (
                   <Chip key={d} active={disciplines.includes(d)} onClick={() => setDisciplines((x) => (x.length === 1 && x[0] === d ? x : toggle(x, d)))}>
                     {DISCIPLINE_LABEL[d]}
                   </Chip>

@@ -19,7 +19,7 @@ import { DISCIPLINE_LABEL, TRAP_LABEL, WORKS, topicById, type TrapType } from "@
 import { computeScore, formatScore, weakestTopics, wrongQuestionIds } from "@/lib/quiz-engine";
 import { cn } from "@/lib/utils";
 
-const MODE_LABEL = { padrao: "Quiz", maratona: "Maratona", erradas: "Refazer erradas", gerado: "Questões inéditas", obra: "Treino por obra" } as const;
+const MODE_LABEL: Record<string, string> = { padrao: "Quiz", maratona: "Maratona", erradas: "Refazer erradas", gerado: "Questões inéditas", obra: "Treino por obra", simulado: "Simulado PAS" };
 
 export function ResultView() {
   const params = useSearchParams();
@@ -89,12 +89,11 @@ export function ResultView() {
             <p className="font-semibold">Aproveitamento nas respondidas</p>
             <p className="text-3xl font-bold tabular-nums">{Math.round(score.accuracy * 100)}%</p>
             <div className="mt-3 space-y-1">
-              {(["filosofia", "sociologia"] as const).map((d) => {
-                const x = score.byDiscipline[d];
-                if (!x.maxPoints) return null;
+              {Object.entries(score.byDiscipline).map(([d, x]) => {
+                if (!x || !x.maxPoints) return null;
                 return (
                   <p key={d} className="flex justify-between">
-                    <span>{DISCIPLINE_LABEL[d]}</span>
+                    <span>{DISCIPLINE_LABEL[d as keyof typeof DISCIPLINE_LABEL] ?? d}</span>
                     <span className="font-mono tabular-nums">{formatScore(x.points, 2)} / {formatScore(x.maxPoints, 2)}</span>
                   </p>
                 );

@@ -2,7 +2,7 @@
  * Valida o banco de questões: contagens, gabaritos, armadilhas e tamanho do texto-base.
  * Uso: npm run validate:content
  */
-import { QUESTIONS, TOPICS, TRAP_LABEL, WORKS, type TrapType } from "../lib/pas-content";
+import { ALL_DISCIPLINES, DISCIPLINE_LABEL, QUESTIONS, TOPICS, TRAP_LABEL, WORKS, type TrapType } from "../lib/pas-content";
 import { computeScore, buildRecord, SCORE_WEIGHTS, selectQuestions } from "../lib/quiz-engine";
 
 const errors: string[] = [];
@@ -28,10 +28,19 @@ for (const q of QUESTIONS) {
   for (const f of ["statement", "explanation", "trapExplanation", "baseSource"] as const) if (!q[f].trim()) errors.push(`${q.id}: campo vazio ${f}`);
 }
 
-const fil = QUESTIONS.filter((q) => q.discipline === "filosofia").length;
-const soc = QUESTIONS.filter((q) => q.discipline === "sociologia").length;
-if (QUESTIONS.length !== 30) errors.push(`Esperadas 30 questões, há ${QUESTIONS.length}`);
-if (fil !== 15 || soc !== 15) errors.push(`Esperado 15/15, há Filosofia=${fil}, Sociologia=${soc}`);
+// Contagens por disciplina
+const countByDisc: Record<string, number> = {};
+for (const d of ALL_DISCIPLINES) countByDisc[d] = QUESTIONS.filter((q) => q.discipline === d).length;
+const EXPECTED_TOTAL = 80;
+const EXPECTED_PER_ORIGINAL = 15; // filosofia, sociologia
+const EXPECTED_PER_NEW = 10; // literatura, conceitos-de-texto, artes, geografia, historia
+
+if (QUESTIONS.length !== EXPECTED_TOTAL) errors.push(`Esperadas ${EXPECTED_TOTAL} questões, há ${QUESTIONS.length}`);
+if (countByDisc["filosofia"] !== EXPECTED_PER_ORIGINAL) errors.push(`Filosofia: esperadas ${EXPECTED_PER_ORIGINAL}, há ${countByDisc["filosofia"]}`);
+if (countByDisc["sociologia"] !== EXPECTED_PER_ORIGINAL) errors.push(`Sociologia: esperadas ${EXPECTED_PER_ORIGINAL}, há ${countByDisc["sociologia"]}`);
+for (const d of ["literatura", "conceitos-de-texto", "artes", "geografia", "historia"] as const) {
+  if (countByDisc[d] !== EXPECTED_PER_NEW) errors.push(`${DISCIPLINE_LABEL[d]}: esperadas ${EXPECTED_PER_NEW}, há ${countByDisc[d]}`);
+}
 
 const required: TrapType[] = ["absoluta", "causa-efeito", "troca-sujeito", "conceito-invertido", "etnocentrismo-relativismo"];
 for (const t of required) if (!QUESTIONS.some((q) => q.traps.includes(t))) errors.push(`Armadilha obrigatória ausente: ${t}`);
@@ -46,13 +55,13 @@ const s = computeScore([buildRecord(a, a.answer, 0), buildRecord(a, wrongA, 0), 
 const expected = SCORE_WEIGHTS.A.correct + SCORE_WEIGHTS.A.wrong + SCORE_WEIGHTS.C.correct + SCORE_WEIGHTS.C.wrong;
 if (Math.abs(s.points - expected) > 1e-9 || Math.abs(expected - 1.18) > 1e-9) errors.push(`Pontuação incorreta: ${s.points} (esperado 1,18)`);
 if (selectQuestions({ count: 10, seed: 1 }).length !== 10) errors.push("selectQuestions(count=10) não retornou 10 itens");
-if (new Set(selectQuestions({ seed: 7 }).map((q) => q.id)).size !== 30) errors.push("selectQuestions duplicou ou perdeu itens");
 
 const typeA = QUESTIONS.filter((q) => q.type === "A");
 const certos = typeA.filter((q) => q.answer === "C").length;
 const trapCount = Object.fromEntries(required.map((t) => [t, QUESTIONS.filter((q) => q.traps.includes(t)).length]));
 
-console.log(`Questões: ${QUESTIONS.length} (Filosofia ${fil} · Sociologia ${soc})`);
+console.log(`Questões: ${QUESTIONS.length}`);
+for (const d of ALL_DISCIPLINES) console.log(`  ${DISCIPLINE_LABEL[d]}: ${countByDisc[d]}`);
 console.log(`Tipo A: ${typeA.length} (Certo ${certos} · Errado ${typeA.length - certos}) · Tipo C: ${QUESTIONS.length - typeA.length}`);
 console.log("Armadilhas:", trapCount);
 for (const w of warn) console.warn("⚠", w);

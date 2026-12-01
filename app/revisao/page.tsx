@@ -6,7 +6,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { DISCIPLINE_LABEL, TOPICS, WORKS, questionsForWork } from "@/lib/pas-content";
+import { ALL_DISCIPLINES, DISCIPLINE_LABEL, TOPICS, WORKS, questionsForWork } from "@/lib/pas-content";
 
 export const metadata: Metadata = { title: "Revisar obras" };
 
@@ -18,9 +18,12 @@ export default function RevisaoPage() {
         Resumos objetivos, ideias-chave e as pegadinhas mais prováveis. Confira sempre a lista oficial de obras no edital vigente do PAS.
       </p>
 
-      <Card className="mt-6 px-5">
+      {ALL_DISCIPLINES.filter((d) => WORKS.some((w) => w.discipline === d)).map((d) => (
+        <div key={d} className="mt-8">
+          <h2 className="mb-3 text-xl font-bold">{DISCIPLINE_LABEL[d]}</h2>
+        <Card className="px-5">
         <Accordion type="multiple">
-          {WORKS.map((w) => {
+          {WORKS.filter((w) => w.discipline === d).map((w) => {
             const n = questionsForWork(w.id).length;
             return (
               <AccordionItem key={w.id} value={w.id} className="last:border-b-0">
@@ -77,6 +80,8 @@ export default function RevisaoPage() {
           })}
         </Accordion>
       </Card>
+        </div>
+      ))}
     </div>
   );
 }

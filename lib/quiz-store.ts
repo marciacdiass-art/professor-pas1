@@ -4,7 +4,7 @@ import { create } from "zustand";
 import type { Question } from "./pas-content";
 import { buildRecord, type AnswerRecord, type UserAnswer } from "./quiz-engine";
 
-export type QuizMode = "padrao" | "maratona" | "erradas" | "gerado" | "obra";
+export type QuizMode = "padrao" | "maratona" | "erradas" | "gerado" | "obra" | "simulado";
 
 interface QuizState {
   mode: QuizMode;
