@@ -68,7 +68,7 @@ hooks/
   useQuiz.ts              # orquestra engine + store + reações do avatar
   useProgress.ts          # estatísticas persistidas por tópico, erradas, histórico
 lib/
-  pas-content.ts          # Tópicos, obras e o BANCO DE 30 QUESTÕES (15 Fil + 15 Soc)
+  pas-content.ts          # Tópicos, obras e o BANCO DE 80 QUESTÕES (7 matérias)
   quiz-engine.ts          # seleção, embaralhamento, correção, pontuação PAS (funções puras)
   anthropic.ts            # cliente Anthropic + prompts de sistema (server-only)
   storage.ts              # leitura/escrita segura de localStorage (try/catch)
