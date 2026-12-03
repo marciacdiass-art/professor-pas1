@@ -44,7 +44,8 @@ Público: estudantes do 1º ano do ensino médio (15–16 anos). Tom: acolhedor,
 ```
 app/
   layout.tsx              # shell: tema, fonte, <AvatarStage/> global, <SiteHeader/>
-  page.tsx                # Home (hero + CTA: Começar quiz / Revisar obras / Modo maratona)
+  page.tsx                # Home (hero + CTA: Estudar conteúdo / Revisar obras / Modo maratona)
+  conteudo/page.tsx       # Conteúdo conceitual por tópico (conceitos, exemplos, dicas PAS)
   quiz/page.tsx           # Quiz (?modo=padrao|maratona|erradas|gerado & ?topico=<TopicId>)
   revisao/page.tsx        # Revisão de obras (accordion) + link para questões da obra
   resultado/page.tsx      # Pontuação PAS, desempenho por tópico, sugestões, "refazer erradas"
@@ -91,7 +92,7 @@ scripts/validate-content.ts # valida o banco de questões (contagens, gabaritos,
 ## 4. Convenções de código
 
 - **TypeScript estrito**; sem `any` em código de domínio. Tipos de domínio vivem em `lib/pas-content.ts`
-  (`Question`, `TopicId`, `TrapType`, `Work`) e `lib/quiz-engine.ts` (`AnswerRecord`, `SessionScore`).
+  (`Question`, `TopicId`, `TrapType`, `Work`, `TopicContent`) e `lib/quiz-engine.ts` (`AnswerRecord`, `SessionScore`).
 - `lib/quiz-engine.ts` é **puro** (sem React, sem `window`): fácil de testar e reutilizar no servidor.
 - Componentes client começam com `"use client"`. Live2D/pixi **só** com `next/dynamic({ ssr:false })`.
 - Estado de alta frequência (boca a 60 fps) **nunca** vai para Zustand/React state → `lib/lip-sync-bus.ts`.

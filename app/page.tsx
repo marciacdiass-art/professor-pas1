@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, Flame, GraduationCap, Globe2, Landmark, Palette, PenLine, PlayCircle, ScrollText, Sparkles, Target } from "lucide-react";
+import { BookOpen, Flame, GraduationCap, Globe2, Landmark, Lightbulb, Palette, PenLine, PlayCircle, ScrollText, Sparkles, Target } from "lucide-react";
 import { HomeGreeting } from "@/components/HomeGreeting";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -74,7 +74,7 @@ export default function HomePage() {
                   {topics.map((t) => (
                     <Link
                       key={t.id}
-                      href={`/quiz?topico=${t.id}`}
+                      href={t.content ? `/conteudo#${t.id}` : `/quiz?topico=${t.id}`}
                       className="inline-flex items-center rounded-full border bg-card px-2.5 py-0.5 text-xs font-medium transition-colors hover:border-primary hover:bg-secondary"
                     >
                       {t.label}
@@ -94,6 +94,11 @@ export default function HomePage() {
         {/* Ações gerais */}
         <div className="flex flex-wrap gap-3 pt-4">
           <Button asChild size="lg" variant="accent">
+            <Link href="/conteudo">
+              <Lightbulb className="!size-5" /> Estudar conteúdo
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
             <Link href="/revisao">
               <BookOpen className="!size-5" /> Revisar obras
             </Link>

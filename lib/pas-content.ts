@@ -145,11 +145,18 @@ export type WorkId =
   | "cerrado-morrendo"
   | "garimpo-yanomami";
 
+export interface TopicContent {
+  concepts: string[];
+  examples: string[];
+  pasTips: string[];
+}
+
 export interface Topic {
   id: TopicId;
   discipline: Discipline;
   label: string;
   description: string;
+  content?: TopicContent;
 }
 
 export interface Work {
@@ -201,54 +208,983 @@ export const TRAP_LABEL: Record<TrapType, { label: string; tip: string }> = {
 /* -------------------------------- TOPICOS --------------------------------- */
 
 export const TOPICS: Topic[] = [
-  { id: "existencia", discipline: "filosofia", label: "Existencia humana como problema", description: "Sentido, finitude, liberdade e a pergunta 'o que e o ser humano?'." },
-  { id: "pensamento-critico", discipline: "filosofia", label: "Pensamento critico", description: "Atitude filosofica, senso comum, exame de razoes e evidencias." },
-  { id: "argumentacao", discipline: "filosofia", label: "Argumentacao", description: "Premissas, conclusao, validade x verdade e falacias." },
-  { id: "apologia", discipline: "filosofia", label: "Apologia de Socrates", description: "Platao narra a defesa de Socrates: oraculo, ignorancia sabia, vida examinada." },
-  { id: "reducionismo", discipline: "filosofia", label: "Critica ao reducionismo", description: "Por que explicar o humano por um unico fator e insuficiente." },
-  { id: "cultura", discipline: "sociologia", label: "Cultura, etnocentrismo e relativismo", description: "Conceito antropologico de cultura e o olhar sobre o outro." },
-  { id: "marcadores-sociais", discipline: "sociologia", label: "Marcadores sociais da diferenca", description: "Classe, raca, genero e religiao articulados na producao de desigualdades." },
-  { id: "decolonialidade", discipline: "sociologia", label: "Decolonialidade", description: "Colonialidade do poder e do saber; pluralidade epistemica." },
-  { id: "bauman", discipline: "sociologia", label: "Bauman — redes sociais", description: "As redes sociais sao uma armadilha: comunidade x rede, zona de conforto." },
-  { id: "krenak", discipline: "sociologia", label: "Krenak — adiar o fim do mundo", description: "Critica a humanidade separada da Terra e a homogeneizacao." },
-  { id: "lelia-gonzalez", discipline: "sociologia", label: "Lelia Gonzalez — amefricanidade", description: "Amefrica Ladina, racismo por denegacao, pretugues." },
-  { id: "urbano-ii", discipline: "sociologia", label: "Urbano II — Discurso de Clermont", description: "Convocacao da Primeira Cruzada e a construcao do outro inimigo." },
-  { id: "generos-literarios", discipline: "literatura", label: "Generos literarios", description: "Epico/narrativo, lirico e dramatico: caracteristicas e exemplos." },
-  { id: "figuras-linguagem", discipline: "literatura", label: "Figuras de linguagem", description: "Metafora, metonimia, antitese, ironia, hiperbole e outras." },
-  { id: "poesia-pas", discipline: "literatura", label: "Poesia no PAS", description: "Verso, estrofe, rima, ritmo, eu lirico e obras poeticas do programa." },
-  { id: "narrativa-pas", discipline: "literatura", label: "Narrativa no PAS", description: "Narrador, personagem, tempo, espaco e obras narrativas do programa." },
-  { id: "interpretacao", discipline: "conceitos-de-texto", label: "Interpretacao textual", description: "Compreensao, inferencia, ideia principal e informacoes explicitas/implicitas." },
-  { id: "coesao-coerencia", discipline: "conceitos-de-texto", label: "Coesao e coerencia", description: "Conectivos, referenciacao, progressao tematica e sentido global." },
-  { id: "tipologia-textual", discipline: "conceitos-de-texto", label: "Tipologia textual", description: "Narracao, descricao, dissertacao, injuncao e exposicao." },
-  { id: "intertextualidade", discipline: "conceitos-de-texto", label: "Intertextualidade", description: "Parodia, parafrase, citacao, alusao e dialogo entre textos." },
-  { id: "arte-brasileira", discipline: "artes", label: "Arte brasileira", description: "Do rupestre ao contemporaneo: arte indigena, barroco, modernismo." },
-  { id: "musica-pas", discipline: "artes", label: "Musica no PAS", description: "Villa-Lobos, MPB, tropicalia e diversidade musical brasileira." },
-  { id: "artes-cenicas", discipline: "artes", label: "Artes cenicas", description: "Teatro brasileiro, Auto da Compadecida, dramatizacao e performance." },
-  { id: "patrimonio-cultural", discipline: "artes", label: "Patrimonio cultural", description: "Patrimonio material e imaterial, IPHAN, tombamento e preservacao." },
-  { id: "cartografia", discipline: "geografia", label: "Cartografia", description: "Escalas, projecoes, coordenadas e representacao espacial." },
-  { id: "biomas-cerrado", discipline: "geografia", label: "Biomas e Cerrado", description: "Biomas brasileiros com enfase no Cerrado: vegetacao, clima, ameacas." },
-  { id: "urbanizacao", discipline: "geografia", label: "Urbanizacao", description: "Processo de urbanizacao brasileira, metropoles e problemas urbanos." },
-  { id: "questao-ambiental", discipline: "geografia", label: "Questao ambiental", description: "Desmatamento, recursos hidricos, mudancas climaticas e sustentabilidade." },
-  { id: "pre-historia-brasil", discipline: "historia", label: "Pre-historia e povos originarios", description: "Ocupacao do territorio, sambaquis, arte rupestre e diversidade indigena." },
-  { id: "colonizacao", discipline: "historia", label: "Colonizacao", description: "Periodo colonial brasileiro: capitanias, plantation, Igreja e sociedade." },
-  { id: "independencia", discipline: "historia", label: "Independencia", description: "Processo de independencia, Primeiro Reinado e formacao do Estado." },
-  { id: "escravidao-resistencia", discipline: "historia", label: "Escravidao e resistencia", description: "Trafico, trabalho escravo, quilombos e movimentos abolicionistas." },
-  { id: "mito-e-razao", discipline: "filosofia", label: "Mito e razao", description: "Passagem do pensamento mitico ao racional; narrativa mitica vs. explicacao filosofica." },
-  { id: "etica-filosofica", discipline: "filosofia", label: "Etica filosofica", description: "Conceitos de etica, moral, virtude e dever; Socrates, Aristoteles e dilemas eticos." },
-  { id: "filosofia-politica", discipline: "filosofia", label: "Filosofia politica", description: "Estado, poder, justica; Platao, Maquiavel e contrato social." },
-  { id: "trabalho-sociedade", discipline: "sociologia", label: "Trabalho e sociedade", description: "Divisao social do trabalho, alienacao, precarizacao e mundo do trabalho contemporaneo." },
-  { id: "instituicoes-sociais", discipline: "sociologia", label: "Instituicoes sociais", description: "Familia, escola, Estado, religiao; socializacao e controle social." },
-  { id: "populacao", discipline: "geografia", label: "Populacao", description: "Crescimento demografico, piramide etaria, migracoes e transicao demografica no Brasil." },
-  { id: "recursos-hidricos", discipline: "geografia", label: "Recursos hidricos", description: "Bacias hidrograficas brasileiras, crise hidrica, Sao Francisco e transposicao." },
-  { id: "clima-vegetacao", discipline: "geografia", label: "Clima e vegetacao", description: "Climas do Brasil, massas de ar, relacao clima-bioma e mudancas climaticas." },
-  { id: "antiguidade-classica", discipline: "historia", label: "Antiguidade classica", description: "Grecia (democracia, filosofia, teatro) e Roma (republica, imperio, direito, expansao)." },
-  { id: "medieval", discipline: "historia", label: "Idade Media", description: "Feudalismo, Igreja, Cruzadas, renascimento comercial e urbano." },
-  { id: "africa-precolonial", discipline: "historia", label: "Africa pre-colonial", description: "Reinos e civilizacoes africanas: Mali, Songhai, Etiopia, Zimbabue; rotas comerciais." },
-  { id: "trovadorismo", discipline: "literatura", label: "Trovadorismo", description: "Cantigas de amigo, amor e escarnio; caracteristicas do periodo medieval portugues." },
-  { id: "barroco-arcadismo", discipline: "literatura", label: "Barroco e Arcadismo", description: "Gregorio de Matos, Pe. Vieira, Claudio Manuel da Costa; antitese barroca vs. simplicidade arcade." },
-  { id: "generos-textuais", discipline: "conceitos-de-texto", label: "Generos textuais", description: "Artigo, reportagem, entrevista, editorial, HQ, infografico; suporte e finalidade." },
-  { id: "arte-antiga", discipline: "artes", label: "Arte antiga e medieval", description: "Arte rupestre, arte egipcia, arte greco-romana, arte bizantina e romanica." },
-  { id: "arte-africana-indigena", discipline: "artes", label: "Arte africana e indigena", description: "Manto tupinamba, arte plumaria, mascaras africanas, grafismo indigena." },
+  // ======================== FILOSOFIA ========================
+  {
+    id: "existencia", discipline: "filosofia", label: "Existencia humana como problema",
+    description: "Sentido, finitude, liberdade e a pergunta 'o que e o ser humano?'.",
+    content: {
+      concepts: [
+        "A filosofia nasce da admiracao (thaumazein): o espanto diante do mundo leva o ser humano a perguntar por que as coisas sao como sao.",
+        "A pergunta 'o que e o ser humano?' nao tem resposta unica. Para os gregos, o humano e um animal racional (zoon logikon); para os existencialistas, a existencia precede a essencia — primeiro existimos, depois nos definimos.",
+        "Finitude: saber que vamos morrer muda o modo como vivemos. Heidegger chama isso de 'ser-para-a-morte': a consciencia da morte nos forca a dar sentido a vida.",
+        "Liberdade e responsabilidade caminham juntas. Para Sartre, estamos 'condenados a ser livres': cada escolha nos define, e nao ha como fugir disso.",
+      ],
+      examples: [
+        "Socrates: 'Uma vida sem exame nao vale a pena ser vivida' — a reflexao e o que nos torna humanos.",
+        "O mito de Sisifo (Camus): mesmo numa tarefa absurda e repetitiva, o ser humano busca sentido.",
+        "No dia a dia: quando um adolescente escolhe uma profissao, esta respondendo 'quem eu quero ser?' — uma questao existencial.",
+      ],
+      pasTips: [
+        "O Cebraspe gosta de cobrar a diferenca entre determinismo (o humano e produto do meio) e liberdade (o humano faz escolhas). Cuidado com afirmacoes absolutas como 'o ser humano e totalmente livre'.",
+        "Nao confunda a posicao de Socrates (razao como guia) com a de Sartre (liberdade radical sem essencia previa).",
+      ],
+    },
+  },
+  {
+    id: "pensamento-critico", discipline: "filosofia", label: "Pensamento critico",
+    description: "Atitude filosofica, senso comum, exame de razoes e evidencias.",
+    content: {
+      concepts: [
+        "Senso comum e o conhecimento espontaneo, nao sistematizado, que usamos no cotidiano. E util, mas pode ser enganoso — 'todo mundo sabe que...' nem sempre e verdade.",
+        "A atitude filosofica comeca com a duvida: questionar o obvio, pedir razoes, examinar evidencias. Isso nao e 'ser do contra', e buscar fundamentos.",
+        "Pensamento critico exige distinguir opiniao de argumento. Opiniao e 'eu acho'; argumento e 'eu acho porque X e Y'.",
+        "Criterios do pensamento critico: coerencia (nao se contradizer), consistencia (baseado em evidencias), relevancia (as razoes tem a ver com a conclusao).",
+      ],
+      examples: [
+        "'A Terra e plana porque eu vejo plana' — senso comum sem exame critico.",
+        "Socrates interrogava os cidadaos de Atenas mostrando que eles nao sabiam justificar suas crencas — exemplo classico de pensamento critico.",
+        "Verificar se uma noticia e confiavel antes de compartilhar e exercicio de pensamento critico.",
+      ],
+      pasTips: [
+        "O PAS cobra a diferenca entre atitude filosofica (questionamento fundamentado) e mera negacao (rejeitar tudo sem argumento).",
+        "Palavras como 'sempre', 'nunca', 'todo' em afirmacoes sobre pensamento critico devem acender o alerta de armadilha absoluta.",
+      ],
+    },
+  },
+  {
+    id: "argumentacao", discipline: "filosofia", label: "Argumentacao",
+    description: "Premissas, conclusao, validade x verdade e falacias.",
+    content: {
+      concepts: [
+        "Argumento = premissas + conclusao. As premissas sao as razoes; a conclusao e o que se quer provar.",
+        "Validade e diferente de verdade. Um argumento e valido quando a conclusao segue logicamente das premissas, mesmo que as premissas sejam falsas. Ex.: 'Todo gato voa. Rex e gato. Logo, Rex voa.' — valido, mas com premissa falsa.",
+        "Argumento dedutivo: se as premissas sao verdadeiras, a conclusao necessariamente e verdadeira. Argumento indutivo: as premissas tornam a conclusao provavel, mas nao garantida.",
+        "Falacias sao erros de raciocinio que parecem corretos. Exemplos: argumento de autoridade (apelar a fama em vez de evidencia), generalizacao apressada, falso dilema (apresentar so duas opcoes quando ha mais).",
+      ],
+      examples: [
+        "Dedutivo: 'Todo ser humano e mortal. Socrates e ser humano. Logo, Socrates e mortal.'",
+        "Indutivo: 'O sol nasceu ontem, anteontem e todos os dias que observei. Logo, nascera amanha.' — provavel, nao certo.",
+        "Falacia ad hominem: em vez de responder ao argumento, atacar a pessoa. 'Voce nao pode falar de saude porque e gordo.'",
+      ],
+      pasTips: [
+        "O Cebraspe adora cobrar a diferenca entre validade e verdade. Se o item disser que 'argumento valido e aquele com premissas verdadeiras', esta ERRADO.",
+        "Questoes sobre falacias geralmente trazem o nome errado da falacia — leia com cuidado.",
+      ],
+    },
+  },
+  {
+    id: "apologia", discipline: "filosofia", label: "Apologia de Socrates",
+    description: "Platao narra a defesa de Socrates: oraculo, ignorancia sabia, vida examinada.",
+    content: {
+      concepts: [
+        "A Apologia de Socrates e um texto de Platao que reconstroi a defesa de Socrates no tribunal de Atenas em 399 a.C. Socrates nao escreveu nada — tudo chega por seus discipulos.",
+        "O oraculo de Delfos declarou Socrates o mais sabio. Intrigado, ele interroga politicos, poetas e artesaos e descobre que eles julgam saber o que nao sabem. Sua sabedoria e reconhecer a propria ignorancia.",
+        "Socrates se compara a um moscardo (tavao): incomoda Atenas para que nao adormeca na complacencia. Sua missao e divina: filosofar e examinar a si e aos outros.",
+        "Condenado a morte, recusa fugir. 'Uma vida sem exame nao vale a pena ser vivida' — preferiu morrer a abandonar a filosofia.",
+      ],
+      examples: [
+        "Socrates interroga um politico que se acha sabio e mostra que ele nao consegue definir 'justica' — exemplo do metodo elentico (refutacao).",
+        "Na vida real: quando alguem questiona 'por que voce acredita nisso?' esta fazendo o que Socrates fazia.",
+      ],
+      pasTips: [
+        "ARMADILHA CLASSICA: dizer que Socrates escreveu a Apologia. O autor e Platao.",
+        "Nao confundir 'sabedoria de Socrates' com 'saber tudo'. E o contrario: saber que nao sabe.",
+        "O Cebraspe pode trocar o sujeito: atribuir a frase 'vida sem exame' a Platao em vez de Socrates.",
+      ],
+    },
+  },
+  {
+    id: "reducionismo", discipline: "filosofia", label: "Critica ao reducionismo",
+    description: "Por que explicar o humano por um unico fator e insuficiente.",
+    content: {
+      concepts: [
+        "Reducionismo e explicar algo complexo por um unico fator. Ex.: 'o ser humano e apenas seus genes' (biologicismo) ou 'tudo e cultura' (culturalismo extremo).",
+        "A filosofia critica o reducionismo porque o ser humano e multidimensional: biologico, psicologico, social, cultural, historico — nenhuma dimensao esgota a explicacao.",
+        "Cientificismo e um tipo de reducionismo: acreditar que so a ciencia produz conhecimento valido, ignorando filosofia, arte, sabedoria tradicional.",
+        "A abordagem nao reducionista reconhece a complexidade sem abandonar o rigor: pode-se analisar uma dimensao sem negar as outras.",
+      ],
+      examples: [
+        "Dizer que 'pobreza e falta de esforco individual' e reducionismo — ignora fatores estruturais como desigualdade historica.",
+        "Dizer que 'tudo e determinado pela sociedade' tambem e reducionismo — ignora a capacidade de escolha individual.",
+      ],
+      pasTips: [
+        "O PAS cobra se o aluno reconhece explicacoes reducionistas. Se o item diz 'a natureza humana e explicada inteiramente por...', desconfie.",
+        "Cuidado com a armadilha de conceito invertido: o item pode definir corretamente reducionismo e depois dizer que a filosofia o defende.",
+      ],
+    },
+  },
+  {
+    id: "mito-e-razao", discipline: "filosofia", label: "Mito e razao",
+    description: "Passagem do pensamento mitico ao racional; narrativa mitica vs. explicacao filosofica.",
+    content: {
+      concepts: [
+        "O mito e uma narrativa sagrada que explica a origem do mundo, dos deuses e dos seres humanos. Nao e 'mentira': e um modo de dar sentido a realidade por meio de historias.",
+        "A filosofia nasce na Grecia (sec. VI a.C.) quando pensadores como Tales de Mileto passam a buscar explicacoes racionais (logos) em vez de narrativas miticas (mythos).",
+        "Mito usa linguagem simbolica, apela a autoridade divina e nao exige demonstracao. Filosofia usa argumentos, busca causas naturais e aceita questionamento.",
+        "A passagem do mito ao logos nao foi ruptura total: mito e razao convivem. Platao, por exemplo, usa mitos dentro de dialogos filosoficos.",
+      ],
+      examples: [
+        "Mito: 'O raio e Zeus castigando os humanos.' Logos: 'O raio e uma descarga eletrica entre nuvem e solo.'",
+        "Tales de Mileto: a agua e o principio (arche) de todas as coisas — primeira explicacao racional da natureza.",
+      ],
+      pasTips: [
+        "O Cebraspe pode dizer que 'a filosofia eliminou completamente o mito' — isso e ERRADO. A transicao foi gradual e os dois coexistem.",
+        "Nao confundir mito com mentira. No PAS, mito e uma forma de conhecimento, nao um engano.",
+      ],
+    },
+  },
+  {
+    id: "etica-filosofica", discipline: "filosofia", label: "Etica filosofica",
+    description: "Conceitos de etica, moral, virtude e dever; Socrates, Aristoteles e dilemas eticos.",
+    content: {
+      concepts: [
+        "Moral e o conjunto de regras e costumes de uma sociedade. Etica e a reflexao filosofica sobre a moral — perguntar 'por que devemos agir assim?'.",
+        "Etica socrática: agir bem depende de saber o que e o bem. 'Ninguem erra voluntariamente' — quem faz o mal e por ignorancia.",
+        "Etica aristotelica: a virtude e um meio-termo (mesotes) entre dois extremos. Coragem e o meio entre covardia e temeridade. O objetivo e a eudaimonia (felicidade/plenitude).",
+        "Etica deontologica (Kant): agir por dever, nao por interesse. O imperativo categorico: 'aja de modo que sua acao possa se tornar lei universal'.",
+      ],
+      examples: [
+        "Dilema: um estudante encontra uma carteira com dinheiro. Moral: 'devolver porque e certo.' Etica: 'por que e certo devolver?'",
+        "Aristoteles: ser generoso e o meio-termo entre avareza e prodigalidade.",
+      ],
+      pasTips: [
+        "O PAS cobra a diferenca entre etica e moral. Se o item tratar como sinonimos, esta simplificando.",
+        "Cuidado com troca de sujeito: Aristoteles (virtude) vs. Kant (dever) vs. Socrates (saber = agir bem).",
+      ],
+    },
+  },
+  {
+    id: "filosofia-politica", discipline: "filosofia", label: "Filosofia politica",
+    description: "Estado, poder, justica; Platao, Maquiavel e contrato social.",
+    content: {
+      concepts: [
+        "Filosofia politica pergunta: o que e um governo justo? Por que devemos obedecer ao Estado? Qual a melhor forma de organizar a sociedade?",
+        "Platao (A Republica): a cidade ideal e governada por filosofos-reis, que conhecem o Bem. Justica e cada um fazer aquilo para o que e mais apto.",
+        "Contratualismo: Hobbes (estado de natureza = guerra de todos; o soberano impoe a paz), Locke (direitos naturais a vida, liberdade e propriedade; governo por consentimento), Rousseau (vontade geral; a sociedade corrompe o 'bom selvagem').",
+        "Maquiavel: politica e uma tecnica autonoma da moral. O principe deve saber ser bom ou mau conforme a necessidade (raison d'Etat).",
+      ],
+      examples: [
+        "Hobbes: sem Estado, a vida seria 'solitaria, pobre, sordida, brutal e curta'.",
+        "Rousseau: 'O homem nasce livre e por toda parte encontra-se a ferros.'",
+      ],
+      pasTips: [
+        "O Cebraspe adora trocar os contratualistas. Nao confundir Hobbes (absolutismo) com Locke (liberalismo) com Rousseau (soberania popular).",
+        "Maquiavel nao e 'mau' — ele separou politica de moral. Nao dizer que ele 'defende a tirania'.",
+      ],
+    },
+  },
+
+  // ======================== SOCIOLOGIA ========================
+  {
+    id: "cultura", discipline: "sociologia", label: "Cultura, etnocentrismo e relativismo",
+    description: "Conceito antropologico de cultura e o olhar sobre o outro.",
+    content: {
+      concepts: [
+        "Cultura (sentido antropologico): todo modo de vida de um grupo — linguagem, costumes, crencas, valores, tecnicas. Nao existe povo 'sem cultura'.",
+        "Etnocentrismo: julgar outras culturas usando a sua propria como padrao superior. Ex.: considerar um povo 'atrasado' porque nao usa escrita.",
+        "Relativismo cultural: compreender cada cultura a partir de seus proprios valores, sem julgar como superior ou inferior. Nao e 'vale tudo' — e uma postura metodologica.",
+        "Diversidade cultural: a humanidade produz diferentes respostas para problemas semelhantes (alimentacao, moradia, religiao). Nenhuma resposta e 'a certa'.",
+      ],
+      examples: [
+        "Etnocentrismo: europeus chamavam africanos de 'primitivos' por terem organizacao social diferente.",
+        "Relativismo: entender que comer insetos e perfeitamente normal em varias culturas, sem nojo ou superioridade.",
+      ],
+      pasTips: [
+        "Armadilha classica: o item troca etnocentrismo por relativismo ou vice-versa. Leia com cuidado quem julga e quem compreende.",
+        "O PAS pode cobrar que relativismo cultural nao significa aceitar violacoes de direitos humanos — e uma postura de estudo, nao de aprovacao moral.",
+      ],
+    },
+  },
+  {
+    id: "marcadores-sociais", discipline: "sociologia", label: "Marcadores sociais da diferenca",
+    description: "Classe, raca, genero e religiao articulados na producao de desigualdades.",
+    content: {
+      concepts: [
+        "Marcadores sociais da diferenca sao caracteristicas (raca, genero, classe, religiao, sexualidade, deficiencia) que a sociedade usa para classificar e hierarquizar pessoas.",
+        "Interseccionalidade (Kimberle Crenshaw): as opressoes nao se somam, se cruzam. Uma mulher negra pobre enfrenta opressoes diferentes de uma mulher branca rica — nao e a 'soma' de racismo + machismo + pobreza.",
+        "Desigualdade nao e natural: e produzida historicamente. Raca, por exemplo, nao e um dado biologico, e uma construcao social com consequencias reais.",
+        "Classe social (Marx): posicao no sistema de producao (burguesia vs. proletariado). (Weber): alem da classe, status (prestigio) e partido (poder politico) tambem geram desigualdade.",
+      ],
+      examples: [
+        "No Brasil, a taxa de feminicidio de mulheres negras e muito maior que de brancas — interseccionalidade em acao.",
+        "Pessoas com mesmo diploma ganham salarios diferentes dependendo de raca e genero — marcadores sociais afetam oportunidades.",
+      ],
+      pasTips: [
+        "O PAS pode cobrar se desigualdade e 'natural' ou 'construida'. A resposta sociologica e sempre: construida historicamente.",
+        "Cuidado com a palavra 'apenas': 'desigualdade se explica apenas pela classe' e reducionismo — ha raca, genero etc.",
+      ],
+    },
+  },
+  {
+    id: "decolonialidade", discipline: "sociologia", label: "Decolonialidade",
+    description: "Colonialidade do poder e do saber; pluralidade epistemica.",
+    content: {
+      concepts: [
+        "Colonialidade e diferente de colonialismo. Colonialismo acabou politicamente, mas a colonialidade persiste: padrao europeu como 'universal', subalternizacao de saberes nao ocidentais.",
+        "Colonialidade do poder (Anibal Quijano): a ideia de raca foi inventada para justificar a dominacao colonial e permanece organizando hierarquias sociais.",
+        "Colonialidade do saber: tratar o conhecimento europeu como unico valido e desqualificar saberes indigenas, africanos, populares.",
+        "Pensamento decolonial propoe pluralidade epistemica: reconhecer que ha muitas formas validas de conhecer o mundo, nao apenas a ciencia ocidental.",
+      ],
+      examples: [
+        "Na escola: estudar so filosofos europeus e ignorar o pensamento ubuntu (africano) ou o buen vivir (andino) e colonialidade do saber.",
+        "Ailton Krenak critica a ideia de que todos devem viver no mesmo modelo de 'civilizacao' — isso e colonialidade.",
+      ],
+      pasTips: [
+        "O Cebraspe pode trocar colonialismo (dominacao politica historica) por colonialidade (padrao de poder que persiste). Sao conceitos diferentes.",
+        "Nao confundir decolonialidade com 'rejeitar a ciencia'. O pensamento decolonial nao nega a ciencia, mas diz que ela nao e a unica forma valida de conhecimento.",
+      ],
+    },
+  },
+  {
+    id: "bauman", discipline: "sociologia", label: "Bauman — redes sociais",
+    description: "As redes sociais sao uma armadilha: comunidade x rede, zona de conforto.",
+    content: {
+      concepts: [
+        "Zygmunt Bauman cunhou o conceito de modernidade liquida: relacoes, identidades e instituicoes perderam solidez e se tornaram fluidas e descartaveis.",
+        "Para Bauman, as redes sociais sao uteis e prazerosas, mas funcionam como armadilha: permitem adicionar e deletar contatos sem o desconforto do dialogo real.",
+        "Distincao central: comunidade vs. rede. Voce pertence a uma comunidade (nao escolhe sair facilmente); a rede pertence a voce (voce controla quem entra e sai).",
+        "Nas redes, criamos bolhas de conforto: so ouvimos quem concorda conosco. Isso enfraquece o debate e a tolerancia ao diferente.",
+      ],
+      examples: [
+        "Deletar alguem que discorda de voce em vez de debater — exemplo da 'armadilha' de Bauman.",
+        "Ter 2000 amigos no Instagram mas se sentir sozinho — relacoes liquidas sem profundidade.",
+      ],
+      pasTips: [
+        "O PAS cobra que Bauman nao diz que redes sao so ruins — sao uteis E armadilha, ao mesmo tempo.",
+        "Cuidado com conceito invertido: o item pode dizer que 'rede e comunidade sao a mesma coisa para Bauman'. Sao opostos.",
+      ],
+    },
+  },
+  {
+    id: "krenak", discipline: "sociologia", label: "Krenak — adiar o fim do mundo",
+    description: "Critica a humanidade separada da Terra e a homogeneizacao.",
+    content: {
+      concepts: [
+        "Ailton Krenak e lider indigena e pensador brasileiro. Em 'Ideias para adiar o fim do mundo', critica a separacao entre humanidade e natureza.",
+        "Para Krenak, o 'fim do mundo' ja aconteceu para muitos povos indigenas — com a colonizacao. Adiar o fim do mundo e resistir a homogeneizacao.",
+        "Ele critica o conceito de 'humanidade' que exclui quem nao vive no padrao ocidental, urbano, capitalista. Chama de 'clube da humanidade'.",
+        "Proposta: retomar a conexao com a Terra, valorizar diferentes modos de existir. 'Enquanto pudermos contar historias, o mundo nao acaba.'",
+      ],
+      examples: [
+        "Para muitos povos indigenas, o rio nao e um 'recurso hidrico' — e um ser vivo, um parente. Essa visao desafia a logica ocidental de exploracao.",
+        "O garimpo em terras Yanomami e um exemplo do 'fim do mundo' que Krenak denuncia.",
+      ],
+      pasTips: [
+        "O PAS cobra a diferenca entre o pensamento de Krenak (relacao com a Terra) e a visao utilitarista (natureza como recurso). Nao confundir.",
+        "Krenak nao e 'contra a tecnologia'. Sua critica e a um modelo unico de civilizacao que destroi outras formas de existir.",
+      ],
+    },
+  },
+  {
+    id: "lelia-gonzalez", discipline: "sociologia", label: "Lelia Gonzalez — amefricanidade",
+    description: "Amefrica Ladina, racismo por denegacao, pretugues.",
+    content: {
+      concepts: [
+        "Lelia Gonzalez (1935-1994) foi intelectual negra brasileira que criou o conceito de Amefrica Ladina: a America formada pela experiencia africana e indigena, nao so pela europeia.",
+        "Racismo por denegacao: o Brasil nega ser racista ('aqui nao tem racismo', 'somos uma democracia racial'), mas o racismo opera nas estruturas — e por isso mais dificil de combater.",
+        "Pretugues: a lingua portuguesa falada no Brasil carrega marcas das linguas africanas (axe, samba, batuque). Isso mostra que a cultura negra e constitutiva do Brasil, nao 'marginal'.",
+        "Lelia articula raca, genero e classe antes do conceito de interseccionalidade se popularizar. A mulher negra esta na base da piramide social.",
+      ],
+      examples: [
+        "'A empregada domestica nada mais e do que a mucama permitida' (Lelia) — a heranca escravista define papeis sociais ate hoje.",
+        "Pretugues: 'Framengo' (Flamengo), 'Fuluminense' (Fluminense) — a fala popular mostra a contribuicao linguistica africana.",
+      ],
+      pasTips: [
+        "O PAS cobra que amefricanidade nao e so identidade negra — inclui a experiencia indigena. E um conceito latino-americano amplo.",
+        "Cuidado: racismo por denegacao nao e 'racismo sem querer'. E a negacao estrutural da existencia do racismo.",
+      ],
+    },
+  },
+  {
+    id: "urbano-ii", discipline: "sociologia", label: "Urbano II — Discurso de Clermont",
+    description: "Convocacao da Primeira Cruzada e a construcao do outro inimigo.",
+    content: {
+      concepts: [
+        "Em 1095, o papa Urbano II discursou no Concilio de Clermont convocando os cristaos a recuperar a Terra Santa, dando inicio a Primeira Cruzada.",
+        "O discurso constroi o 'outro' como inimigo: os muculmanos sao apresentados como barbaros que profanam os lugares sagrados. Essa construcao justifica a violencia.",
+        "O conceito sociologico aqui e a construcao social do inimigo: transformar diferenca em ameaca para mobilizar um grupo.",
+        "Urbano II promete remissao dos pecados aos que forem combater — a religiao e usada como instrumento de poder politico.",
+      ],
+      examples: [
+        "Na atualidade: discursos politicos que constroem imigrantes como 'ameaca' seguem a mesma logica de Clermont.",
+        "Propaganda de guerra sempre desumaniza o inimigo para tornar a violencia aceitavel.",
+      ],
+      pasTips: [
+        "O PAS usa esse texto para cobrar etnocentrismo (julgar o muculmano pelo padrao cristao) e construcao do outro.",
+        "Nao confundir: Urbano II nao era um rei, era o papa. A convocacao e religiosa com consequencias politicas.",
+      ],
+    },
+  },
+  {
+    id: "trabalho-sociedade", discipline: "sociologia", label: "Trabalho e sociedade",
+    description: "Divisao social do trabalho, alienacao, precarizacao e mundo do trabalho contemporaneo.",
+    content: {
+      concepts: [
+        "Divisao social do trabalho (Durkheim): nas sociedades modernas, cada pessoa se especializa numa funcao. Isso gera solidariedade organica (interdependencia).",
+        "Alienacao (Marx): no capitalismo, o trabalhador nao controla o que produz, como produz, nem o produto final. Ele se torna 'estranho' ao proprio trabalho.",
+        "Precarizacao: trabalho sem carteira assinada, sem direitos, sem estabilidade. No Brasil, afeta especialmente jovens, negros e mulheres.",
+        "Uberizacao: plataformas digitais (Uber, iFood) criam trabalhadores 'autonomos' que na pratica dependem da plataforma e nao tem protecao trabalhista.",
+      ],
+      examples: [
+        "Um operario que aperta parafusos o dia inteiro sem saber para que serve a peca — alienacao marxista.",
+        "Entregador de app que trabalha 12 horas por dia sem ferias, FGTS ou seguro — precarizacao contemporanea.",
+      ],
+      pasTips: [
+        "Nao confundir Durkheim (divisao do trabalho gera coesao social) com Marx (divisao do trabalho gera alienacao e exploracao). O PAS cobra essa diferenca.",
+        "Cuidado: 'alienacao' em Marx nao e sinonimo de 'distracaoo'. E um conceito tecnico sobre a relacao do trabalhador com o produto.",
+      ],
+    },
+  },
+  {
+    id: "instituicoes-sociais", discipline: "sociologia", label: "Instituicoes sociais",
+    description: "Familia, escola, Estado, religiao; socializacao e controle social.",
+    content: {
+      concepts: [
+        "Instituicoes sociais sao padroes organizados de comportamento que atendem a necessidades coletivas: familia, escola, Estado, religiao, economia.",
+        "Socializacao e o processo pelo qual aprendemos as normas e valores da sociedade. Primaria (familia) e secundaria (escola, trabalho, midia).",
+        "Controle social: mecanismos que a sociedade usa para manter a ordem. Formal (leis, policia) e informal (moral, costumes, pressao do grupo).",
+        "As instituicoes nao sao naturais — sao construcoes historicas. A familia, por exemplo, tem formatos muito diferentes em epocas e culturas distintas.",
+      ],
+      examples: [
+        "A escola ensina conteudo, mas tambem disciplina, pontualidade e obediencia — funcao de socializacao e controle.",
+        "O casamento homoafetivo mostra que a instituicao 'familia' se transforma com o tempo.",
+      ],
+      pasTips: [
+        "O PAS pode dizer que instituicoes sao 'naturais e imutaveis' — isso e ERRADO. Sao historicas e mudam.",
+        "Nao confundir socializacao (aprender normas) com sociabilidade (capacidade de conviver).",
+      ],
+    },
+  },
+
+  // ======================== LITERATURA ========================
+  {
+    id: "generos-literarios", discipline: "literatura", label: "Generos literarios",
+    description: "Epico/narrativo, lirico e dramatico: caracteristicas e exemplos.",
+    content: {
+      concepts: [
+        "Genero epico/narrativo: conta uma historia com narrador, personagens, tempo e espaco. Inclui romance, conto, cronica, novela, epopeia.",
+        "Genero lirico: expressa emocoes e sentimentos de um eu lirico (nao confundir com o autor). Inclui poema, soneto, ode, elegia.",
+        "Genero dramatico: escrito para ser encenado (teatro). Inclui tragedia, comedia, farsa, auto. Nao tem narrador — a historia acontece por dialogos e acoes.",
+        "Os generos podem se misturar: um poema narrativo (epopeia) tem elementos epicos e liricos. Uma cronica pode ter tom lirico.",
+      ],
+      examples: [
+        "Epico: Epopeia de Gilgamesh, Os Lusiadas. Lirico: sonetos de Camoes. Dramatico: Medeia (Euripides), A Pena e a Lei (Suassuna).",
+        "Eu lirico ≠ autor: o 'eu' que fala no poema pode ser uma mulher mesmo que o poeta seja homem (cantigas de amigo).",
+      ],
+      pasTips: [
+        "Armadilha classica: confundir eu lirico com autor. 'O poeta expressa sua dor' — errado, quem expressa e o eu lirico.",
+        "O PAS pode perguntar o genero de obras do programa. Saiba classificar cada uma.",
+      ],
+    },
+  },
+  {
+    id: "figuras-linguagem", discipline: "literatura", label: "Figuras de linguagem",
+    description: "Metafora, metonimia, antitese, ironia, hiperbole e outras.",
+    content: {
+      concepts: [
+        "Metafora: comparacao implicita (sem 'como'). 'A vida e um palco.' Metonimia: troca de um termo por outro relacionado. 'Li Machado' (= li a obra de Machado).",
+        "Antitese: oposicao de ideias. 'Amor e odio.' Paradoxo: contradicao aparente. 'Estou cheio de me sentir vazio.'",
+        "Ironia: dizer o contrario do que se quer comunicar. 'Que bonito, chegar atrasado de novo!' Hiperbole: exagero. 'Chorei rios de lagrimas.'",
+        "Personificacao (prosopopeia): atribuir caracteristicas humanas a seres nao humanos. 'O vento sussurrava.' Eufemismo: suavizar. 'Ele partiu' (= morreu).",
+      ],
+      examples: [
+        "Gregorio de Matos usa antitese o tempo todo (barroco): 'Nasce o Sol, e nao dura mais que um dia / Depois da Luz se segue a noite escura.'",
+        "Metonimia no cotidiano: 'Vou tomar uma Brahma' (a marca pelo produto).",
+      ],
+      pasTips: [
+        "O PAS cobra identificacao E nomeacao de figuras. Treine distinguir metafora de comparacao (comparacao usa 'como', 'tal qual').",
+        "Antitese (oposicao real) vs. paradoxo (contradicao aparente) — o Cebraspe troca esses nomes.",
+      ],
+    },
+  },
+  {
+    id: "poesia-pas", discipline: "literatura", label: "Poesia no PAS",
+    description: "Verso, estrofe, rima, ritmo, eu lirico e obras poeticas do programa.",
+    content: {
+      concepts: [
+        "Verso: cada linha do poema. Estrofe: agrupamento de versos. Rima: semelhanca sonora no final (ou no meio) dos versos.",
+        "Ritmo: a musicalidade do poema, criada pela alternancia de silabas tonicas e atonas. Metrica: contagem de silabas poeticas (ex.: decassilabo = 10 silabas).",
+        "Eu lirico: a voz que fala no poema. Nao e o autor — e uma persona criada para aquele texto.",
+        "Soneto: 2 quartetos + 2 tercetos = 14 versos. Forma classica usada por Camoes e Gregorio de Matos.",
+      ],
+      examples: [
+        "Camoes ('Mudam-se os tempos, mudam-se as vontades'): soneto com rimas ABBA ABBA CDC DCD, decassilabos.",
+        "Cantigas de amigo: a voz e feminina (eu lirico mulher), mas o autor e homem (trovador).",
+      ],
+      pasTips: [
+        "O PAS pode pedir para identificar o esquema de rimas ou contar silabas poeticas. Lembre: a contagem vai ate a ultima silaba tonica.",
+        "Cuidado: eu lirico nao e 'o sentimento do autor'. E a voz construida no texto.",
+      ],
+    },
+  },
+  {
+    id: "narrativa-pas", discipline: "literatura", label: "Narrativa no PAS",
+    description: "Narrador, personagem, tempo, espaco e obras narrativas do programa.",
+    content: {
+      concepts: [
+        "Narrador em 1a pessoa (narrador-personagem): participa da historia. Narrador em 3a pessoa: pode ser onisciente (sabe tudo) ou observador (so descreve o que ve).",
+        "Personagem plana: tem caracteristicas fixas, previsivel. Personagem redonda: complexa, evolui ao longo da narrativa.",
+        "Tempo cronologico: linear, segue o relogio. Tempo psicologico: subjetivo, flashbacks, fluxo de consciencia.",
+        "Foco narrativo: de quem e o ponto de vista? Quem conta a historia e como isso influencia o que sabemos?",
+      ],
+      examples: [
+        "Carta de Caminha: narrador em 1a pessoa (Pero Vaz), relato de viagem — o ponto de vista e portugues, nao indigena.",
+        "Epopeia de Gilgamesh: narrador em 3a pessoa, narrativa epica com heroi que busca a imortalidade.",
+      ],
+      pasTips: [
+        "O PAS cobra a diferenca entre narrador e autor. Pero Vaz e narrador E autor; Platao e autor, Socrates e personagem.",
+        "Cuidado ao identificar o tipo de narrador. Se ele diz 'eu fiz', e 1a pessoa. Se diz 'ele fez', e 3a pessoa.",
+      ],
+    },
+  },
+  {
+    id: "trovadorismo", discipline: "literatura", label: "Trovadorismo",
+    description: "Cantigas de amigo, amor e escarnio; caracteristicas do periodo medieval portugues.",
+    content: {
+      concepts: [
+        "Trovadorismo (sec. XII-XIV): primeira escola literaria em lingua portuguesa. Poesia oral acompanhada de musica.",
+        "Cantiga de amor: eu lirico masculino sofre por uma dama inacessivel (coita de amor). Influencia provencal, amor cortes.",
+        "Cantiga de amigo: eu lirico feminino lamenta a ausencia do amado. Ambientacao rural, popular, repetitiva (paralelismo).",
+        "Cantiga de escarnio: critica indireta, com ironia e ambiguidade. Cantiga de maldizer: critica direta e explicita, nomeia o alvo.",
+      ],
+      examples: [
+        "Cantiga de amigo: 'Ondas do mar de Vigo / se vistes meu amigo?' (Martin Codax) — eu lirico feminino.",
+        "Cantiga de amor: o trovador sofre porque a 'senhor' (dama) nao o corresponde — amor impossivel.",
+      ],
+      pasTips: [
+        "Armadilha classica: dizer que cantiga de amigo foi escrita por mulher. O autor e homem (trovador), mas o eu lirico e feminino.",
+        "Nao confundir cantiga de escarnio (indireta) com maldizer (direta). O PAS cobra essa diferenca.",
+      ],
+    },
+  },
+  {
+    id: "barroco-arcadismo", discipline: "literatura", label: "Barroco e Arcadismo",
+    description: "Gregorio de Matos, Pe. Vieira, Claudio Manuel da Costa; antitese barroca vs. simplicidade arcade.",
+    content: {
+      concepts: [
+        "Barroco (sec. XVII): conflito entre fe e razao, carne e espirito. Linguagem rebuscada, antiteses, paradoxos. No Brasil: Gregorio de Matos e Pe. Antonio Vieira.",
+        "Gregorio de Matos: poesia sacra (conflito com Deus), satirica (critica a Bahia corrupta) e lirica (amor e erotismo). 'Boca do Inferno'.",
+        "Pe. Vieira: Sermao do Bom Ladrao — denuncia que os grandes ladroes sao os poderosos, nao os pequenos.",
+        "Arcadismo (sec. XVIII): reacao ao barroco. Volta a simplicidade, a natureza (locus amoenus), pseudonimos pastorais. Claudio Manuel da Costa, Tomas Antonio Gonzaga.",
+      ],
+      examples: [
+        "Barroco: 'Nasce o Sol, e nao dura mais que um dia / Depois da Luz se segue a noite escura' — antitese sol/noite.",
+        "Arcadismo: poetas usam pseudonimos de pastores (Dirceu, Marilia) e descrevem paisagens bucolicas idealizadas.",
+      ],
+      pasTips: [
+        "O PAS cobra a oposicao barroco (conflito, excesso) vs. arcadismo (equilibrio, simplicidade). Nao confundir.",
+        "Cuidado: Vieira e orador/prosador, nao poeta. Gregorio e poeta. O Cebraspe pode trocar.",
+      ],
+    },
+  },
+
+  // ======================== CONCEITOS DE TEXTO ========================
+  {
+    id: "interpretacao", discipline: "conceitos-de-texto", label: "Interpretacao textual",
+    description: "Compreensao, inferencia, ideia principal e informacoes explicitas/implicitas.",
+    content: {
+      concepts: [
+        "Compreensao: entender o que o texto diz explicitamente (esta escrito). Interpretacao: ir alem, fazer inferencias (o que o texto sugere).",
+        "Ideia principal (tese): a afirmacao central do texto. Os argumentos sustentam essa ideia. Os exemplos ilustram os argumentos.",
+        "Informacao explicita: esta escrita no texto. Implicita: precisa ser deduzida. Pressupostos: informacoes que o texto da como certas.",
+        "Inferencia: conclusao logica a partir de pistas do texto. Nao e 'achismo' — tem base textual.",
+      ],
+      examples: [
+        "'Pedro parou de fumar.' Explicito: Pedro nao fuma mais. Implicito (pressuposto): Pedro fumava antes.",
+        "Se um texto diz 'o desmatamento aumentou 20%', podemos inferir que a situacao ambiental piorou.",
+      ],
+      pasTips: [
+        "O Cebraspe adora distinguir 'o texto afirma' (explicito) de 'infere-se do texto' (implicito). Leia o comando da questao com atencao.",
+        "Cuidado com extrapolacao: ir alem do que o texto permite inferir. Se nao esta no texto nem pode ser deduzido dele, e extrapolacao.",
+      ],
+    },
+  },
+  {
+    id: "coesao-coerencia", discipline: "conceitos-de-texto", label: "Coesao e coerencia",
+    description: "Conectivos, referenciacao, progressao tematica e sentido global.",
+    content: {
+      concepts: [
+        "Coesao: ligacao entre as partes do texto por mecanismos linguisticos. Coerencia: sentido global do texto — as ideias fazem sentido juntas.",
+        "Coesao referencial: usar pronomes, sinonimos ou expressoes para retomar algo ja dito. 'Maria chegou. Ela trouxe flores.' ('Ela' retoma 'Maria'.)",
+        "Coesao sequencial: conectivos que ligam ideias. Adicao (e, alem disso), oposicao (mas, porem), causa (porque, pois), conclusao (portanto, logo).",
+        "Progressao tematica: o texto deve avancar, nao ficar repetindo. Cada paragrafo acrescenta informacao nova.",
+      ],
+      examples: [
+        "Texto coeso mas incoerente: 'O gato e um mamifero. Portanto, a chuva caiu.' — conectivos corretos, mas sem sentido.",
+        "Trocar 'mas' por 'portanto' muda o sentido: 'Estudou, mas nao passou' vs. 'Estudou, portanto nao passou.'",
+      ],
+      pasTips: [
+        "O PAS adora pedir para trocar conectivos e perguntar se o sentido se mantém. Treine substituicao de conjuncoes.",
+        "Cuidado: coesao e coerencia sao coisas diferentes. Um texto pode ter coesao sem coerencia (e vice-versa).",
+      ],
+    },
+  },
+  {
+    id: "tipologia-textual", discipline: "conceitos-de-texto", label: "Tipologia textual",
+    description: "Narracao, descricao, dissertacao, injuncao e exposicao.",
+    content: {
+      concepts: [
+        "Narracao: conta uma historia (fatos em sequencia temporal). Descricao: caracteriza seres, objetos ou ambientes (atemporal).",
+        "Dissertacao-argumentativa: defende uma tese com argumentos. Dissertacao-expositiva: apresenta informacoes sem tomar posicao.",
+        "Injuncao: instrui, orienta uma acao. Receitas, manuais, leis. Usa verbos no imperativo ou infinitivo.",
+        "Um texto pode misturar tipos: uma cronica pode narrar, descrever e argumentar no mesmo texto.",
+      ],
+      examples: [
+        "Injuncao: 'Bata as claras em neve. Acrescente o acucar.' Narracao: 'Ontem fui ao mercado.' Argumentacao: 'O desmatamento deve ser combatido porque...'",
+        "Editorial de jornal: dissertacao-argumentativa. Verbete de enciclopedia: dissertacao-expositiva.",
+      ],
+      pasTips: [
+        "O PAS pode pedir para identificar o tipo textual predominante. 'Predominante' e a palavra-chave — o texto pode ter mais de um tipo.",
+        "Nao confundir tipo textual (narracao, descricao...) com genero textual (cronica, reportagem, receita...). Genero e a 'forma social' do texto.",
+      ],
+    },
+  },
+  {
+    id: "intertextualidade", discipline: "conceitos-de-texto", label: "Intertextualidade",
+    description: "Parodia, parafrase, citacao, alusao e dialogo entre textos.",
+    content: {
+      concepts: [
+        "Intertextualidade: relacao entre textos. Todo texto dialoga com outros — nenhum texto nasce do nada.",
+        "Citacao: transcricao literal de trecho de outro texto, com aspas e referencia. Alusao: referencia indireta, sem transcrever.",
+        "Parafrase: reescrita que mantem o sentido original com outras palavras. Parodia: reescrita que subverte o sentido original, geralmente com humor ou critica.",
+        "Pastiche: imitacao do estilo de outro autor sem intencao critica. Epígrafe: citacao no inicio de um texto que antecipa o tema.",
+      ],
+      examples: [
+        "Parodia: 'Minha terra tem palmeiras onde canta o sabia / Os passaros daqui nao cantam como os de la' vs. versao parodica: 'Minha terra tem palmares / onde gorjeia o mar'.",
+        "Alusao: dizer 'foi um presente de grego' (alude ao cavalo de Troia sem contar a historia).",
+      ],
+      pasTips: [
+        "O PAS cobra a diferenca entre parodia (muda o sentido) e parafrase (mantem o sentido). Nao confundir.",
+        "Cuidado: intertextualidade nao e plagio. Plagio e copia sem credito; intertextualidade e dialogo declarado ou reconhecivel.",
+      ],
+    },
+  },
+  {
+    id: "generos-textuais", discipline: "conceitos-de-texto", label: "Generos textuais",
+    description: "Artigo, reportagem, entrevista, editorial, HQ, infografico; suporte e finalidade.",
+    content: {
+      concepts: [
+        "Genero textual e a forma concreta que um texto assume na sociedade, definida por funcao, estrutura e estilo. Ex.: carta, e-mail, tweet, reportagem, receita.",
+        "Suporte e onde o texto circula: jornal, revista, site, outdoor, livro. O mesmo genero pode aparecer em suportes diferentes.",
+        "Funcao comunicativa: informar (noticia), persuadir (editorial, propaganda), instruir (manual), entreter (piada, HQ).",
+        "Generos se transformam com a tecnologia: carta → e-mail → mensagem de WhatsApp. Memes sao generos textuais contemporaneos.",
+      ],
+      examples: [
+        "Reportagem: texto jornalistico aprofundado, com entrevistas e dados. Editorial: opiniao do jornal (nao assinado).",
+        "HQ: linguagem verbal + visual; baloes, onomatopeias, quadros. Infografico: informacao visual + texto resumido.",
+      ],
+      pasTips: [
+        "Nao confundir genero textual (cronica, editorial) com tipo textual (narracao, argumentacao). O PAS cobra essa distincao.",
+        "O Cebraspe pode pedir a finalidade do genero. Leia: 'o texto tem como objetivo...' e identifique se e informar, persuadir, instruir etc.",
+      ],
+    },
+  },
+
+  // ======================== ARTES ========================
+  {
+    id: "arte-brasileira", discipline: "artes", label: "Arte brasileira",
+    description: "Do rupestre ao contemporaneo: arte indigena, barroco, modernismo.",
+    content: {
+      concepts: [
+        "Arte rupestre: pinturas e gravuras em rocha feitas por povos pre-historicos. No Brasil, destaque para Serra da Capivara (Piaui).",
+        "Arte colonial/barroca: igrejas decoradas com ouro, talha e pintura. Aleijadinho (esculturas em Congonhas) e Mestre Ataide (pintura de teto).",
+        "Modernismo (1922): Semana de Arte Moderna em Sao Paulo. Anita Malfatti, Tarsila do Amaral, Di Cavalcanti. Rompimento com a arte academica europeia.",
+        "Arte contemporanea brasileira: Lygia Clark (arte participativa), Helio Oiticica (Parangoles), Adriana Varejao, Vik Muniz.",
+      ],
+      examples: [
+        "Tarsila do Amaral — Abaporu: figura com pes e maos enormes, valorizando o trabalhador brasileiro. Icone do movimento antropofagico.",
+        "Aleijadinho — Os Profetas de Congonhas: esculturas em pedra-sabao que expressam o barroco mineiro.",
+      ],
+      pasTips: [
+        "O PAS cobra contexto historico das obras. Saiba situar: arte rupestre (pre-historia), barroco (sec. XVII-XVIII), modernismo (sec. XX).",
+        "Nao confundir arte indigena (producao viva, contemporanea) com arte rupestre (registro pre-historico). Sao coisas diferentes.",
+      ],
+    },
+  },
+  {
+    id: "musica-pas", discipline: "artes", label: "Musica no PAS",
+    description: "Villa-Lobos, MPB, tropicalia e diversidade musical brasileira.",
+    content: {
+      concepts: [
+        "Villa-Lobos: maior compositor erudito brasileiro. Bachianas Brasileiras fundem Bach com musica popular. O Canto dos Escravos usa melodias de origem africana.",
+        "MPB: Movimento que mesclou bossa nova, samba, folk e poesia. Chico Buarque, Caetano Veloso, Gilberto Gil, Milton Nascimento.",
+        "Tropicalia (1967-68): mistura de MPB com rock, pop e vanguarda. Alegoria, ironia, guitarra eletrica. Os Mutantes, Tom Ze.",
+        "Musica de protesto: durante a ditadura militar, musicas com duplo sentido para burlar a censura.",
+      ],
+      examples: [
+        "Saga da Amazonia (Vital Farias): musica de protesto sobre a destruicao da floresta. Obra do PAS.",
+        "Tropicalia: 'Alegria, Alegria' (Caetano) mistura rock com critica social — 'sem lenco, sem documento'.",
+      ],
+      pasTips: [
+        "O PAS cobra as obras musicais do programa. Ouca as musicas e leia as letras — nao basta saber o nome.",
+        "Cuidado: Tropicalia nao e MPB tradicional. A Tropicalia incorpora elementos internacionais, o que gerou polemica.",
+      ],
+    },
+  },
+  {
+    id: "artes-cenicas", discipline: "artes", label: "Artes cenicas",
+    description: "Teatro brasileiro, Auto da Compadecida, dramatizacao e performance.",
+    content: {
+      concepts: [
+        "Teatro e arte performatica: texto dramatico (escrito) + encenacao (ao vivo). Tragedia (conflito e desfecho fatal) vs. comedia (humor e desfecho feliz).",
+        "Auto: genero teatral medieval/popular com tematica religiosa ou moralizante. No Brasil, Ariano Suassuna renova o auto com elementos nordestinos.",
+        "A Pena e a Lei (Suassuna): auto em 3 atos inspirado no teatro popular do Nordeste. Mistura sagrado e profano, comedia e critica social.",
+        "Teatro de Arena e Teatro Oficina: renovaram o teatro brasileiro nos anos 1960, com Boal (Teatro do Oprimido) e Ze Celso.",
+      ],
+      examples: [
+        "Na Pena e a Lei, personagens como Chico e Cabo Rosinha encarnam tipos populares nordestinos — heroi esperto vs. autoridade corrupta.",
+        "Teatro do Oprimido (Boal): o publico participa da peca e pode mudar o rumo da historia — teatro como instrumento de transformacao social.",
+      ],
+      pasTips: [
+        "O PAS cobra A Pena e a Lei. Saiba que e um auto (genero) e identifique seus elementos: humor, religiosidade, critica social.",
+        "Nao confundir tragedia grega (destino, hybris) com drama moderno (conflito psicologico).",
+      ],
+    },
+  },
+  {
+    id: "patrimonio-cultural", discipline: "artes", label: "Patrimonio cultural",
+    description: "Patrimonio material e imaterial, IPHAN, tombamento e preservacao.",
+    content: {
+      concepts: [
+        "Patrimonio cultural material: bens fisicos — edificios, monumentos, sitios arqueologicos, obras de arte. Protegidos por tombamento.",
+        "Patrimonio cultural imaterial: praticas, saberes, celebracoes, formas de expressao. Ex.: samba de roda, capoeira, modo de fazer queijo artesanal.",
+        "IPHAN (Instituto do Patrimonio Historico e Artistico Nacional): orgao federal responsavel por identificar, documentar e proteger o patrimonio brasileiro.",
+        "Tombamento nao congela o bem — permite uso, mas proibe descaracterizacao. O proprietario mantem a posse.",
+      ],
+      examples: [
+        "Patrimonio material: Ouro Preto (MG), Serra da Capivara (PI), Coliseu (Roma). Patrimonio imaterial: frevo, roda de capoeira, arte Kusiwa dos Wajapi.",
+        "O Manto Tupinamba e um objeto de patrimonio indigena em disputa — questoes de restituicao cultural.",
+      ],
+      pasTips: [
+        "O PAS cobra a diferenca entre material (tangivel) e imaterial (intangivel). Nao confundir.",
+        "Tombamento nao e 'tomar posse do governo'. O bem continua do proprietario — ele so nao pode demolir ou descaracterizar.",
+      ],
+    },
+  },
+  {
+    id: "arte-antiga", discipline: "artes", label: "Arte antiga e medieval",
+    description: "Arte rupestre, arte egipcia, arte greco-romana, arte bizantina e romanica.",
+    content: {
+      concepts: [
+        "Arte rupestre: expressao artistica mais antiga da humanidade. Pinturas em cavernas com cenas de caca, rituais e animais.",
+        "Arte egipcia: hieratismo (figuras rigidas), lei da frontalidade (rosto de perfil, corpo de frente). Arte a servico da religiao e da eternidade.",
+        "Arte grega: busca da beleza ideal, proporcao e harmonia. Escultura naturalista (corpo humano idealizado). Teatro: tragedia e comedia.",
+        "Arte medieval: romanico (igrejas com arcos robustos e pouca luz) e gotico (catedrais altas, vitrais coloridos, arcos ogivais). Arte a servico da fe crista.",
+      ],
+      examples: [
+        "Partenon (Atenas): templo grego com proporcoes matematicas perfeitas. Catedral de Notre-Dame: gotico, vitrais que 'ensinam' a Biblia aos analfabetos.",
+        "Serra da Capivara (Brasil): mais de 30.000 pinturas rupestres com ate 25.000 anos.",
+      ],
+      pasTips: [
+        "O PAS pode cobrar a funcao social da arte em cada periodo. Arte egipcia = eternidade/religiao; grega = beleza/razao; medieval = fe/educacao.",
+        "Nao confundir romanico (robusto, escuro, sec. XI-XII) com gotico (alto, luminoso, sec. XII-XV).",
+      ],
+    },
+  },
+  {
+    id: "arte-africana-indigena", discipline: "artes", label: "Arte africana e indigena",
+    description: "Manto tupinamba, arte plumaria, mascaras africanas, grafismo indigena.",
+    content: {
+      concepts: [
+        "Arte africana: mascaras rituais, esculturas em madeira, arte textil (kente), arte em bronze (Benin). Funcao ritual, religiosa e social — nao apenas 'decorativa'.",
+        "Arte indigena brasileira: arte plumaria (cocares, mantos), pintura corporal (grafismos com significado social), ceramica marajoara, cestaria.",
+        "Manto Tupinamba: capa cerimonial feita de penas de ibis vermelha. Simbolo de poder. Poucos exemplares sobreviveram em museus europeus.",
+        "Arte Kusiwa dos Wajapi: padroes geometricos pintados no corpo que representam relacoes com a natureza e o cosmos. Patrimonio imaterial da humanidade (UNESCO).",
+      ],
+      examples: [
+        "Mascaras africanas inspiraram Picasso e o cubismo — dialogo intercultural, nao copia.",
+        "Grafismo indigena nao e 'enfeite': cada padrao tem significado (guerra, luto, festa, posicao social).",
+      ],
+      pasTips: [
+        "O PAS cobra que arte africana e indigena nao sao 'artesanato primitivo'. Sao sistemas esteticos complexos com funcoes sociais.",
+        "Cuidado com etnocentrismo nas questoes: tratar arte nao ocidental como inferior e uma armadilha que a banca explora.",
+      ],
+    },
+  },
+
+  // ======================== GEOGRAFIA ========================
+  {
+    id: "cartografia", discipline: "geografia", label: "Cartografia",
+    description: "Escalas, projecoes, coordenadas e representacao espacial.",
+    content: {
+      concepts: [
+        "Escala: relacao entre a distancia no mapa e a distancia real. Escala grande (1:10.000) = mais detalhes, area menor. Escala pequena (1:1.000.000) = menos detalhes, area maior.",
+        "Projecao cartografica: forma de representar a Terra (esferica) numa superficie plana. Toda projecao gera distorcoes. Mercator (preserva formas, distorce areas), Peters (preserva areas, distorce formas).",
+        "Coordenadas geograficas: latitude (norte/sul, 0° a 90°) e longitude (leste/oeste, 0° a 180°). O cruzamento localiza qualquer ponto na Terra.",
+        "Curvas de nivel: linhas que conectam pontos de mesma altitude. Quanto mais juntas, mais ingreme o terreno.",
+      ],
+      examples: [
+        "Na projecao de Mercator, a Groelandia parece do tamanho da Africa, mas a Africa e 14 vezes maior — distorcao de area.",
+        "GPS usa coordenadas geograficas para localizar sua posicao exata no planeta.",
+      ],
+      pasTips: [
+        "O PAS cobra a diferenca entre escala grande e pequena. MACETE: numero grande no denominador = escala pequena. Parece ao contrario, mas e assim.",
+        "Cuidado com a armadilha: 'projecao de Mercator e neutra'. Nenhuma projecao e neutra — toda representacao envolve escolhas e distorcoes.",
+      ],
+    },
+  },
+  {
+    id: "biomas-cerrado", discipline: "geografia", label: "Biomas e Cerrado",
+    description: "Biomas brasileiros com enfase no Cerrado: vegetacao, clima, ameacas.",
+    content: {
+      concepts: [
+        "Bioma: conjunto de ecossistemas com vegetacao, clima e fauna semelhantes. Brasil tem 6 biomas: Amazonia, Cerrado, Mata Atlantica, Caatinga, Pampa, Pantanal.",
+        "Cerrado: segundo maior bioma brasileiro. Vegetacao de arvores tortuosas com cascas grossas, raizes profundas (adaptacao ao fogo e a seca). Solo acido.",
+        "Berco das aguas: o Cerrado abriga nascentes de grandes bacias (Amazonas, Tocantins, Sao Francisco, Parana). Desmata-lo afeta o abastecimento de agua do pais.",
+        "Ameacas: o Cerrado e o bioma mais desmatado para agropecuaria (soja e gado). Ja perdeu mais de 50% da cobertura original. E o 'patinho feio' da conservacao — menos protegido que a Amazonia.",
+      ],
+      examples: [
+        "O Cerrado tem mais de 12.000 especies de plantas, muitas encontradas so nele (endemicas). Pequi, buriti e baru sao frutos tipicos.",
+        "Brasilia esta no Cerrado. A expansao urbana e a capital federal impactam o bioma diretamente.",
+      ],
+      pasTips: [
+        "O PAS cobra a importancia hidrica do Cerrado. Se o item diz 'o Cerrado nao tem importancia para os recursos hidricos do Brasil', esta ERRADO.",
+        "Cuidado: Cerrado nao e 'mato ralo sem importancia'. E hotspot de biodiversidade — um dos biomas mais ricos e ameacados do planeta.",
+      ],
+    },
+  },
+  {
+    id: "urbanizacao", discipline: "geografia", label: "Urbanizacao",
+    description: "Processo de urbanizacao brasileira, metropoles e problemas urbanos.",
+    content: {
+      concepts: [
+        "Urbanizacao brasileira: rapida e desigual. Entre 1950 e 2000, o Brasil passou de majoritariamente rural para 80%+ urbano. Resultado: exodo rural, crescimento desordenado.",
+        "Metropolizacao: formacao de grandes aglomeracoes urbanas (regioes metropolitanas). Sao Paulo, Rio de Janeiro, Brasilia.",
+        "Problemas urbanos: favelizacao, falta de saneamento, mobilidade precaria, violencia, desigualdade espacial (centro rico vs. periferia pobre).",
+        "Segregacao socioespacial: a divisao da cidade reflete as desigualdades sociais. Quem pode pagar mora em areas com infraestrutura; quem nao pode, na periferia.",
+      ],
+      examples: [
+        "O exodo rural brasileiro foi impulsionado pela mecanizacao do campo (menos empregos rurais) e pela industrializacao das cidades.",
+        "Favelas nas encostas do Rio de Janeiro: ocupacao em areas de risco por falta de moradia acessivel.",
+      ],
+      pasTips: [
+        "O PAS pode cobrar que urbanizacao brasileira nao foi planejada como a europeia. Foi rapida, desigual e gerou problemas especificos.",
+        "Cuidado: 'urbanizacao e sinonimo de progresso' e uma visao simplificada. Urbanizacao desordenada gera mais problemas do que resolve.",
+      ],
+    },
+  },
+  {
+    id: "questao-ambiental", discipline: "geografia", label: "Questao ambiental",
+    description: "Desmatamento, recursos hidricos, mudancas climaticas e sustentabilidade.",
+    content: {
+      concepts: [
+        "Desmatamento: retirada da cobertura vegetal para agropecuaria, mineracao, urbanizacao. No Brasil, afeta Amazonia e Cerrado principalmente.",
+        "Mudancas climaticas: aquecimento global causado por emissoes de gases de efeito estufa (CO2, metano). Consequencias: secas, enchentes, perda de biodiversidade.",
+        "Desenvolvimento sustentavel: atender as necessidades do presente sem comprometer as geracoes futuras. Concilia economia, sociedade e meio ambiente.",
+        "Conflitos ambientais: povos tradicionais (indigenas, quilombolas, ribeirinhos) vs. grandes projetos (barragens, mineradoras, agronegocio).",
+      ],
+      examples: [
+        "Garimpo em terras Yanomami: contaminacao por mercurio, destruicao da floresta, violencia contra indigenas.",
+        "Transposicao do Rio Sao Francisco: projeto para levar agua ao Nordeste semiarido — gera debate entre necessidade social e impacto ambiental.",
+      ],
+      pasTips: [
+        "O PAS cobra a relacao entre desmatamento e mudancas climaticas. Florestas sao sumidouros de carbono: desmatar libera CO2.",
+        "Cuidado com a armadilha: 'desenvolvimento economico e incompativel com preservacao ambiental'. O conceito de sustentabilidade propoe conciliar os dois.",
+      ],
+    },
+  },
+  {
+    id: "populacao", discipline: "geografia", label: "Populacao",
+    description: "Crescimento demografico, piramide etaria, migracoes e transicao demografica no Brasil.",
+    content: {
+      concepts: [
+        "Transicao demografica: passagem de altas taxas de natalidade e mortalidade para taxas baixas. O Brasil esta em estagio avancado — populacao envelhecendo.",
+        "Piramide etaria: grafico que mostra a distribuicao da populacao por idade e sexo. Base larga = populacao jovem. Topo largo = populacao envelhecida.",
+        "Migracoes internas brasileiras: Nordeste → Sudeste (sec. XX), exodo rural, migracao de retorno. Fatores: seca, busca de emprego, oportunidades.",
+        "Dividendo demografico: periodo em que ha mais pessoas em idade de trabalhar do que dependentes (criancas e idosos). O Brasil esta nessa janela agora.",
+      ],
+      examples: [
+        "A piramide etaria brasileira de 1960 tinha base larga (muitas criancas). A de 2020 esta mais 'retangular' (menos criancas, mais adultos e idosos).",
+        "Nordestinos migraram para Sao Paulo nas decadas de 1950-70 para trabalhar na industria — maior fluxo migratorio da historia do Brasil.",
+      ],
+      pasTips: [
+        "O PAS cobra leitura de piramide etaria. Treine interpretar: base estreitando = queda da natalidade. Topo alargando = aumento da expectativa de vida.",
+        "Cuidado: 'o Brasil e um pais jovem' ja nao e tao verdade. A populacao esta envelhecendo rapido.",
+      ],
+    },
+  },
+  {
+    id: "recursos-hidricos", discipline: "geografia", label: "Recursos hidricos",
+    description: "Bacias hidrograficas brasileiras, crise hidrica, Sao Francisco e transposicao.",
+    content: {
+      concepts: [
+        "O Brasil tem 12% da agua doce do planeta, mas distribuida desigualmente: 70% na Amazonia (onde vivem 7% dos brasileiros).",
+        "Principais bacias: Amazonica (maior do mundo), Tocantins-Araguaia, Sao Francisco ('rio da integracao nacional'), Parana (Itaipu).",
+        "Crise hidrica: nao e falta de agua absoluta, e ma distribuicao, poluicao e desperdicio. Sao Paulo enfrentou crise grave em 2014-15.",
+        "Transposicao do Rio Sao Francisco: projeto de levar agua para o semiarido nordestino. Debate: necessidade social vs. impactos ambientais e custo.",
+      ],
+      examples: [
+        "O Aquifero Guarani, um dos maiores do mundo, abastece 4 paises (Brasil, Argentina, Paraguai, Uruguai).",
+        "Poluicao do Rio Tiete em Sao Paulo: esgoto nao tratado transforma o rio num esgoto a ceu aberto.",
+      ],
+      pasTips: [
+        "O PAS pode dizer que 'o Brasil nao tem problemas hidricos por ter muita agua'. ERRADO — a ma distribuicao gera escassez em varias regioes.",
+        "Cuidado: o Sao Francisco nasce em Minas Gerais (nao na Bahia) e desgua entre Sergipe e Alagoas.",
+      ],
+    },
+  },
+  {
+    id: "clima-vegetacao", discipline: "geografia", label: "Clima e vegetacao",
+    description: "Climas do Brasil, massas de ar, relacao clima-bioma e mudancas climaticas.",
+    content: {
+      concepts: [
+        "Clima equatorial: quente e umido o ano todo (Amazonia). Tropical: duas estacoes (seca e chuvosa) — predomina no Brasil. Subtropical: quatro estacoes mais definidas (Sul).",
+        "Semiarido: chuvas escassas e irregulares (sertao nordestino). Tropical de altitude: temperaturas mais baixas por causa da altitude (Sao Paulo, Belo Horizonte).",
+        "Massas de ar: Equatorial continental (quente/umida), Tropical atlantica (quente/umida), Polar atlantica (fria/umida — friagem). Seus encontros geram frentes e chuvas.",
+        "Relacao clima-bioma: o clima determina a vegetacao. Equatorial → floresta densa. Semiarido → caatinga. Subtropical → mata de araucaria.",
+      ],
+      examples: [
+        "A massa Polar Atlantica avanca no inverno e provoca geadas no Sul e friagem ate na Amazonia.",
+        "O desmatamento da Amazonia pode reduzir as chuvas no Sudeste — os 'rios voadores' (umidade transportada pela floresta).",
+      ],
+      pasTips: [
+        "O PAS cobra a relacao entre desmatamento e mudanca climatica local. Desmatar a Amazonia afeta o regime de chuvas do Brasil inteiro.",
+        "Cuidado: 'clima' (padrao de longo prazo) e diferente de 'tempo' (condicao atmosferica momentanea). Nao confundir.",
+      ],
+    },
+  },
+
+  // ======================== HISTORIA ========================
+  {
+    id: "pre-historia-brasil", discipline: "historia", label: "Pre-historia e povos originarios",
+    description: "Ocupacao do territorio, sambaquis, arte rupestre e diversidade indigena.",
+    content: {
+      concepts: [
+        "O territorio brasileiro foi ocupado ha pelo menos 12.000 anos (alguns sitios indicam ate 25.000+, como Serra da Capivara).",
+        "Sambaquis: monticulos de conchas, ossos e artefatos deixados por povos do litoral. Indicam ocupacao sedentaria, hierarquia social e rituais funerarios.",
+        "Diversidade indigena: na chegada dos portugueses, havia mais de 1.000 povos e 1.300 linguas. Nao eram 'um so povo', mas sociedades diversas.",
+        "Os povos indigenas nao viviam num 'estado natural' — tinham agricultura (mandioca, milho), organizacao politica, arte, religiao e conhecimentos sofisticados.",
+      ],
+      examples: [
+        "Serra da Capivara (PI): maior concentracao de arte rupestre das Americas. Patrimonio da UNESCO.",
+        "Os Tupinamba dominavam grande parte do litoral e tinham uma complexa cultura guerreira, ritual e agricola.",
+      ],
+      pasTips: [
+        "O PAS cobra que povos indigenas nao eram 'primitivos' ou 'atrasados'. Essa visao e etnocentrica.",
+        "Cuidado: 'os indios viviam em harmonia total com a natureza' e uma idealizacao. Eles transformavam o ambiente (agricultura, queimadas controladas).",
+      ],
+    },
+  },
+  {
+    id: "colonizacao", discipline: "historia", label: "Colonizacao",
+    description: "Periodo colonial brasileiro: capitanias, plantation, Igreja e sociedade.",
+    content: {
+      concepts: [
+        "Colonizacao portuguesa do Brasil (1500-1822): extracao de pau-brasil, plantation de cana-de-acucar, mineracao de ouro.",
+        "Sistema de capitanias hereditarias (1534): divisao do territorio em lotes doados a nobres portugueses. Maioria fracassou; Sao Vicente e Pernambuco prosperaram.",
+        "Plantation: grande propriedade monocultora voltada a exportacao, baseada em trabalho escravo. Modelo que definiu a economia e a sociedade colonial.",
+        "Igreja Catolica: papel central na colonizacao — catequese indigena, educacao (jesuitas), controle moral. Alianca entre Cruz e Coroa.",
+      ],
+      examples: [
+        "Engenhos de acucar no Nordeste: casa-grande (senhor), senzala (escravizados), capela — microcosmo da sociedade colonial.",
+        "Carta de Pero Vaz de Caminha (1500): primeiro documento sobre o Brasil — descreve os indigenas pelo olhar europeu.",
+      ],
+      pasTips: [
+        "O PAS cobra que a colonizacao nao foi 'pacifica'. Envolveu genocidio indigena, escravidao e violencia sistematica.",
+        "Cuidado com troca de sujeito: 'os portugueses descobriram o Brasil'. Para os indigenas, nao foi 'descoberta', foi invasao.",
+      ],
+    },
+  },
+  {
+    id: "independencia", discipline: "historia", label: "Independencia",
+    description: "Processo de independencia, Primeiro Reinado e formacao do Estado.",
+    content: {
+      concepts: [
+        "A independencia do Brasil (1822) foi um processo, nao um evento isolado. Envolveu a vinda da familia real (1808), a abertura dos portos e pressoes internas e externas.",
+        "D. Pedro I proclamou a independencia em 7 de setembro de 1822. Mas a separacao de Portugal foi negociada, nao uma revolucao popular.",
+        "O Brasil se tornou uma monarquia (unico na America Latina). Manteve a escravidao, a grande propriedade e a exclusao politica da maioria.",
+        "Constituicao de 1824: outorgada por D. Pedro I. Poder Moderador (acima dos outros poderes), voto censitario (so para ricos), cidadania restrita.",
+      ],
+      examples: [
+        "A independencia manteve as estruturas coloniais: mesma elite, mesma economia agroexportadora, mesma escravidao.",
+        "Revoltas pos-independencia (Confederacao do Equador, Balaiada, Cabanagem) mostram que nem todos aceitaram o novo governo.",
+      ],
+      pasTips: [
+        "O PAS cobra que a independencia brasileira foi conservadora — mudou o governo, mas nao a estrutura social.",
+        "Cuidado: 'o povo brasileiro lutou unido pela independencia' e mito. Foi conduzida pela elite e por D. Pedro I.",
+      ],
+    },
+  },
+  {
+    id: "escravidao-resistencia", discipline: "historia", label: "Escravidao e resistencia",
+    description: "Trafico, trabalho escravo, quilombos e movimentos abolicionistas.",
+    content: {
+      concepts: [
+        "O Brasil foi o pais que mais recebeu africanos escravizados (cerca de 4,8 milhoes) e o ultimo das Americas a abolir a escravidao (1888).",
+        "Trafico negreiro: comercio forcado de pessoas africanas atraves do Atlantico. Eram tratados como mercadorias — comprados, vendidos, marcados a ferro.",
+        "Resistencia: fugas, quilombos, revoltas (Revolta dos Males, Balaiada), sabotagem, preservacao cultural (capoeira, candomble, linguas africanas).",
+        "Palmares: maior quilombo do Brasil (sec. XVII), liderado por Zumbi. Durou quase um seculo, com organizacao politica e economica propria.",
+      ],
+      examples: [
+        "Quilombo dos Palmares: na Serra da Barriga (Alagoas), chegou a abrigar 20.000 pessoas. Zumbi e simbolo de resistencia negra.",
+        "A capoeira era uma forma de luta disfarçada de danca — resistencia cultural e fisica ao mesmo tempo.",
+      ],
+      pasTips: [
+        "O PAS cobra que escravizados nao eram 'passivos'. Resistiram de muitas formas. Se o item diz que 'aceitaram a escravidao', esta ERRADO.",
+        "Cuidado: a Lei Aurea (1888) libertou sem dar terra, educacao ou emprego. A abolicao foi 'incompleta'.",
+      ],
+    },
+  },
+  {
+    id: "antiguidade-classica", discipline: "historia", label: "Antiguidade classica",
+    description: "Grecia (democracia, filosofia, teatro) e Roma (republica, imperio, direito, expansao).",
+    content: {
+      concepts: [
+        "Democracia ateniense: participacao direta dos cidadaos (homens, livres, nascidos em Atenas). Excluia mulheres, escravos e estrangeiros.",
+        "Filosofia grega: de Tales (arche) a Socrates (etica), Platao (mundo das ideias) e Aristoteles (logica, politica, etica). Base do pensamento ocidental.",
+        "Roma: da monarquia a republica (Senado, magistraturas) ao imperio (Augusto). Direito romano influencia ate hoje. Pax Romana: periodo de relativa paz.",
+        "Legado: democracia, filosofia, teatro (tragedia e comedia), direito, engenharia (aquedutos, estradas), linguas neolatinas.",
+      ],
+      examples: [
+        "O Coliseu de Roma: anfiteatro para 50.000 pessoas, palco de gladiadores e espetaculos. Simbolo do poder imperial.",
+        "A democracia ateniense era direta (cidadaos votavam as leis), diferente da nossa (representativa — elegemos representantes).",
+      ],
+      pasTips: [
+        "O PAS cobra que a democracia ateniense era excludente. Nao dizer que 'todos participavam' — era uma minoria privilegiada.",
+        "Cuidado com troca: Platao (mundo das ideias, filosofos-reis) vs. Aristoteles (logica, observacao empirica). Nao confundir.",
+      ],
+    },
+  },
+  {
+    id: "medieval", discipline: "historia", label: "Idade Media",
+    description: "Feudalismo, Igreja, Cruzadas, renascimento comercial e urbano.",
+    content: {
+      concepts: [
+        "Feudalismo: sistema baseado em relacoes de suserania e vassalagem. Feudo (terra) em troca de lealdade militar. Economia agricola, autoconsumo.",
+        "Igreja Catolica: maior instituicao da Idade Media. Controlava a educacao, a cultura e tinha enorme poder politico. Papas rivalizavam com reis.",
+        "Cruzadas (sec. XI-XIII): expedições militares-religiosas para 'libertar' Jerusalem dos muculmanos. Consequencias: contato com o Oriente, estimulo ao comercio.",
+        "Renascimento comercial e urbano (sec. XII-XIII): feiras, rotas comerciais, surgimento de burgos (cidades) e da burguesia. Inicio da crise do feudalismo.",
+      ],
+      examples: [
+        "O servo estava preso a terra — nao era escravo, mas nao podia sair do feudo sem permissao do senhor.",
+        "A Primeira Cruzada (1096) foi convocada pelo papa Urbano II no Concilio de Clermont — obra do PAS.",
+      ],
+      pasTips: [
+        "O PAS cobra que a Idade Media nao foi 'Idade das Trevas'. Houve producao cultural, universidades, filosofia (escolastica).",
+        "Cuidado: servo nao e igual a escravo. O servo tinha alguns direitos (nao podia ser vendido, tinha lote de terra).",
+      ],
+    },
+  },
+  {
+    id: "africa-precolonial", discipline: "historia", label: "Africa pre-colonial",
+    description: "Reinos e civilizacoes africanas: Mali, Songhai, Etiopia, Zimbabue; rotas comerciais.",
+    content: {
+      concepts: [
+        "A Africa antes da colonizacao europeia nao era um continente 'sem historia'. Tinha reinos poderosos, cidades, universidades, rotas comerciais.",
+        "Reino do Mali (sec. XIII-XVI): Mansa Musa, um dos homens mais ricos da historia. Timbuktu era centro de aprendizado islamico.",
+        "Imperio Songhai: maior imperio da Africa Ocidental. Askia Muhammad expandiu e organizou o Estado com provincias e exercito profissional.",
+        "Grande Zimbabue: cidade de pedra no sudeste africano (sec. XI-XV). Centro comercial que conectava o interior da Africa ao Oceano Indico.",
+      ],
+      examples: [
+        "Mansa Musa fez uma peregrinacao a Meca distribuindo tanto ouro que desvalorizou o metal no Egito por anos.",
+        "A Universidade de Sankore em Timbuktu tinha 25.000 estudantes no sec. XV — uma das maiores do mundo na epoca.",
+      ],
+      pasTips: [
+        "O PAS cobra a existencia de civilizacoes africanas complexas antes da colonizacao. Se o item diz que 'a Africa nao tinha organizacao politica', esta ERRADO.",
+        "Cuidado com etnocentrismo: julgar a Africa pelo padrao europeu e exatamente o erro que a questao quer identificar.",
+      ],
+    },
+  },
 ];
 
 /* --------------------------------- OBRAS ---------------------------------- */
@@ -1966,3 +2902,15 @@ export const questionsForWork = (id: WorkId): Question[] => {
   if (!work) return [];
   return QUESTIONS.filter((q) => q.workId === id || work.topics.includes(q.topic));
 };
+
+export const topicsWithContent = (): Topic[] =>
+  TOPICS.filter((t) => t.content != null);
+
+export const topicsByDiscipline = (d: Discipline): Topic[] =>
+  TOPICS.filter((t) => t.discipline === d);
+
+export const questionsForTopic = (id: TopicId): Question[] =>
+  QUESTIONS.filter((q) => q.topic === id);
+
+export const worksForTopic = (id: TopicId): Work[] =>
+  WORKS.filter((w) => w.topics.includes(id));
